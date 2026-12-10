@@ -1,2 +1,2 @@
-import NyayLean.Arguments
 import NyayLean.Judgments
+import NyayLean.ArgumentLinks

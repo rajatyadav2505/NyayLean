@@ -1,0 +1,355 @@
+{
+  "topics": {
+    "maintenance": {
+      "title": "Maintenance proceedings",
+      "facts": {
+        "prior": "There is an earlier maintenance proceeding under another statute involving the same parties and claim.",
+        "later": "There is a subsequent maintenance proceeding.",
+        "award": "The earlier court made a maintenance award relevant to the later claim.",
+        "vary": "A party seeks variation of the earlier maintenance order.",
+        "dispute": "A specific statement in a financial disclosure affidavit is disputed.",
+        "material": "Identifiable documents held by the opposite party bear on the disputed declaration.",
+        "changed": "There has been a material change in a party’s financial status during the proceeding.",
+        "newInfo": "New relevant information has emerged during the proceeding."
+      }
+    },
+    "transition": {
+      "title": "Criminal-law transition",
+      "facts": {
+        "pending": "The same matter was pending immediately before 1 July 2024.",
+        "named": "It was an appeal, application, trial, inquiry or investigation under the predecessor regime.",
+        "proceeding": "It was a proceeding within BSA s 170(2) to which the Indian Evidence Act applied."
+      }
+    },
+    "remission": {
+      "title": "Remission jurisdiction",
+      "facts": {
+        "crpc": "CrPC s 432 governs the remission application for a sentence for an offence.",
+        "stateLimb": "The State limb applies under s 432(7)(b).",
+        "sentencedElsewhere": "The place of sentence is in a different State from the State of the offence.",
+        "custodyElsewhere": "The present prison is in a different State from the place of sentence."
+      }
+    },
+    "corporate": {
+      "title": "Corporate criminal liability",
+      "facts": {
+        "direct": "The case concerns direct corporate liability for a mens rea offence at the CrPC s 482 threshold.",
+        "acting": "The allegations plausibly indicate a person acted for the company.",
+        "offence": "The alleged act is referable to the charged offence.",
+        "mind": "The allegations plausibly indicate the requisite mental state in context.",
+        "unnamed": "The individual has not been identified by name.",
+        "unjoined": "The individual has not been arraigned."
+      }
+    }
+  },
+  "sources": {
+    "rajnesh": {
+      "title": "Rajnesh v Neha, Criminal Appeal 730/2020",
+      "url": "https://api.sci.gov.in/supremecourt/2018/37875/37875_2018_39_1501_24602_Judgement_04-Nov-2020.pdf"
+    },
+    "bnss": {
+      "title": "BNSS, 2023, s 531(2)(a)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20099/1/eng.pdf"
+    },
+    "bsa": {
+      "title": "Bharatiya Sakshya Adhiniyam, 2023, s 170(2)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf"
+    },
+    "bilkis": {
+      "title": "Bilkis Yakub Rasool v Union of India, 2024 INSC 24",
+      "url": "https://api.sci.gov.in/supremecourt/2022/38741/38741_2022_12_1501_49383_Judgement_08-Jan-2024.pdf"
+    },
+    "sanofi": {
+      "title": "Sanofi India Ltd v CBI, 2026 INSC 957",
+      "url": "https://www.sci.gov.in/view-pdf/?diary_no=133492019&from=latest_judgements_order&order_date=2026-09-07&type=j"
+    }
+  },
+  "rules": {
+    "disclose": {
+      "topic": "maintenance",
+      "title": "Seek disclosure of the earlier proceeding and its orders",
+      "expr": {
+        "all": [
+          {
+            "fact": "prior"
+          },
+          {
+            "fact": "later"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a)(ii), p 55",
+      "counter": "The earlier matter or its orders may already have been fully disclosed.",
+      "evidence": "Identify the earlier case number, parties and orders. A pending proceeding may have no award.",
+      "kind": "Direct application"
+    },
+    "adjust": {
+      "topic": "maintenance",
+      "title": "Ask the later court to consider adjustment of the prior award",
+      "expr": {
+        "all": [
+          {
+            "use": "disclose"
+          },
+          {
+            "fact": "award"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a)(i)–(ii), p 55",
+      "counter": "Different beneficiaries, periods or heads of relief can change the adjustment.",
+      "evidence": "Compare both orders by beneficiary, period and amount. Distinguish sums awarded from payments actually made.",
+      "kind": "Direct application"
+    },
+    "variation": {
+      "topic": "maintenance",
+      "title": "Take the request to vary the earlier order to the earlier proceeding",
+      "expr": {
+        "all": [
+          {
+            "use": "disclose"
+          },
+          {
+            "fact": "vary"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a)(iii), p 55",
+      "counter": "A later court may be assessing a distinct or additional claim.",
+      "evidence": "Identify the specific clause of the earlier order whose variation is sought.",
+      "kind": "Direct application"
+    },
+    "production": {
+      "topic": "maintenance",
+      "title": "Seek leave for targeted production concerning the disputed declaration",
+      "expr": {
+        "all": [
+          {
+            "fact": "dispute"
+          },
+          {
+            "fact": "material"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B II(f), p 36",
+      "counter": "The opposing party may challenge relevance, scope or whether the documents are in its control.",
+      "evidence": "Set out the exact affidavit item, the document, and why it can resolve the dispute.",
+      "kind": "Direct application"
+    },
+    "supplement": {
+      "topic": "maintenance",
+      "title": "Tender a supplementary financial affidavit",
+      "expr": {
+        "any": [
+          {
+            "fact": "changed"
+          },
+          {
+            "fact": "newInfo"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B II(g), p 36",
+      "counter": "The change may be immaterial or the information may already appear in the record.",
+      "evidence": "Date the change or identify the new information and attach the supporting record.",
+      "kind": "Direct application"
+    },
+    "twoDirections": {
+      "topic": "maintenance",
+      "title": "Seek both consideration of adjustment and leave for targeted production",
+      "expr": {
+        "all": [
+          {
+            "use": "adjust"
+          },
+          {
+            "use": "production"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a) and II(f)",
+      "counter": "Each request has independent conditions. A prior award alone does not make every financial record relevant.",
+      "evidence": "Frame the two prayers separately and identify the disputed financial declaration.",
+      "kind": "Combined submission"
+    },
+    "supplementAdjustment": {
+      "topic": "maintenance",
+      "title": "Put updated evidence before the court considering the prior award",
+      "expr": {
+        "all": [
+          {
+            "use": "adjust"
+          },
+          {
+            "use": "supplement"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a) and II(g)",
+      "counter": "The new material may make no difference to the prior award or the later claim.",
+      "evidence": "Explain the dates and the limited inference the new material supports.",
+      "kind": "Combined submission"
+    },
+    "procedure": {
+      "topic": "transition",
+      "title": "Invoke the CrPC saving for that pending matter",
+      "expr": {
+        "all": [
+          {
+            "fact": "pending"
+          },
+          {
+            "fact": "named"
+          }
+        ]
+      },
+      "source": "bnss",
+      "pinpoint": "s 531(2)(a)",
+      "counter": "A later, distinct application or proceeding can require a different transition analysis.",
+      "evidence": "Produce the filing or institution record, type of matter and the order sheet showing pendency.",
+      "kind": "Direct application"
+    },
+    "evidence": {
+      "topic": "transition",
+      "title": "Invoke the Evidence Act saving for that pending matter",
+      "expr": {
+        "all": [
+          {
+            "fact": "pending"
+          },
+          {
+            "fact": "proceeding"
+          }
+        ]
+      },
+      "source": "bsa",
+      "pinpoint": "s 170(2)",
+      "counter": "An event date by itself does not establish pendency or applicability to the proceeding.",
+      "evidence": "Identify the specific pending proceeding and the evidentiary issue.",
+      "kind": "Direct application"
+    },
+    "bothSavings": {
+      "topic": "transition",
+      "title": "Request separate findings on the applicable procedural and evidence regimes",
+      "expr": {
+        "all": [
+          {
+            "use": "procedure"
+          },
+          {
+            "use": "evidence"
+          }
+        ]
+      },
+      "source": "bsa",
+      "pinpoint": "s 170(2), read alongside BNSS s 531(2)(a)",
+      "counter": "A finding about one statute does not establish the predicates of the other.",
+      "evidence": "Tie each saving to the same docket, relevant date and proceeding.",
+      "kind": "Combined submission"
+    },
+    "sentenceState": {
+      "topic": "remission",
+      "title": "Identify the sentencing State as the appropriate government",
+      "expr": {
+        "all": [
+          {
+            "fact": "crpc"
+          },
+          {
+            "fact": "stateLimb"
+          }
+        ]
+      },
+      "source": "bilkis",
+      "pinpoint": "¶¶33.2, 33.6–33.9",
+      "counter": "Section 432(7)(a) assigns some matters to the Union.",
+      "evidence": "Check the sentencing order and the matter to which executive power extends.",
+      "kind": "Direct application"
+    },
+    "distinguishState": {
+      "topic": "remission",
+      "title": "Distinguish the competing State from the sentencing State",
+      "expr": {
+        "all": [
+          {
+            "use": "sentenceState"
+          },
+          {
+            "any": [
+              {
+                "fact": "sentencedElsewhere"
+              },
+              {
+                "fact": "custodyElsewhere"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "bilkis",
+      "pinpoint": "¶¶33.6–33.9",
+      "counter": "The competing State may in fact also be the sentencing State.",
+      "evidence": "Identify the proposed authority, sentencing court, offence location and custody order.",
+      "kind": "Direct application"
+    },
+    "pleadings": {
+      "topic": "corporate",
+      "title": "Argue that the three pleading elements are present",
+      "expr": {
+        "all": [
+          {
+            "fact": "direct"
+          },
+          {
+            "fact": "acting"
+          },
+          {
+            "fact": "offence"
+          },
+          {
+            "fact": "mind"
+          }
+        ]
+      },
+      "source": "sanofi",
+      "pinpoint": "¶¶194–198",
+      "counter": "Each allegation may still be tested for plausibility in its specific statutory and factual context.",
+      "evidence": "Map each allegation to the person’s role, the act, and the mental-state element.",
+      "kind": "Direct application"
+    },
+    "identity": {
+      "topic": "corporate",
+      "title": "Answer a naming or joinder objection at this threshold",
+      "expr": {
+        "all": [
+          {
+            "use": "pleadings"
+          },
+          {
+            "any": [
+              {
+                "fact": "unnamed"
+              },
+              {
+                "fact": "unjoined"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "sanofi",
+      "pinpoint": "¶¶194–198",
+      "counter": "Specific statutory requirements and other grounds for quashing remain open.",
+      "evidence": "Identify the actual objection and confine the answer to this direct-liability screening question.",
+      "kind": "Direct application"
+    }
+  }
+}

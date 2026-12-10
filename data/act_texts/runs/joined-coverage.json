@@ -20,6 +20,12 @@
       "reported_acts": 848,
       "acts_with_verified_pdf": 549
     },
+    "48516558775": {
+      "kind": "publisher_original_repair",
+      "run_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48516558775",
+      "reported_acts": 1,
+      "acts_with_verified_pdf": 1
+    },
     "48516277850": {
       "kind": "retained_rendition_review",
       "run_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48516277850",
@@ -32,10 +38,11 @@
     "unique_acts_with_verified_pdf": 839,
     "acts_without_a_verified_pdf_in_these_runs": 9,
     "exact_method_membership": {
-      "48506179840": 217,
+      "48506179840": 216,
       "48506179840,48509563181": 68,
       "48506179840,48509563181,48513121614": 116,
       "48506179840,48513121614": 321,
+      "48506179840,48516558775": 1,
       "48509563181": 3,
       "48509563181,48513121614": 17,
       "48513121614": 95,
@@ -43,25 +50,27 @@
       "none": 9
     },
     "current_listing_coverage": {
-      "complete": 609,
+      "complete": 610,
       "none": 9,
       "partial": 179,
-      "unknown": 51
+      "unknown": 50
     },
     "acts_with_all_publisher_originals": 170,
     "verified_acts_awaiting_rendition_byte_audit": 204,
-    "audited_distinct_pdf_hashes": 1398,
-    "audited_distinct_pdf_bytes": 821002698,
+    "audited_distinct_pdf_hashes": 1399,
+    "audited_distinct_pdf_bytes": 821526268,
     "audited_verified_attachment_receipts_by_run": {
       "48513121614": 673,
+      "48516558775": 1,
       "48516277850": 2,
       "48506179840": 729
     }
   },
   "listing_reference_run": "48513121614",
   "interpretation": "Act identity is the India Code inventory UUID. A complete listing requires every original bitstream in the reference run to have verified bytes or a source-identified rendition from the same bitstream and publisher MD5. The separate publisher-original count requires the original bytes themselves. Acquisition receipts do not establish legal effect.",
+  "original_repair_receipt_sha256": "dd70ca1972068d5b9cf1b2d0ace06f43f1d604d7c896616f4804e8bffee60abf",
   "retained_review_receipt_sha256": "42dcd8b2d9f78d521217acac62fcec3a47a21c8e2fe864846b45500b1fdd5846",
   "audited_rendition_ledger_sha256": "32a221910433bacc2865bf79bd121c2c41699a31ba788d6a3adc905bef763aca",
   "audited_rendition_ledger_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/central-act-texts/comparisons/48506179840-48509563181/3c0a2cb21126be601f7e933aadf731cdad8d0556bd5b1f36af49a33cc9b5dc87/outcomes.jsonl",
-  "joined_acts_sha256": "b5b4cfa1475c88edd113b99471f8f300d56ade806197034e843644eacb264ec6"
+  "joined_acts_sha256": "4c71b32d30a3077a81c8e8f5f8c2404939632dd50e8c7a9e4a9be0e2c1caf072"
 }

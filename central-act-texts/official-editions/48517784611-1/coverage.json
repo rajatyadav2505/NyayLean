@@ -1,0 +1,13 @@
+{
+  "run_id": 48517784611,
+  "run_attempt": 1,
+  "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+  "registry_sha256": "f524fa94358279ceb3176118eb697e8e985f04aa37468e43d37ce2069a7347c8",
+  "editions_sha256": "86658c325fcfd97894b48844716877a4a134e043250cc9898c7dd677f2c7386d",
+  "requested": 9,
+  "verified_acts": 8,
+  "distinct_verified_pdf_objects": 8,
+  "unresolved_items": [
+    "212a5aa9-32dc-43ee-8400-8b45bee98c2d"
+  ]
+}

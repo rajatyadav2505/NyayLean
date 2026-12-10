@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from time import sleep
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit
 from urllib.request import Request, build_opener
 from uuid import UUID
 
@@ -41,15 +41,29 @@ def fetcher(opener, delay):
     return fetch
 
 
-def index_state(jurisdiction, fetch):
+def valid_tree_page(url, endpoint, prefix):
+    page, target = urlsplit(url), urlsplit(endpoint)
+    if (page.scheme, page.netloc) != (target.scheme, target.netloc) or page.fragment:
+        return False
+    path = unquote(page.path).rstrip("/")
+    if path == unquote(target.path).rstrip("/"):
+        return True
+    # HF can move the tree subpath to a query parameter in its Next link.
+    return (path == urlsplit(TREE).path and
+            "/".join(prefix) in parse_qs(page.query).get("path", []))
+
+
+def index_state(jurisdiction, fetch, year=None):
     index = defaultdict(list)
     for lang in ("english", "hindi"):
         prefix = ("state", lang, jurisdiction.replace(" ", "_"))
+        if year:
+            prefix += (year,)
         endpoint = TREE + "/" + "/".join(quote(component, safe="") for component in prefix)
         url, seen, names = endpoint + "?recursive=true&limit=1000", set(), set()
         while url:
-            if url in seen or url.split("?")[0] != endpoint:
-                raise ValueError("unexpected mirror pagination")
+            if url in seen or not valid_tree_page(url, endpoint, prefix):
+                raise ValueError("unexpected pinned mirror pagination path: " + urlsplit(url).path)
             seen.add(url)
             try:
                 with fetch(url) as response:
@@ -65,7 +79,7 @@ def index_state(jurisdiction, fetch):
                 if entry.get("type") != "file" or not entry["path"].lower().endswith(".pdf"):
                     continue
                 path = PurePosixPath(entry["path"])
-                if path.parts[:3] != prefix or ".." in path.parts or path in names:
+                if path.parts[:len(prefix)] != prefix or ".." in path.parts or path in names:
                     raise ValueError("invalid state mirror member")
                 names.add(path)
                 size = entry["size"]
@@ -81,11 +95,11 @@ def index_state(jurisdiction, fetch):
                         raise ValueError("unexpected Git object")
                 index[size].append((str(path), key, value))
             next_page = re.search(r'<([^>]+)>;\s*rel="?next"?', link)
-            url = next_page[1] if next_page else None
+            url = urljoin(url, next_page[1]) if next_page else None
     return index
 
 
-def recover(item, prior, dest, indexes, official, mirror, extractor):
+def recover(item, prior, dest, indexes, official, mirror, extractor, date_scoped=False):
     """Only inspect attachments without a previously verified rendition for that ORIGINAL."""
     result = {"item": item["id"], "jurisdiction": item["jurisdiction"], "title": item["title"],
               "prior_status": prior["pdf_status"], "prior_pdfs": prior["pdfs"], "members": []}
@@ -102,8 +116,35 @@ def recover(item, prior, dest, indexes, official, mirror, extractor):
             result["repair_status"] = "no_unresolved_published_members" if assets else "empty_official_listing"
             return result
         scope = item["jurisdiction"]
-        if scope not in indexes:
-            indexes[scope] = index_state(scope, mirror)
+        if date_scoped:
+            # The metadata, short title and portal enactment date can carry different years.
+            # For large jurisdiction trees, list the matching year directories first.
+            years = set(re.findall(r"(?<![0-9])(?:18|19|20)[0-9]{2}(?![0-9])", item["title"]))
+            if re.fullmatch(r"[0-9]{4}", item.get("act_year") or ""):
+                years.add(item["act_year"])
+            if item.get("enactment_date_as_catalogued"):
+                years.add(item["enactment_date_as_catalogued"][:4])
+            index = defaultdict(list)
+            for year in sorted(years):
+                cache_key = (scope, year)
+                if cache_key not in indexes:
+                    indexes[cache_key] = index_state(scope, mirror, year)
+                for size, records in indexes[cache_key].items():
+                    index[size].extend(records)
+            result["mirror_years_checked"] = sorted(years)
+        else:
+            index = {}
+        if not date_scoped or any(a["bytes"] not in index for a in pending.values()):
+            if scope not in indexes:
+                try:
+                    indexes[scope] = index_state(scope, mirror)
+                except ERRORS as exc:
+                    if not date_scoped:
+                        raise
+                    result["wide_tree_error"] = str(exc)
+            if scope in indexes:
+                index = indexes[scope]
+                result["full_mirror_scope_checked"] = True
     except ERRORS as exc:
         result.update(repair_status="listing_error", error=str(exc))
         return result
@@ -116,10 +157,12 @@ def recover(item, prior, dest, indexes, official, mirror, extractor):
             member["status"] = "publisher_md5_unavailable"
             continue
         member["publisher_md5"] = checksum["value"].lower()
-        found = indexes[scope].get(metadata["bytes"], [])
+        found = index.get(metadata["bytes"], [])
         choices = sorted(found, key=lambda c: (PurePosixPath(c[0]).name.casefold() != metadata["filename"].casefold(), c[0]))
         if not choices:
-            member["status"] = "no_pinned_candidate_of_published_size"
+            member["status"] = ("mirror_pagination_incomplete" if result.get("wide_tree_error")
+                                else "no_candidate_in_observed_years" if date_scoped and not result.get("full_mirror_scope_checked")
+                                else "no_pinned_candidate_of_published_size")
             continue
         problems = []
         for path, kind, oid in choices:
@@ -178,6 +221,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prior", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--retry-from", type=Path, help="retry only listing failures in an earlier durable recovery")
     args = parser.parse_args()
     inventory = ROOT / "data/state_act_texts/selection.jsonl"
     coverage = json.loads((args.prior / "coverage.json").read_bytes())
@@ -195,17 +239,47 @@ def main():
         parser.error("Poppler pdftotext is required")
     args.output.mkdir(parents=True, exist_ok=True)
     official, mirror = fetcher(build_opener(OfficialRedirect()), 0.7), fetcher(build_opener(MirrorRedirect()), 0.2)
-    rows, indexes = [], {}
+    old_rows, old_proofs, repair_base = {}, [], None
+    if args.retry_from:
+        old_file = args.retry_from / "joined.jsonl"
+        old_receipts = args.retry_from / "original-receipts.jsonl"
+        checkpoint = json.loads((args.retry_from / "coverage.json").read_bytes())
+        if (checkpoint.get("source_outcomes_sha256") != coverage["outcomes_sha256"]
+                or checkpoint.get("selection_sha256") != SELECTION_SHA or checkpoint.get("mirror_commit") != MIRROR_REVISION
+                or checkpoint.get("joined_sha256") != file_hash(old_file)
+                or checkpoint.get("original_receipts_sha256") != file_hash(old_receipts)):
+            raise ValueError("prior repair manifest hashes or source provenance differ")
+        old_rows = {r["item"]: r for r in read_rows(old_file)}
+        if set(old_rows) != set(previous):
+            raise ValueError("prior repair item set differs")
+        old_proofs = read_rows(old_receipts)
+        repair_base = {"snapshot": args.retry_from.name, "joined_sha256": checkpoint["joined_sha256"],
+                       "original_receipts_sha256": checkpoint["original_receipts_sha256"]}
+    rows, indexes, retried = [], {}, 0
     for item in selected:
         prior = previous[item["id"]]
         if item["jurisdiction"] != prior["jurisdiction"] or item["url"] != prior["url"]:
             raise ValueError("prior item provenance does not match the selection")
-        rows.append(recover(item, prior, args.output, indexes, official, mirror, extractor))
+        old = old_rows.get(item["id"])
+        if old and (old["jurisdiction"] != item["jurisdiction"] or old["prior_pdfs"] != prior["pdfs"]):
+            raise ValueError("prior repair row is not bound to the same Act")
+        if old and old.get("repair_status") != "listing_error":
+            rows.append(old)
+        else:
+            retried += bool(old)
+            rows.append(recover(item, prior, args.output, indexes, official, mirror, extractor, date_scoped=bool(old)))
     content = jsonl(rows)
     (args.output / "joined.jsonl").write_bytes(content)
-    proofs = [json.loads(p.read_bytes()) for p in sorted((args.output / "receipts").glob("*.json"))]
+    proofs = old_proofs + [json.loads(p.read_bytes()) for p in sorted((args.output / "receipts").glob("*.json"))]
+    unique_proofs = {(r["canonical_act"], r["canonical_attachment"], r["observed_sha256"]): r for r in proofs}
+    proofs = [receipt for _, receipt in sorted(unique_proofs.items())]
+    recovered_pairs = {(r["item"], m["bitstream"], m["sha256"]) for r in rows for m in r["members"] if m["status"] == "publisher_original_verified"}
+    receipt_pairs = {(r["canonical_act"].split("/")[-1], r["canonical_attachment"].split("/")[-2], r["observed_sha256"]) for r in proofs}
+    if recovered_pairs != receipt_pairs:
+        raise ValueError("original recovery proofs do not reconcile")
     (args.output / "original-receipts.jsonl").write_bytes(jsonl(proofs))
-    summary = dict(source_run=SOURCE_RUN, source_attempt=1, selection_sha256=SELECTION_SHA,
+    summary = dict(source_run=SOURCE_RUN, source_attempt=1, selection_sha256=SELECTION_SHA, retry_base=repair_base,
+                   retry_items=retried,
                    source_outcomes_sha256=coverage["outcomes_sha256"], mirror_repo=MIRROR_REPO, mirror_commit=MIRROR_REVISION,
                    joined_sha256=hashlib.sha256(content).hexdigest(), original_receipts_sha256=file_hash(args.output / "original-receipts.jsonl"),
                    source_listing_errors=sum(r["repair_status"] == "listing_error" for r in rows), **summaries(rows))
@@ -213,7 +287,8 @@ def main():
     print(json.dumps({k:v for k,v in summary.items() if k != "jurisdictions"}))
     # Empty source listings and absent candidates are recorded; transport and
     # verification errors remain visible to the workflow.
-    return bool(summary["source_listing_errors"] or summary["member_outcomes"].get("no_candidate_passed_verification"))
+    return bool(summary["source_listing_errors"] or summary["member_outcomes"].get("no_candidate_passed_verification")
+                or summary["member_outcomes"].get("mirror_pagination_incomplete"))
 
 
 if __name__ == "__main__":

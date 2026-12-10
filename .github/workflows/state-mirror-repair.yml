@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  RETRY_FROM: state-act-texts/repairs/48511682377-1/48513986735-1
+
 concurrency:
   group: state-mirror-repair-48511682377-1
   cancel-in-progress: false
@@ -20,7 +23,7 @@ jobs:
       collect: ${{ steps.trigger.outputs.collect }}
     steps:
       - uses: actions/checkout@v4
-      - name: Start on first installation or explicit manual dispatch
+      - name: Start when the pinned repair is introduced or manually requested
         id: trigger
         env:
           BEFORE: ${{ github.event.before }}
@@ -29,7 +32,8 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
             git fetch --no-tags --depth=1 origin "$BEFORE"
             if git cat-file -e "$BEFORE:.github/workflows/state-mirror-repair.yml" 2>/dev/null; then
-              collect=false
+              git show "$BEFORE:.github/workflows/state-mirror-repair.yml" > "$RUNNER_TEMP/previous-repair.yml"
+              if grep -Fq -- "$RETRY_FROM" "$RUNNER_TEMP/previous-repair.yml"; then collect=false; fi
             fi
           fi
           echo "collect=$collect" >> "$GITHUB_OUTPUT"
@@ -55,13 +59,15 @@ jobs:
           sparse-checkout: |
             state-act-texts/runs/48511682377-1
             state-act-texts/repairs/48511682377-1
-      - name: Wait for the audited State and UT baseline
+      - name: Wait for the audited baseline and the pinned first repair
         working-directory: receipt-snapshot
         run: |
           deadline=$((SECONDS + 1800))
-          until [[ -f "$PRIOR/coverage.json" && -f "$PRIOR/outcomes.jsonl" ]]; do
+          until [[ -f "$PRIOR/coverage.json" && -f "$PRIOR/outcomes.jsonl" &&
+                   -f "$RETRY_FROM/coverage.json" && -f "$RETRY_FROM/joined.jsonl" &&
+                   -f "$RETRY_FROM/original-receipts.jsonl" ]]; do
             if (( SECONDS >= deadline )); then
-              echo "No audited baseline found for source run 48511682377 attempt 1 after 30 minutes." >&2
+              echo "Required source or prior repair receipts were unavailable after 30 minutes." >&2
               exit 1
             fi
             sleep 30
@@ -74,10 +80,13 @@ jobs:
             sudo apt-get -qq update
             sudo apt-get -qq install -y poppler-utils
           fi
-      - name: Recover eligible misses from the audited selection
+      - name: Retry only listing errors from the pinned first repair
         id: repair
         run: |
-          python3 scripts/state_mirror_repair.py --prior "$GITHUB_WORKSPACE/receipt-snapshot/$PRIOR" --output "$RUNNER_TEMP/state-repair"
+          python3 scripts/state_mirror_repair.py \
+            --prior "$GITHUB_WORKSPACE/receipt-snapshot/$PRIOR" \
+            --retry-from "$GITHUB_WORKSPACE/receipt-snapshot/$RETRY_FROM" \
+            --output "$RUNNER_TEMP/state-repair"
       - name: Retain recovered PDFs, extracted text and receipts for 90 days
         if: always() && (steps.repair.outcome == 'success' || steps.repair.outcome == 'failure')
         uses: actions/upload-artifact@v4

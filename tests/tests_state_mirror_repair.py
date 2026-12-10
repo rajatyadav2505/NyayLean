@@ -49,3 +49,30 @@ class StateMirrorTests(unittest.TestCase):
         self.assertEqual(summary["previously_uncovered_acts_recovered"],1)
         self.assertEqual(summary["acts_still_without_verified_pdf"],1)
         self.assertEqual(summary["exact_original_objects_already_in_direct_capture"],1)
+
+    def test_pagination_accepts_equivalent_pinned_scope(self):
+        prefix=("state","english","West_Bengal")
+        endpoint=repair.TREE+"/state/english/West_Bengal"
+        for url in (endpoint+"?cursor=x",repair.TREE+"/state%2Fenglish%2FWest_Bengal?cursor=x",
+                    repair.TREE+"?path=state%2Fenglish%2FWest_Bengal&cursor=x"):
+            self.assertTrue(repair.valid_tree_page(url, endpoint, prefix),url)
+        self.assertFalse(repair.valid_tree_page(repair.TREE+"?path=state/english/Bihar",endpoint,prefix))
+        self.assertFalse(repair.valid_tree_page(endpoint.replace("huggingface.co","example.com"),endpoint,prefix))
+
+    def test_retry_recovers_from_catalogued_year_even_if_wide_tree_unavailable(self):
+        uid="bbbbbbbb-cccc-dddd-eeee-ffffffffffff"
+        url=f"https://indiacode.gov.in/server/api/core/bitstreams/{uid}/content"
+        data=b"%PDF-1.4\nsource\n%%EOF"
+        sha=hashlib.sha256(data).hexdigest()
+        md5=hashlib.md5(data).hexdigest()
+        src=dict(id=uid,title="West Bengal Act 2022",act_year="2022",jurisdiction="West Bengal",enactment_date_as_catalogued="2025-04-30")
+        assets={url:dict(filename="example.pdf",bytes=len(data),checksum=dict(checkSumAlgorithm="MD5",value=md5))}
+        def index_call(jurisd, fetch, year=None):
+            if year=="2022":
+                return {len(data):[("state/english/West_Bengal/2022/old.pdf","lfs_sha256",sha)]}
+            if not year: raise AssertionError("wide listing was unnecessary")
+            return {}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(repair,"dspace_attachments",return_value=assets), patch.object(repair,"index_state",side_effect=index_call), patch.object(repair,"extract_pdf_text",side_effect=OSError("unavailable in test")):
+            out=repair.recover(src,dict(pdf_status="retrieval_or_verification_failed",pdfs=[]),Path(tmp),{},None,lambda _:io.BytesIO(data),None,date_scoped=True)
+        self.assertEqual(out["mirror_years_checked"],["2022","2025"])
+        self.assertEqual(out["members"][0]["status"],"publisher_original_verified")

@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 from pathlib import Path
+from agent_topics import write_topics
 from constitution import build as build_constitution
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +119,7 @@ def build(dest,preview=False,references=None):
     for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use","data/interpretation"):
         if (ROOT/name).exists():
             shutil.copytree(ROOT/name,dest/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns("records.json"))
+    write_topics(dest / "web" / "agent-topics")
     findings = []
     observations = None
     if not preview:

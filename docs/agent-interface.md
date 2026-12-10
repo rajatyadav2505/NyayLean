@@ -1,6 +1,18 @@
 # Use NyayLean from an AI agent
 
-Any assistant that can run a local process can ask NyayLean which legal arguments it models, submit a case hypothesis and receive JSON with proof paths, missing facts, opposing arguments and citations. The caller chooses the factual assumptions. A litigant can use the same commands directly.
+An assistant with web access can inspect the exported argument paths for a topic. A shell or a local MCP connection can evaluate the same paths against a structured intake. In each case the caller chooses the factual assumptions. A litigant can use the same files and commands directly.
+
+## Review exported paths in chat
+
+1. Open the public index and follow `topics[topicId].url` for the closest topic. Use its `facts` dictionary to read each predicate in full. If no topic covers the issue, state the gap. The files are public downloads. Keep case details, document references and intake JSON in your private working notes. The public URLs take no case data. [Topic index](https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/index.json) · [Maintenance pack](https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/maintenance.json)
+2. Assign each relevant fact `true`, `false` or `null` for one stated scenario. Record who asserts each fact, any contrary account and the passage supporting the assignment. A missing order or a disagreement about its terms usually leaves the corresponding fact unknown. An omitted fact stays unknown.
+3. For each rule in `rules`, examine every alternative in `paths`. In one path, `f:prior` requires the fact `prior`. An `r:` token identifies a rule step whose supporting premises are already expanded in that path. Mark a path **contradicted** if any required fact is false, **conditional** if none is false and any is unknown, or **supported** if all are true. Mark the rule **supported** if any path is supported, **conditional** if at least one path remains conditional and none is supported, or **contradicted** if every path is contradicted.
+4. For a candidate in `jointArguments`, each `routes` entry contains one path per listed ground. Check all the facts across those constituent paths under the same scenario. One false fact contradicts that joint route. A fully true joint route supports the conjunction. Apply the same rule across alternative joint routes. Check separately whether the court can grant the proposed remedies together.
+5. Report the rule or grounds, result, decisive facts, each genuinely open alternative and the document that could resolve its missing premises. Use `sourceId` to look up the authority in `sources`, then open the cited `pinpoint`. Include the rule's `counterargument` and `evidenceNeeded`. Label the method **review of exported Lean paths**. Reserve `live-lean` for a result returned by a live execution.
+
+For example, if `prior` and `later` are true and `award` is unknown, `disclose` is supported and `adjust` is conditional on the earlier order. For `supplement`, either `changed` or `newInfo` can supply a route. If the first is false and the second unknown, the rule remains conditional. A supported rule describes what follows under the stated inputs. The court assesses the evidence and decides relief.
+
+If the assistant cannot open the pack or run a local tool, give it the topic’s fact definitions or the fictional intake below. It can draft a versioned request for local evaluation and identify any missing information. Leave unverified topic or fact IDs for discovery.
 
 ## Run a fictional case
 
@@ -105,11 +117,11 @@ Read the individual rule results. Its structured ledger deliberately records com
 
 ## Prompt for a tool-using assistant
 
-Give Claude, Codex, Grok or another assistant the guide URL and the prompt below. A client with a shell or local MCP connection can run the evaluation. A web-only assistant can prepare a request for you to execute and identify that its results are pending.
+Give Claude, Codex, Grok or another assistant the guide URL and the prompt below. An assistant that can only open public URLs can use the topic-pack workflow above.
 
 ```text
-Open https://github.com/rajatyadav2505/NyayLean/blob/main/docs/agent-interface.md
-and work in my local NyayLean checkout. Run discovery and show me the full fact
+Open https://github.com/rajatyadav2505/NyayLean/blob/main/docs/agent-interface.md.
+Use local discovery or the public topic index and show me the full fact
 wording for the closest topic. If the issue is outside every registered
 topic, explain the gap. Keep my private documents outside the repository.
 
@@ -119,7 +131,9 @@ only where they affect the analysis. Distinguish findings, admissions,
 allegations and disputed inferences. Put only schema fields in the request.
 Keep contested facts null in the baseline. Label any alternative hypothesis.
 
-Run scripts/agent_protocol.py locally. Report engine mode, request assumptions,
+Run the local CLI or MCP tool if available. With web access only, do a
+review of exported Lean paths using the relevant topic pack. With neither
+capability, prepare JSON for me to run. Report the method, assumptions,
 rule IDs, cited authorities and pinpoints, missing or contrary facts,
 credible opposing arguments and what document could resolve each gap.
 Open the legal sources before relying on them. For each useful result,

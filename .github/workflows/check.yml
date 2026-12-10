@@ -105,6 +105,12 @@ jobs:
                   assert kind == "text/html" and b"NyayLean" in home, "Public route did not serve explorer HTML"
                   statuses = json.loads(read("status.json")[0])
                   assert {"grey","outdated","conflict"} <= {row["category"] for row in statuses["entries"]}
+                  public_data = f"https://raw.githubusercontent.com/rajatyadav2505/NyayLean/{site_sha}/web/"
+                  topics = json.loads(read("agent-topics/index.json", public_data)[0])["topics"]
+                  maintenance = json.loads(read("agent-topics/maintenance.json", public_data)[0])
+                  assert topics["maintenance"]["ruleCount"] == len(maintenance["rules"])
+                  assert maintenance["rules"]["adjust"]["paths"] and maintenance["rules"]["adjust"]["pinpoint"]
+                  print(f"Verified read-only argument packs for {len(topics)} topics")
                   audit_page, kind = read("judgments.html", release)
                   assert kind == "text/html" and b'id="audit-case"' in audit_page, "Missing judgment audit"
                   audit = json.loads(read("judgment-reviews.json", release)[0])

@@ -9,13 +9,12 @@ from datetime import date
 from pathlib import Path
 
 from agent_case import case_annotations, validate_case
-from combinations import enumerate_groups
-from engine import MODEL, PATHS, SPEC, compile_rules
+from agent_topics import THEOREMS, checked_paths, published_links
+from engine import SPEC
 from prior_use import PASSAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "1.0"
-THEOREMS = ["NyayLean.Arguments.supported_iff_enumerated", "NyayLean.Combinations.all_hold_iff_joint_route"]
 PRIOR_SCOPE = "Only mapped, attributed passages in data/prior_use/passages.json were searched. Reuse elsewhere is unknown."
 
 
@@ -130,12 +129,10 @@ def route(tokens, states, joint=False):
 
 
 def enumeration(spec, selected, topic, facts):
-    code, rule_paths = compile_rules(spec)
-    require(MODEL.read_text() == code and json.loads(PATHS.read_text()) == rule_paths,
-            "Generated model or path snapshot is stale.", "engine_inconsistent")
-    joint_paths = json.loads((ROOT / "web/combinations.json").read_text())
-    require(enumerate_groups(spec, rule_paths) == joint_paths,
-            "Joint route snapshot is stale.", "engine_inconsistent")
+    try:
+        rule_paths, joint_paths = checked_paths(spec)
+    except ValueError as error:
+        raise AgentError("engine_inconsistent", str(error)) from error
     return {"rules": {i: [route(p, facts) for p in rule_paths[i]] for i in selected},
             "joints": [{"grounds": g["grounds"], "paths": [route(ps, facts, True) for ps in g["routes"]]}
                        for g in joint_paths.get(topic, [])]}
@@ -243,11 +240,8 @@ def handle(request, mode="live"):
         check_keys(request, {"schemaVersion", "operation"})
         topics = {t: {**entry, "rules": [i for i, r in spec["rules"].items() if r["topic"] == t]}
                   for t, entry in spec["topics"].items()}
-        public = "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/"
         return {**base, "engine": metadata("registry"), "topics": topics,
-                "publishedData": {"rules": public + "data/arguments/rules.json",
-                                  "paths": public + "web/paths.json",
-                                  "jointPaths": public + "web/combinations.json"}}
+                "publishedData": published_links(topics)}
     check_keys(request, {"schemaVersion", "operation", "topic", "facts"}, {"caseId", "caseContext", "case"})
     topic = request["topic"]
     require(isinstance(topic, str) and topic in spec["topics"], "Unknown topic ID.")

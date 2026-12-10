@@ -13,6 +13,42 @@ spec.loader.exec_module(explorer)
 
 
 class SourceRegisterTests(unittest.TestCase):
+    def test_bihar_gazette_citations_link_only_the_reviewed_inventory_items(self):
+        from status_register import status_register
+        expected = {
+            "329f31d3-f0a5-49f1-8d59-8f34c94c06d2": ("259", "12", 10),
+            "7433fe6a-3091-4c24-b77c-8480deb6c6ff": ("29", "04", 5),
+            "75de09aa-f0e4-45ea-9849-295b8c50a8df": ("1989", "06", 3),
+        }
+        inventory = {item["id"]: item for item in explorer.read_jsonl("data/india_code/state_acts.jsonl")
+                     if item["jurisdiction"] == "Bihar" and item["id"] in expected}
+        findings = [entry for entry in status_register([])["entries"] if entry.get("sourceRecordId") in expected]
+        self.assertEqual({entry["sourceRecordId"] for entry in findings}, set(expected))
+        links = {}
+        for entry in findings:
+            item = inventory[entry["sourceRecordId"]]
+            listed, printed, page = expected[item["id"]]
+            self.assertEqual((item["act_year"], item["act_number"], entry["jurisdiction"]), ("2024", listed, "Bihar"))
+            self.assertEqual((entry["category"], entry["kind"]), ("conflict", "Conflicting source citations"))
+            self.assertIn(f"field reads {listed}.", entry["summary"])
+            self.assertIn(f"Bihar Act {printed} of 2024", entry["summary"])
+            self.assertEqual(entry["sources"][0]["url"], item["url"])
+            self.assertTrue(entry["sources"][1]["url"].endswith(f"#page={page}"))
+            links[item["url"]] = [[entry["id"], entry["kind"], entry["provision"]]]
+        rows = explorer.register(status_entries=findings)["records"]
+        self.assertEqual({row[3]: row[6] for row in rows if len(row) > 6 and row[6]}, links)
+
+    def test_sci_listings_open_the_exact_verified_original(self):
+        receipts = {row["id"]: row for row in explorer.read_jsonl("data/sci/receipts/documents.jsonl")}
+        rows = explorer.register()["records"]
+        for name in ("landmarks", "latest_judgments", "latest_orders"):
+            listings = list(explorer.read_jsonl(f"data/sci/{name}.jsonl"))
+            detail = "sci " + name.replace("_", " ") + " · "
+            links = [(row[1], row[3]) for row in rows if row[2].startswith(detail)]
+            expected = [(item["title"], receipts.pop(item["id"])["url"]) for item in listings]
+            self.assertEqual(links, expected)
+        self.assertFalse(receipts)
+
     def test_same_finding_on_exact_central_act_records(self):
         entries = [{"id": "repeal-119", "kind": "Partial repeal", "provision": "CGST section 174"}]
         rows = explorer.register(status_entries=entries)["records"]

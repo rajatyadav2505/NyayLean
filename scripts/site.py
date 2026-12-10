@@ -2,6 +2,7 @@
 """Build the complete static public explorer from versioned, offline source registers."""
 import argparse
 import csv
+import hashlib
 import json
 import re
 import shutil
@@ -50,7 +51,11 @@ def initial_records():
 
 
 def register(preview=False, status_entries=()):
-    flags = {entry["id"]: [entry["kind"], entry["provision"]] for entry in status_entries}
+    flags, state_status = {}, {}
+    for entry in status_entries:
+        flags[entry["id"]] = [entry["kind"], entry["provision"]]
+        if entry.get("sourceRecordId"):
+            state_status.setdefault((entry["jurisdiction"], entry["sourceRecordId"]), []).append(entry["id"])
     # These identities are Central Act year and number. State Act numbers are
     # issued independently and must never inherit a Central Act finding.
     central_status = {
@@ -78,6 +83,14 @@ def register(preview=False, status_entries=()):
         rows.append(mark(row, "repeal-" + r["serial"], "citation-" + r["serial"]))
     if not preview:
         from catalogue import INVENTORIES, normalize
+        receipt_path = "data/sci/receipts/documents.jsonl"
+        coverage = json.loads((ROOT / "data/sci/receipts/coverage.json").read_text())
+        if hashlib.sha256((ROOT / receipt_path).read_bytes()).hexdigest() != coverage["public_manifest_sha256"]:
+            raise ValueError("Supreme Court document receipts disagree with their published checksum")
+        receipt_rows = list(read_jsonl(receipt_path))
+        receipts = {row["id"]: row for row in receipt_rows}
+        if len(receipts) != len(receipt_rows) or len(receipts) != coverage["verified_records"]:
+            raise ValueError("Supreme Court document receipts have duplicate IDs or incorrect coverage")
         types = {
             "centralAct": "Act", "stateOrUTAct": "Act", "centralAssent": "Act",
             "centralDirectoryEntry": "Act",
@@ -97,12 +110,22 @@ def register(preview=False, status_entries=()):
                     details.append(annotation.replace("_", " "))
                 detail = " · ".join(str(value) for value in details if value)
                 scope = inventory.scope + " This entry supplies a source locator. Its holdings or provisions require separate formalization."
-                row = [types[inventory.kind], rec["title"], detail, meta.get("direct_pdf_url") or rec["url"], scope, ""]
+                url = meta.get("direct_pdf_url") or rec["url"]
+                if inventory.kind in ("landmarkListing", "recentJudgmentListing", "recentOrderListing"):
+                    receipt = receipts.pop(rec["id"], None)
+                    if receipt is None or receipt["kind"] != meta["kind"]:
+                        raise ValueError(f"Missing or mismatched Supreme Court receipt for {rec['id']}")
+                    url = receipt["url"]
+                row = [types[inventory.kind], rec["title"], detail, url, scope, ""]
                 if inventory.kind in ("centralDirectoryEntry", "centralAct"):
                     key = str(meta.get("act_year") or meta.get("year")), str(meta.get("act_number"))
                     directory_id = "directory-" + rec["id"] if inventory.kind == "centralDirectoryEntry" else None
                     mark(row, directory_id, central_status.get(key))
+                elif inventory.kind == "stateOrUTAct":
+                    mark(row, *state_status.get((meta["jurisdiction"], meta["id"]), []))
                 rows.append(row)
+        if receipts:
+            raise ValueError("Supreme Court document receipts contain uncatalogued records")
     partitions = {r["year"]: r["english_index_url"] for r in read_table("data/vanga/years.csv")}
     groups = {}
     for record in read_table("data/vanga/english_members.csv"):

@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from legal_conflicts import conflict_entries
-from legal_status import outdated_entries
+from legal_status import outdated_entries, source
 from issues import enrich
 
 
@@ -12,6 +12,37 @@ ROOT = Path(__file__).resolve().parents[1]
 REVIEWED_ON = "2026-12-10"
 SCHEDULE = "https://www.indiacode.nic.in/bitstream/123456789/19719/1/A202337.pdf#page=3"
 DIRECTORY = "https://www.legislative.gov.in/static/uploads/2026/03/91680c7f82e4613a3ff0426aaab15d9b.pdf"
+
+
+def bihar_citation_conflicts():
+    reviews = json.loads((ROOT / "data/status/state_citation_conflicts.json").read_text(encoding="utf-8"))
+    ids = {review["item_id"] for review in reviews}
+    with (ROOT / "data/india_code/state_acts.jsonl").open(encoding="utf-8") as stream:
+        catalogue = {row["id"]: row for row in map(json.loads, stream)
+                     if row["jurisdiction"] == "Bihar" and row["id"] in ids}
+    entries = []
+    for review in reviews:
+        item = catalogue.get(review["item_id"])
+        if (not item or item["act_year"] != "2024" or item["act_number"] != review["catalogue_number"]
+                or int(item["act_number"]) == int(review["gazette_number"])):
+            raise ValueError(f"Review the changed Bihar Act citation for {review['item_id']}")
+        page = review["gazette_page"]
+        summary = (f"The India Code Act Number field reads {item['act_number']}. The English enactment heading "
+                   f"in the Bihar Gazette prints Bihar Act {review['gazette_number']} of 2024.")
+        if review.get("context"):
+            summary += " " + review["context"]
+        entries.append({
+            "id": review["id"], "category": "conflict", "kind": "Conflicting source citations",
+            "title": review["title"], "jurisdiction": item["jurisdiction"], "sourceRecordId": item["id"],
+            "provision": "Bihar · Act number in the India Code record and the enacted Gazette heading",
+            "summary": summary,
+            "limits": "This finding compares Act identifiers. Validity, commencement and subsequent amendments require separate legal evidence.",
+            "sources": [
+                source("India Code, Bihar Act record, Act Number field", item["url"]),
+                source(f"Bihar Gazette Extraordinary, 14 March 2024, issue {review['gazette_issue']}, "
+                       f"English heading, PDF page {page}", f"{review['gazette_url']}#page={page}")],
+        })
+    return entries
 
 
 def status_register(findings, observations=None):
@@ -42,7 +73,7 @@ def status_register(findings, observations=None):
                         {"title": "Legislative Department repeal directory", "url": DIRECTORY}],
             "related": "./status.html#entry/" + prior["id"],
         })
-    entries = enrich(historical + grey + conflicts)
+    entries = enrich(historical + grey + conflicts + bihar_citation_conflicts())
     ids = set()
     for row in entries:
         if not all(isinstance(row.get(key), str) and row[key].strip()

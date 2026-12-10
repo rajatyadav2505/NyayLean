@@ -44,15 +44,68 @@ inductive Comparison where
 
 /-- The returned day and setting constitute a common witness for opposite propositions. -/
 def compareNorms (a b : Norm) : Comparison :=
-  if a.issue != b.issue then .differentIssue
-  else if a.subject != b.subject then .differentScope
-  else match a.circumstances.find? (fun s => b.circumstances.contains s) with
+  if a.issue ≠ b.issue then .differentIssue
+  else if a.subject ≠ b.subject then .differentScope
+  else match a.circumstances.find? (fun s => decide (s ∈ b.circumstances)) with
     | none => .differentScope
     | some setting =>
       let day := max a.startDay b.startDay
       if min a.endDay b.endDay < day then .disjointPeriods
-      else if a.affirmed == b.affirmed then .compatible
+      else if a.affirmed = b.affirmed then .compatible
       else .opposed day setting
+
+/-- Both propositions apply to this factual setting and day, and give different
+answers to the same question about the same subject. -/
+structure OpposedAt (a b : Norm) (day : Nat) (setting : Setting) : Prop where
+  sameIssue : a.issue = b.issue
+  sameSubject : a.subject = b.subject
+  oppositeAnswers : a.affirmed ≠ b.affirmed
+  leftSetting : setting ∈ a.circumstances
+  rightSetting : setting ∈ b.circumstances
+  leftStart : a.startDay ≤ day
+  leftEnd : day ≤ a.endDay
+  rightStart : b.startDay ≤ day
+  rightEnd : day ≤ b.endDay
+
+/-- Every reported witness satisfies both scopes, including both time windows. -/
+theorem reported_opposition_is_witnessed (a b : Norm) (day : Nat) (setting : Setting)
+    (h : compareNorms a b = .opposed day setting) : OpposedAt a b day setting := by
+  by_cases hi : a.issue = b.issue
+  case neg => simp [compareNorms, hi] at h
+  by_cases hu : a.subject = b.subject
+  case neg => simp [compareNorms, hi, hu] at h
+  cases hs : a.circumstances.find? (fun s => decide (s ∈ b.circumstances)) with
+  | none => simp [compareNorms, hi, hu, hs] at h
+  | some found =>
+    by_cases hd : min a.endDay b.endDay < max a.startDay b.startDay
+    · simp [compareNorms, hi, hu, hs, hd] at h
+    by_cases hp : a.affirmed = b.affirmed
+    · simp [compareNorms, hi, hu, hs, hd, hp] at h
+    have out : Comparison.opposed (max a.startDay b.startDay) found = .opposed day setting := by
+      simpa [compareNorms, hi, hu, hs, hd, hp] using h
+    cases out
+    have overlap : max a.startDay b.startDay ≤ min a.endDay b.endDay := by omega
+    exact ⟨hi, hu, hp, List.mem_of_find?_eq_some hs, of_decide_eq_true (List.find?_some hs),
+      Nat.le_max_left _ _, Nat.le_trans overlap (Nat.min_le_left _ _),
+      Nat.le_max_right _ _, Nat.le_trans overlap (Nat.min_le_right _ _)⟩
+
+/-- Any actual overlap of the modeled scopes with opposite answers is detected.
+Several settings or days can witness one overlap; the checker returns one. -/
+theorem detects_opposition_iff (a b : Norm) :
+    (∃ day setting, compareNorms a b = .opposed day setting) ↔
+      ∃ day setting, OpposedAt a b day setting := by
+  constructor
+  · rintro ⟨day, setting, result⟩
+    exact ⟨day, setting, reported_opposition_is_witnessed a b day setting result⟩
+  · rintro ⟨day, setting, hi, hu, hp, hleft, hright, hls, hle, hrs, hre⟩
+    have overlap : max a.startDay b.startDay ≤ min a.endDay b.endDay :=
+      Nat.le_trans (Nat.max_le.mpr ⟨hls, hrs⟩) (Nat.le_min.mpr ⟨hle, hre⟩)
+    have hd : ¬ min a.endDay b.endDay < max a.startDay b.startDay := by omega
+    cases hs : a.circumstances.find? (fun s => decide (s ∈ b.circumstances)) with
+    | none =>
+      exact False.elim ((List.find?_eq_none.mp hs) setting hleft (decide_eq_true hright))
+    | some found =>
+      exact ⟨max a.startDay b.startDay, found, by simp [compareNorms, hi, hu, hs, hd, hp]⟩
 
 /-! Article 13(1),(2),(4). The finding concerns one identified extent of the law.
 No blanket invalidation of the whole instrument follows. Basic-structure review
@@ -78,7 +131,8 @@ def article13 (kind : InstrumentType) (assessment : Finding) : Article13Result :
   | .postConstitutionStateLaw, .inconsistentWithPartIII => .voidToExtent13_2
 
 theorem art368_outside_article13 (f : Finding) :
-    article13 .article368Amendment f = .outsideArticle13 := rfl
+    article13 .article368Amendment f = .outsideArticle13 := by
+  cases f <;> rfl
 
 /-- Article 13(3)(a) gives an inclusive definition of law. This type records
 the expressly listed forms only. Its Boolean argument records a finding of

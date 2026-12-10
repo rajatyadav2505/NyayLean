@@ -8,6 +8,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -17,11 +19,17 @@ from pathlib import Path
 from time import sleep
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from uuid import UUID
+
+if __package__:
+    from .india_code import pages as dspace_pages
+else:
+    from india_code import pages as dspace_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDLE = re.compile(r"(?:^|/)handle/(\d+/\d+)(?:/|$)")
 BITSTREAM = re.compile(r"(?:^|/)bitstream/(?:handle/)?(\d+/\d+)/.+\.pdf$", re.I)
-HOSTS = {"indiacode.nic.in", "www.indiacode.nic.in"}
+HOSTS = {"indiacode.nic.in", "www.indiacode.nic.in", "indiacode.gov.in", "www.indiacode.gov.in"}
 AGENT = "NyayLean/0.1 (public Act research; https://github.com/rajatyadav2505/NyayLean)"
 
 
@@ -109,10 +117,12 @@ def valid_copy(cache, receipt):
     return path.is_file() and path.stat().st_size == receipt.get("bytes") and file_hash(path) == digest
 
 
-def fetch_pdf(url, cache, fetch, refresh):
+def fetch_pdf(url, cache, fetch, refresh, expected=None):
+    expected = expected or {}
     receipt_path = cache / "urls" / (key_for(url) + ".json")
     prior = read_json(receipt_path)
-    if not refresh and prior.get("url") == url and valid_copy(cache, prior):
+    if (not refresh and prior.get("url") == url and prior.get("source_metadata", {}) == expected
+            and valid_copy(cache, prior)):
         return prior
     pdfs = cache / "pdf"
     pdfs.mkdir(parents=True, exist_ok=True)
@@ -121,18 +131,29 @@ def fetch_pdf(url, cache, fetch, refresh):
     try:
         with fetch(url) as response, pending.open("wb") as out:
             sha = hashlib.sha256()
+            check = expected.get("checksum", {})
+            algorithm = check.get("checkSumAlgorithm", "").lower().replace("-", "")
+            source_digest = hashlib.new(algorithm) if algorithm else None
             head = response.read(1024)
             if not head.startswith(b"%PDF-"):
                 raise ValueError(f"{url} did not return a PDF")
             sha.update(head)
+            if source_digest:
+                source_digest.update(head)
             out.write(head)
             for chunk in iter(lambda: response.read(1024 * 1024), b""):
                 sha.update(chunk)
+                if source_digest:
+                    source_digest.update(chunk)
                 out.write(chunk)
             length = response.headers.get("Content-Length")
             if length is not None and out.tell() != int(length):
                 raise ValueError(f"truncated PDF: {url}")
-            receipt = {"url": url, "final_url": response.geturl(), "sha256": sha.hexdigest(),
+            if expected.get("bytes", out.tell()) != out.tell():
+                raise ValueError(f"DSpace size mismatch: {url}")
+            if source_digest and source_digest.hexdigest() != check["value"].lower():
+                raise ValueError(f"DSpace checksum mismatch: {url}")
+            receipt = {"source_metadata": expected, "url": url, "final_url": response.geturl(), "sha256": sha.hexdigest(),
                        "bytes": out.tell(), "retrieved_at": timestamp()}
         with pending.open("rb") as payload:
             payload.seek(max(0, receipt["bytes"] - 2048))
@@ -148,34 +169,113 @@ def fetch_pdf(url, cache, fetch, refresh):
         pending.unlink(missing_ok=True)
 
 
-def collect(row, cache, fetch, refresh):
-    page = validate_official_url(row["url"])
+def collection_pages(endpoint, key, fetch):
+    def fetch_json(url):
+        with fetch(url) as response:
+            return json.load(response)
+
+    yield from dspace_pages(endpoint, key, 100, fetch_json)
+
+
+def dspace_attachments(item, fetch):
+    api = "https://indiacode.gov.in/server/api/core"
+    attachments = {}
+    for bundle in collection_pages(f"{api}/items/{UUID(item)}/bundles", "bundles", fetch):
+        if bundle["name"] != "ORIGINAL":
+            continue
+        endpoint = f"{api}/bundles/{UUID(bundle['uuid'])}/bitstreams"
+        for asset in collection_pages(endpoint, "bitstreams", fetch):
+            if asset.get("bundleName") != "ORIGINAL" or not asset["name"].lower().endswith(".pdf"):
+                continue
+            link = asset["_links"]["content"]["href"]
+            if link != f"{api}/bitstreams/{UUID(asset['uuid'])}/content":
+                raise ValueError(f"unexpected DSpace content link: {link}")
+            attachments[link] = {"filename": asset["name"], "bytes": asset["sizeBytes"],
+                                 "checksum": asset.get("checkSum", {})}
+    return attachments
+
+
+def item_id(page):
+    parts = urlsplit(page)
+    if parts.hostname in {"indiacode.gov.in", "www.indiacode.gov.in"}:
+        match = re.fullmatch(r"/items/([a-fA-F0-9-]+)/?", parts.path)
+        if match:
+            return str(UUID(match.group(1)))
+    return None
+
+
+def discover(row, page, fetch):
+    item = item_id(page)
+    if item:
+        return dspace_attachments(item, fetch), "India Code item, ORIGINAL bundle and PDF bitstreams"
     match = HANDLE.search(urlsplit(page).path)
     if not match:
-        raise ValueError(f"no India Code Act handle in {page}")
-    record_path = cache / "records" / (key_for(row["id"]) + ".json")
-    prior = read_json(record_path)
-    if (not refresh and prior.get("source") == row and prior.get("attachments")
-            and all(valid_copy(cache, item) for item in prior["attachments"])):
-        return "cached"
+        raise ValueError(f"no India Code Act handle or item UUID in {page}")
     parser = Attachments(page, match.group(1))
     if row.get("pdf_url"):
         parser.add(row["pdf_url"])
         if not parser.urls:
             raise ValueError("explicit PDF does not match the India Code handle")
-        discovery = "specified edition URL"
+        description = "specified edition URL"
     else:
         with fetch(page) as response:
             parser.page = response.geturl()
             parser.feed(response.read().decode(response.headers.get_content_charset() or "utf-8", "replace"))
         parser.close()
-        discovery = "PDF links to this handle on the Act detail page"
-    if not parser.urls:
-        raise ValueError("no matching PDF link found on the Act detail page")
-    documents = [fetch_pdf(url, cache, fetch, refresh) for url in sorted(parser.urls)]
+        description = "PDF links to this handle on the Act detail page"
+    return {url: {} for url in parser.urls}, description
+
+
+def collect(row, cache, fetch, refresh):
+    page = validate_official_url(row.get("detail_url") or row["url"])
+    record_path = cache / "records" / (key_for(row["id"]) + ".json")
+    prior = read_json(record_path)
+    # Earlier receipts can contain valid PDFs from an incomplete API page sequence.
+    paginated = item_id(page) is not None
+    if (not refresh and prior.get("source") == row and prior.get("attachments")
+            and (not paginated or prior.get("verified_pagination") is True)
+            and all(valid_copy(cache, item) for item in prior["attachments"])):
+        return "cached"
+    attachments, discovery = discover(row, page, fetch)
+    if not attachments:
+        raise ValueError("no matching original PDF found for the Act")
+    documents = []
+    for url, metadata in sorted(attachments.items()):
+        receipt = fetch_pdf(url, cache, fetch, refresh, expected=metadata)
+        documents.append({**receipt, **({"dspace": metadata} if metadata else {})})
     save_json(record_path, {"source": row, "retrieved_at": timestamp(), "discovery": discovery,
+                            **({"verified_pagination": True} if paginated else {}),
                             "status": "downloaded", "attachments": documents})
     return "downloaded"
+
+
+def extract_text(cache, record_id, executable):
+    """Keep the page breaks and identify each extracted text by its source PDF hash."""
+    record = read_json(cache / "records" / (key_for(record_id) + ".json"))
+    destination = cache / "text"
+    destination.mkdir(parents=True, exist_ok=True)
+    for item in record["attachments"]:
+        source_hash = item["sha256"]
+        target = destination / (source_hash + ".txt")
+        receipt_path = target.with_suffix(".json")
+        prior = read_json(receipt_path)
+        if (prior.get("pdf_sha256") == source_hash and target.is_file()
+                and prior.get("text_sha256") == file_hash(target)):
+            continue
+        with tempfile.NamedTemporaryFile(dir=destination, delete=False) as handle:
+            pending = Path(handle.name)
+        try:
+            subprocess.run([executable, "-layout", "-enc", "UTF-8",
+                            str(cache / "pdf" / (source_hash + ".pdf")), str(pending)],
+                           check=True, capture_output=True)
+            if not pending.read_bytes().strip():
+                raise ValueError(f"PDF {source_hash} has no extractable text; OCR would require separate review")
+            receipt = {"pdf_sha256": source_hash, "text_sha256": file_hash(pending),
+                       "method": "pdftotext -layout -enc UTF-8", "generated_at": timestamp()}
+            os.replace(pending, target)
+            save_json(receipt_path, receipt)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 def main():
@@ -184,11 +284,15 @@ def main():
     parser.add_argument("--inventory", type=Path, default=ROOT / "data/india_code/central_acts.jsonl")
     parser.add_argument("--id", action="append", help="select an inventory ID, repeatable")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--extract-text", action="store_true", help="also derive searchable, page-broken text with Poppler pdftotext")
     parser.add_argument("--refresh", action="store_true", help="re-read sources and retain both editions if changed")
     parser.add_argument("--delay", type=float, default=0.5, help="seconds between HTTP requests")
     args = parser.parse_args()
     if (args.limit is not None and args.limit < 1) or args.delay < 0:
         parser.error("--limit must be positive and --delay nonnegative")
+    extractor = shutil.which("pdftotext") if args.extract_text else None
+    if args.extract_text and not extractor:
+        parser.error("--extract-text requires the Poppler pdftotext executable")
     opener = build_opener(OfficialRedirect())
 
     def fetch(url):
@@ -206,10 +310,12 @@ def main():
             failure = args.cache / "failures" / (key_for(row["id"]) + ".json")
             try:
                 result = collect(row, args.cache, fetch, args.refresh)
+                if extractor:
+                    extract_text(args.cache, row["id"], extractor)
                 cached += result == "cached"
                 downloaded += result == "downloaded"
                 failure.unlink(missing_ok=True)
-            except (OSError, ValueError, HTTPException) as error:
+            except (OSError, ValueError, KeyError, HTTPException, subprocess.SubprocessError) as error:
                 failed += 1
                 save_json(failure, {"source": row, "at": timestamp(), "error": str(error)})
                 print(f'{row["id"]}: {error}', file=sys.stderr)

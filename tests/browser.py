@@ -1,0 +1,178 @@
+"""Smoke-test a built NyayLean site with Chromium. Run after scripts/site.py."""
+import os
+import shutil
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def save_screenshot(page, name):
+    if target := os.environ.get("RUNNER_TEMP"):
+        page.screenshot(path=str(Path(target) / ("nyaylean-" + name + ".png")))
+
+
+def desktop_checks(page, base):
+    page.goto(base + "/web/")
+    expect(page.locator("#record-detail h2")).to_contain_text("Rajnesh")
+    expect(page.locator("#record-detail pre code")).to_contain_text("theorem")
+    save_screenshot(page, "explorer")
+
+    page.get_by_role("button", name="Acts", exact=True).click()
+    page.locator("#search").fill("transfer of requests")
+    expect(page.locator("#record-detail h2")).to_contain_text("Right to Information")
+    page.locator("#search").fill("absent_qwerty123")
+    expect(page.locator("#record-count")).to_have_text("0 records")
+    page.get_by_role("button", name="Archive", exact=True).click()
+    page.locator("#search").fill("1950_1_88_334_EN.pdf")
+    expect(page.get_by_role("link", name="Open individual PDF")).to_have_attribute(
+        "href",
+        "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1950/english/1950_1_88_334_EN.pdf",
+    )
+    page.locator("#search").fill("")
+    page.get_by_role("button", name="All sources", exact=True).click()
+
+    page.locator("#nav-arguments").click()
+    page.locator("#topic-select").select_option("maintenance")
+    status = page.locator("#rule-disclose summary .badge")
+    missing = page.locator("#rule-disclose .missing-facts")
+    expect(status).to_have_text("Unknown")
+    expect(missing).to_contain_text("earlier maintenance proceeding")
+    page.locator('input[name="fact-prior"][value="yes"]').check()
+    expect(missing).to_contain_text("subsequent maintenance proceeding")
+    expect(missing).not_to_contain_text("earlier maintenance proceeding")
+    page.locator('input[name="fact-later"][value="yes"]').check()
+    expect(status).to_have_text("Supported")
+    expect(missing).to_contain_text("selected facts already support")
+    page.locator('input[name="fact-later"][value="no"]').check()
+    expect(status).to_have_text("Contradicted")
+    page.locator('input[name="fact-later"][value="yes"]').check()
+    for fact in ("award", "dispute", "material"):
+        page.locator(f'input[name="fact-{fact}"][value="yes"]').check()
+    expect(page.locator("#rule-twoDirections summary .badge")).to_have_text("Supported")
+    page.locator("#rule-twoDirections summary").click()
+    expect(page.locator("#rule-twoDirections .path")).to_contain_text("prior award")
+    expect(page.locator("#rule-twoDirections")).to_contain_text("Possible counterargument")
+    synth = page.locator("#combine-grounds")
+    synth.locator("summary").first.click()
+    expect(page.locator("#joint-result")).to_contain_text("3 grounds")
+    synth.locator('input[value="adjust"]').uncheck()
+    expect(page.locator("#joint-result")).to_contain_text("2 grounds")
+    expect(page.locator("#joint-result")).to_contain_text("generated from the selected grounds")
+    page.locator('input[name="fact-changed"][value="yes"]').check()
+    synth.locator('input[value="supplement"]').check()
+    expect(page.locator("#joint-result")).to_contain_text("1 of 2 joint paths supported")
+    expect(synth.locator(".joint-route")).to_have_count(2)
+    synth.locator(".joint-route summary").first.click()
+    expect(synth.locator(".joint-route").first.locator("ol")).to_have_count(3)
+    save_screenshot(page, "arguments")
+    page.locator("#clear-facts").click()
+    expect(page.locator("#rule-twoDirections summary .badge")).to_have_text("Unknown")
+    page.locator("#topic-select").select_option("remission")
+    expect(page.locator("#rule-sentenceState")).to_be_visible()
+
+    page.locator("#nav-international").click()
+    expect(page.get_by_role("heading", name="New Zealand")).to_be_visible()
+    expect(page.get_by_role("link", name="Read the tax code example")).to_have_attribute(
+        "href", "https://github.com/CatalaLang/catala-examples/tree/master/us_tax_code"
+    )
+
+    page.locator("#nav-maxims").click()
+    page.locator("#search").fill("Audi alteram partem")
+    expect(page.locator("#maxim-detail h2")).to_have_text("Audi alteram partem")
+    expect(page.locator("#maxim-detail")).to_contain_text("M.J. James")
+    expect(page.locator("#maxim-detail pre code")).to_contain_text("hearingGround")
+    expect(page.get_by_role("link", name="Read Broom")).to_have_attribute(
+        "href", "https://archive.org/details/cu31924022835551/page/n173/mode/2up"
+    )
+    page.locator("#search").fill("")
+    page.locator("#maxim-register").select_option("alphabet")
+    expect(page.locator("#maxim-count")).to_contain_text("618 OCR entries")
+    save_screenshot(page, "maxims")
+    page.locator("#nav-constitution").click()
+    expect(page.locator("main")).to_be_visible()
+    expect(page.locator("h1")).to_contain_text("Constitution")
+    page.locator("#article-search").fill("124A")
+    expect(page.locator("#article-detail")).to_contain_text("99th Amendment")
+    expect(page.locator("#article-count")).to_have_text("1 matching heading")
+    page.locator("#article-list").get_by_role("link").click()
+    expect(page).to_have_url(base + "/web/constitution.html#articles/124A")
+    page.get_by_role("link",name="Cross-references",exact=True).click()
+    page.locator("#edge-filter").fill("express exception")
+    page.locator("#edge-list").get_by_role("link", name="Art 368", exact=True).click()
+    expect(page.locator("#article-detail > h3")).to_have_text("Article 368")
+    page.reload()
+    expect(page.locator("#article-detail > h3")).to_have_text("Article 368")
+    page.locator("#article-detail").get_by_role("link", name="Art 13", exact=True).first.click()
+    expect(page.locator("#article-detail > h3")).to_have_text("Article 13")
+    page.go_back()
+    expect(page.locator("#article-detail > h3")).to_have_text("Article 368")
+    page.go_forward()
+    expect(page.locator("#article-detail > h3")).to_have_text("Article 13")
+    page.get_by_role("link",name="Cross-references",exact=True).click()
+    page.locator("#edge-filter").fill("overruling")
+    expect(page.locator("#edge-list")).to_contain_text("Puttaswamy")
+    page.get_by_role("link",name="Conflict checks",exact=True).click()
+    expect(page.locator("#conflict-list article").first).to_be_visible()
+    save_screenshot(page, "conflicts")
+
+
+def mobile_checks(page, base):
+    page.goto(base + "/web/")
+    expect(page.locator("#record-detail h2")).to_contain_text("Rajnesh")
+    menu = page.locator(".mobile-nav")
+    expect(menu).to_be_visible()
+    menu.locator("summary").click()
+    menu.get_by_role("link", name="Arguments", exact=True).click()
+    expect(page.locator("#arguments-title")).to_be_visible()
+    expect(menu.locator("nav")).to_be_hidden()
+    save_screenshot(page, "mobile-arguments")
+    menu.locator("summary").click()
+    menu.get_by_role("link", name="Maxims", exact=True).click()
+    expect(page.locator("#maxim-list .record-button").first).to_be_visible()
+    page.goto(base + "/web/constitution.html#articles/999")
+    expect(page.locator("#article-detail")).to_contain_text("not listed")
+    page.locator("#article-search").fill("Article 21A")
+    expect(page.locator("#article-detail > h3")).to_have_text("Article 21A")
+    expect(page).to_have_url(base + "/web/constitution.html#articles")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Mobile horizontal overflow"
+
+
+def main():
+    if not (DIST / "web" / "records.json").is_file():
+        raise SystemExit("Build the site with python3 scripts/site.py first")
+    handler = partial(QuietHandler, directory=str(DIST))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            with sync_playwright() as playwright:
+                executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE") or shutil.which("google-chrome")
+                browser = playwright.chromium.launch(executable_path=executable, headless=True)
+                errors = []
+                for width, height, check in ((1440, 1024, desktop_checks), (390, 844, mobile_checks)):
+                    page = browser.new_page(viewport={"width": width, "height": height})
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+                    check(page, "http://127.0.0.1:" + str(server.server_port))
+                    page.close()
+                browser.close()
+                assert not errors, errors
+        finally:
+            server.shutdown()
+            worker.join()
+    print("Desktop and mobile browser checks passed")
+
+
+if __name__ == "__main__":
+    main()

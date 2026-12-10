@@ -1,0 +1,25 @@
+{
+  "author": "Herbert Broom",
+  "title": "A Selection of Legal Maxims, Classified and Illustrated",
+  "edition": "Seventh American, from the fifth London edition",
+  "publisher": "T. & J. W. Johnson & Co., Philadelphia",
+  "year": 1874,
+  "public_scan": "https://archive.org/details/cu31924022835551",
+  "pdf_sha256": "6ca939fbd3fba3a39337ca4ffbfdd198bd2b99ecaee150cf3013866e959c36d8",
+  "bytes": 28424053,
+  "chapter_contents_pdf_pages": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "chapter_headings": 105,
+  "alphabetical_register_pdf_pages": [
+    23,
+    35
+  ],
+  "alphabetical_ocr_entries": 618,
+  "page_numbering": "Headword page is the bracketed page printed in the volume. contents_leaf and text_leaf are zero-based Internet Archive leaves for the contents and heading respectively. Supplemental pdf_page and end_pdf_page are one-based physical PDF pages.",
+  "scope": "The chapter index transcribes the headings and adds modern English glosses. The alphabetical register preserves the historical OCR and includes variants and entries also found among the chapter headings. Indian authority links are separate.",
+  "alphabetical_sha256": "254269dcf74e5e7dd42ad0a349ff4dc720fbbd5bf64776c1a65c6839688180ae"
+}

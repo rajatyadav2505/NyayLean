@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/source-documents.yml'
+      - 'data/act_texts/selected_editions.jsonl'
+      - 'data/constitution/edition.json'
+      - 'scripts/act_texts.py'
+      - 'scripts/india_code.py'
 permissions:
   contents: read
 jobs:
@@ -24,14 +28,21 @@ jobs:
           assert data.startswith(b'%PDF-') and b'%%EOF' in data[-4096:]
           result=dict(edition=json.load(open("data/constitution/edition.json")),bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
           pathlib.Path("receipts/constitution.json").write_text(json.dumps(result, indent=2))
+          assert result['sha256'] == result['edition']['sha256']
           print(result)
           PY
       - name: Verify sample official bare Act files
         if: always()
+        run: python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory data/act_texts/selected_editions.jsonl
+      - name: Collect successful and failed Act receipts
+        if: always()
         run: |
-          mkdir -p receipts
-          python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory data/act_texts/selected_editions.jsonl
-          cp "$RUNNER_TEMP"/acts/urls/*.json receipts/
+          mkdir -p receipts/acts
+          for kind in records urls editions failures; do
+            if [[ -d "$RUNNER_TEMP/acts/$kind" ]]; then
+              cp -R "$RUNNER_TEMP/acts/$kind" receipts/acts/
+            fi
+          done
       - name: Preserve verification receipts
         if: always()
         uses: actions/upload-artifact@v4

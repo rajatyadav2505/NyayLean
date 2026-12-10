@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import sys
@@ -62,6 +63,65 @@ class ActTextsTest(unittest.TestCase):
             self.assertEqual(len(versions), 2)
             record = json.loads(next((dest / "records").glob("*.json")).read_text())
             self.assertEqual({item['url'] for item in record['attachments']}, {PDF, HINDI})
+
+    def test_dspace_original_paginated_and_source_checksum(self):
+        item = "1160b94f-e0b1-43a8-bdef-09578ac7b54d"
+        bundle = "db70ff24-1ca2-483a-8ac7-80f69d9ba412"
+        thumbnail = "0c0cbe30-970a-4152-9f57-1cf0917ca61a"
+        asset = "1de388a0-2d01-4bd4-bb84-0de40714f5dc"
+        api = "https://indiacode.gov.in/server/api/core"
+        url = f"{api}/bitstreams/{asset}/content"
+        pdf = b"%PDF-1.5\nfixture\n%%EOF"
+        file = {"uuid": asset, "name": "a2025-19.pdf", "bundleName": "ORIGINAL",
+                "sizeBytes": len(pdf), "_links": {"content": {"href": url}},
+                "checkSum": {"checkSumAlgorithm": "MD5", "value": "0" * 32}}
+        endpoints = {
+            f"{api}/items/{item}/bundles?size=100&page=0": {
+                "page": {"number": 0, "totalPages": 2, "totalElements": 2},
+                "_embedded": {"bundles": [{"name": "THUMBNAIL", "uuid": thumbnail}]}},
+            f"{api}/items/{item}/bundles?size=100&page=1": {
+                "page": {"number": 1, "totalPages": 2, "totalElements": 2},
+                "_embedded": {"bundles": [{"name": "ORIGINAL", "uuid": bundle}]}},
+            f"{api}/bundles/{bundle}/bitstreams?size=100&page=0": {
+                "page": {"number": 0, "totalPages": 1, "totalElements": 1},
+                "_embedded": {"bitstreams": [file]}},
+        }
+        row = {"id": item, "title": "Test", "url": f"https://indiacode.gov.in/items/{item}"}
+        requests = []
+
+        def fetch(request):
+            requests.append(request)
+            return Response(pdf if request == url else json.dumps(endpoints[request]).encode(), request)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                act_texts.collect(row, dest, fetch, False)
+            self.assertFalse(list((dest / "pdf").glob("*.pdf")))
+            file["checkSum"]["value"] = hashlib.md5(pdf).hexdigest()
+            self.assertEqual(act_texts.collect(row, dest, fetch, False), "downloaded")
+            self.assertEqual(act_texts.collect(row, dest, None, False), "cached")
+
+            # Revisit old receipts once to verify their attachment lists. Keep local PDF objects.
+            receipt_path = next((dest / "records").glob("*.json"))
+            prior = act_texts.read_json(receipt_path)
+            del prior["verified_pagination"]
+            act_texts.save_json(receipt_path, prior)
+            requests.clear()
+            self.assertEqual(act_texts.collect(row, dest, fetch, False), "downloaded")
+            self.assertCountEqual(requests, endpoints.keys())
+            self.assertEqual(act_texts.collect(row, dest, None, False), "cached")
+
+            verified = receipt_path.read_bytes()
+            endpoint = f"{api}/bundles/{bundle}/bitstreams?size=100&page=0"
+            endpoints[endpoint]["page"]["totalElements"] = 2
+            with self.assertRaisesRegex(ValueError, "observed 1 of 2"):
+                act_texts.collect(row, dest, fetch, True)
+            self.assertEqual(receipt_path.read_bytes(), verified)
+            endpoints[endpoint]["_embedded"]["bitstreams"].append(file)
+            with self.assertRaisesRegex(ValueError, "duplicate bitstreams ID"):
+                act_texts.collect(row, dest, fetch, True)
+            self.assertEqual(receipt_path.read_bytes(), verified)
 
     def test_wrong_handle_pdf_cannot_satisfy_a_record(self):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, "does not match"):

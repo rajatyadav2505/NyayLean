@@ -69,6 +69,29 @@ jobs:
           publish_dir: dist
           publish_branch: gh-pages
           enable_jekyll: false
+      - name: Verify the published explorer and its data over HTTPS
+        run: |
+          python3 - <<'PYTHON'
+          import json, time
+          from urllib.request import Request, urlopen
+          base = "https://raw.githack.com/rajatyadav2505/NyayLean/gh-pages/web/"
+          def read(name):
+              request = Request(base + name, headers={"User-Agent": "NyayLean public deployment check"})
+              with urlopen(request, timeout=25) as response:
+                  return response.read(), response.headers.get_content_type()
+          for attempt in range(5):
+              try:
+                  home, kind = read("index.html")
+                  assert kind == "text/html" and b"NyayLean" in home, "Public route did not serve explorer HTML"
+                  statuses = json.loads(read("status.json")[0])
+                  assert {"grey","outdated","conflict"} <= {row["category"] for row in statuses["entries"]}
+                  print(f"Verified {base}index.html and {len(statuses['entries'])} public legal status findings")
+                  break
+              except Exception:
+                  if attempt == 4:
+                      raise
+                  time.sleep(10)
+          PYTHON
   pages:
     needs: [check, publish]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

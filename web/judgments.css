@@ -1,0 +1,30 @@
+#audit-notice, #audit-citation, .audit-category { color: var(--muted); font-size: .95rem; }
+#audit-notice:empty { display: none; }
+#audit-workspace { margin-top: 1.25rem; overflow-wrap: anywhere; }
+#audit-summary { max-width: 78ch; line-height: 1.5; margin-block: .4rem .65rem; }
+.audit-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.5fr); gap: clamp(1.5rem, 4vw, 4rem); }
+#audit-findings { padding-block: 1.1rem; }
+#audit-findings a { display: block; border-bottom: 1px solid var(--line); padding: .75rem .7rem; text-decoration: none; color: var(--forest); }
+#audit-findings a[aria-current] { background: var(--pale); box-shadow: inset 3px 0 var(--rust); }
+#audit-findings a:hover { text-decoration: underline; }
+.audit-category { display: block; margin: 0 0 .2rem; }
+#audit-finding { padding: 1.25rem 0; min-width: 0; }
+#audit-finding h3 { color: var(--forest); font-size: clamp(1.45rem, 3vw, 2rem); margin: .2rem 0 .5rem; }
+#audit-finding h4, #audit-finding h5 { color: var(--forest); font-size: 1.17rem; margin-block: 1rem .4rem; }
+#audit-finding p, #audit-finding li, #audit-book p, #audit-book li { line-height: 1.5; max-width: 78ch; }
+#audit-finding p { margin-block: .4rem .7rem; }
+.audit-quote { border-left: 3px solid var(--rust); margin: 1rem 0; padding: .5rem 1rem; background: var(--pale); }
+.audit-quote strong, .audit-quote span { display: block; }
+.audit-quote span { margin-top: .4rem; }
+.audit-scenario { padding: .6rem 1rem; border: 1px solid var(--line); margin-block: .8rem; }
+.audit-scenario ul { padding-left: 1.25rem; margin: .25rem 0 .8rem; }
+.audit-scenario h5 { margin: .3rem 0 .5rem !important; }
+.audit-principle, #audit-book { border-block-start: 1px solid var(--line); padding: .7rem 0; }
+#audit-workspace summary { cursor: pointer; color: var(--forest); font-weight: bold; }
+#audit-book { margin-bottom: 1.5rem; }
+.audit-model { margin-block: 1.2rem; border-block-start: 2px solid var(--rule); }
+.audit-page-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+@media (max-width: 740px) {
+  .audit-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #audit-findings a { padding: .55rem .7rem; }
+}

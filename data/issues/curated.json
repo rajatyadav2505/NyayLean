@@ -117,5 +117,71 @@
         "url": "https://www.legislative.gov.in/static/uploads/2025/06/2a31f28fa8868c99c1f27cf7cb570547.pdf#page=1"
       }
     ]
+  },
+  {
+    "id": "up-bengal-indigo-1836",
+    "category": "outdated",
+    "kind": "Territorial statutory repeal",
+    "title": "Bengal Indigo Contracts Act, 1836 in Uttar Pradesh",
+    "jurisdiction": "Uttar Pradesh",
+    "sourceRecordId": "c0f13927-0af8-46f3-a87a-0a942e8f7af9",
+    "provision": "Uttar Pradesh Revenue Code, 2006, sections 1 and 230 and First Schedule, List A, entry 5",
+    "summary": "Section 230 repealed Act 10 of 1836 in Uttar Pradesh on 11 February 2016. Section 230(2)(a) preserves any continuance of the earlier enactment in Uttarakhand against the effect of this repeal.",
+    "limits": "A present-day claim in Uttarakhand requires an independent check of that State’s law. Section 230(2) also saves accrued rights, liabilities and specified related proceedings.",
+    "timeline": [
+      [
+        "12 Dec 2012",
+        "The Uttar Pradesh Gazette published the Code as U.P. Act 8 of 2012."
+      ],
+      [
+        "11 Feb 2016",
+        "Section 230 commenced under the tranche recorded at section 1."
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Code, extent and commencement note, page 1",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/f50138e5-b801-4ade-b326-73043132a9e5/content#page=1"
+      },
+      {
+        "title": "Section 230, including the territorial saving, page 90",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/f50138e5-b801-4ade-b326-73043132a9e5/content#page=90"
+      },
+      {
+        "title": "First Schedule, List A, entry 5, page 94",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/f50138e5-b801-4ade-b326-73043132a9e5/content#page=94"
+      }
+    ]
+  },
+  {
+    "id": "maharashtra-city-bombay-municipal-supplementary-1888",
+    "category": "outdated",
+    "kind": "Territorial statutory repeal",
+    "title": "City of Bombay Municipal (Supplementary) Act, 1888 in Maharashtra",
+    "jurisdiction": "Maharashtra",
+    "sourceRecordId": "fa0a5278-f3c2-4a8a-ad2a-162a825125c5",
+    "provision": "Maharashtra Repealing Act, 2016, sections 2–3 and Schedule entry 3",
+    "summary": "Section 2 repeals the enactments in the Schedule. Entry 3 names the City of Bombay Municipal (Supplementary) Act, 1888 as Act XII of 1888.",
+    "limits": "Section 3 saves specified accrued rights, liabilities and remedies and protects other enactments that incorporated the repealed law. The administrative entry concerns Maharashtra.",
+    "timeline": [
+      [
+        "24 Aug 2016",
+        "The Maharashtra Gazette published Act XXXI of 2016, following the Governor’s assent."
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Maharashtra Gazette, section 2, page 1",
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/20250211472989.pdf#page=1"
+      },
+      {
+        "title": "Section 3 savings, page 2",
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/20250211472989.pdf#page=2"
+      },
+      {
+        "title": "Schedule, serial 3, page 3",
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/20250211472989.pdf#page=3"
+      }
+    ]
   }
 ]

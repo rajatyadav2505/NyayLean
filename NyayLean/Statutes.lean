@@ -1,5 +1,6 @@
 import NyayLean.Statutes.Schedules
 import NyayLean.Statutes.BankersBooks
+import NyayLean.Statutes.TerritorialRepeals
 import Std
 
 /-!

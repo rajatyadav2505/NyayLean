@@ -55,13 +55,18 @@ def enrich(entries):
     for serial in ("37", "92"):
         row = by_id["repeal-" + serial]
         row.update(kind="Repeal listed · commencement unverified", limits=(
-            "Section 60 of the Telecommunications Act contains the repeal and savings. The Minister’s account of provisions in force through 6 August 2026 omits section 60. An operative repeal date requires a notification bringing that section into force. The current catalogue still carries this Act."))
+            "Section 60 of the Telecommunications Act contains the repeal and savings. Four verified Gazette notices commence other provisions. The review through 10 December 2026 found no official notice appointing a date for section 60. A date for this repeal remains unverified."))
         row["timeline"][-1:] = [
             ["24 Dec 2023", "Section 60 of the enacted successor names this Act and provides savings."],
             ["6 Aug 2026", "The Ministry’s parliamentary answer lists commenced provisions. Its list omits section 60."],
+            ["21 Aug 2026", "Gazette notification S.O. 4616(E) commences section 3(7) only."],
             ["10 Dec 2026", "The operative date of section 60 remains unverified in this register."]]
         row["sources"].extend([source("Telecommunications Act, sections 1(3), 60 and 61", TELECOM),
-                               source("Ministry of Communications, Rajya Sabha answer 2090, part (a)", RAJYA_SABHA)])
+                               source("Ministry of Communications, Rajya Sabha answer 2090, part (a)", RAJYA_SABHA),
+                               source("S.O. 2408(E), sections appointed for 26 June 2024", "https://egazette.gov.in/WriteReadData/2024/254854.pdf"),
+                               source("S.O. 2623(E), sections appointed for 5 July 2024", "https://egazette.gov.in/WriteReadData/2024/255172.pdf"),
+                               source("S.O. 3368(E), sections 3(1) and 3(6), 23 June 2026", "https://egazette.gov.in/WriteReadData/2026/273762.pdf#page=2"),
+                               source("S.O. 4616(E), section 3(7), 21 August 2026", "https://egazette.gov.in/WriteReadData/2026/275656.pdf#page=2")])
     row = by_id["repeal-119"]
     row.update(kind="Partial statutory repeal", summary="Section 174(1) preserves the Central Excise Act in relation to goods covered by Union List entry 84. The repeal outside that exception is subject to the savings in section 174(2).",
                limits="Classify the goods, period and accrued duty, liability or proceeding before relying on the 1944 Act.")

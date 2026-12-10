@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discover NyayLean topics or evaluate one tri-state JSON request."""
+"""Discover topics, evaluate a modeled case, or check a caller-supplied inference."""
 import argparse
 import json
 import re
@@ -229,11 +229,71 @@ def analysis(rules, joints):
             "supportedRequests": supported, "unresolved": unresolved, "contradicted": contradicted}
 
 
+def submitted_inference(request, mode):
+    check_keys(request, {"schemaVersion", "operation", "atoms", "legalPremises", "facts", "conclusion"})
+    atoms = request["atoms"]
+    require(isinstance(atoms, dict) and 1 <= len(atoms) <= 10, "Declare between one and ten atoms.")
+    for key, label in atoms.items():
+        require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,47}", key) and text_ok(label, 512),
+                "Invalid atom identifier or description: " + key)
+    premises = request["legalPremises"]
+    require(isinstance(premises, list) and 1 <= len(premises) <= 16, "Supply 1–16 cited legal premises.")
+    nodes = 0
+
+    def expression(node, depth=1):
+        nonlocal nodes
+        nodes += 1
+        require(depth <= 24 and nodes <= 256, "Expressions exceed depth 24 or the 256-node budget.")
+        require(isinstance(node, dict) and len(node) == 1, "Each expression needs exactly one operator.")
+        operator, argument = next(iter(node.items()))
+        if operator == "atom":
+            require(isinstance(argument, str) and argument in atoms, "Expression uses an undeclared atom.")
+        elif operator == "not":
+            expression(argument, depth + 1)
+        else:
+            require(operator in ("and", "or", "implies") and isinstance(argument, list) and len(argument) == 2,
+                    "Use a declared atom, not, or a two-operand and, or or implies expression.")
+            for operand in argument:
+                expression(operand, depth + 1)
+
+    constraints = []
+    for premise in premises:
+        check_keys(premise, {"expression", "source", "pinpoint"})
+        require(text_ok(premise["source"], 512) and text_ok(premise["pinpoint"], 256),
+                "Each legal premise requires a citation and specific pinpoint.")
+        expression(premise["expression"])
+        constraints.append(premise["expression"])
+    expression(request["conclusion"])
+    states = validate_facts(request["facts"], atoms)
+    for key, state in states.items():
+        require(len(state["evidence"]) <= 8, "Use at most eight evidence references for " + key)
+        if state["value"] is not None:
+            require(state["evidence"], "A known factual assignment requires an evidence reference for " + key)
+            atom = {"atom": key}
+            constraints.append(atom if state["value"] else {"not": atom})
+
+    from inference_logic import InferenceMismatch, check_inference
+    try:
+        verdict = check_inference(list(atoms), constraints, request["conclusion"], mode=mode)
+    except InferenceMismatch as exc:
+        raise AgentError("engine_inconsistent", str(exc)) from exc
+    except RuntimeError as exc:
+        raise AgentError("engine_unavailable", str(exc)) from exc
+    except ValueError as exc:
+        raise AgentError("invalid_request", str(exc)) from exc
+    return {**request, "ok": True, **verdict, "legalSourceStatus": "caller_cited_unverified",
+            "legalAcceptance": "unresolved", "priorUse": "unresolved",
+            "engine": {"mode": "live-lean" if mode == "live" else "verified-enumeration",
+                       "model": "NyayLean.Reasoning", "valuations": 2 ** len(atoms)}}
+
+
 def handle(request, mode="live"):
     require(isinstance(request, dict), "Request must be an object.")
     require(request.get("schemaVersion") == VERSION, "Supported schemaVersion is 1.0.")
     op = request.get("operation")
-    require(op in ("discover", "evaluate"), "operation must be discover or evaluate.")
+    if op == "checkInference":
+        return submitted_inference(request, mode)
+    require(op in ("discover", "evaluate"), "operation must be discover, evaluate or checkInference.")
     spec = json.loads(SPEC.read_text())
     base = {"schemaVersion": VERSION, "ok": True, "operation": op}
     if op == "discover":

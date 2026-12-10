@@ -10,6 +10,9 @@
       "$ref": "#/$defs/evaluate"
     },
     {
+      "$ref": "#/$defs/checkInference"
+    },
+    {
       "$ref": "#/$defs/error"
     }
   ],
@@ -977,6 +980,314 @@
       "required": [],
       "additionalProperties": false,
       "description": "The evaluator additionally checks that party and source IDs are unique in their lists and that every reference resolves to a declared ID."
+    },
+    "inferenceExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "atom": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+            }
+          },
+          "required": [
+            "atom"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/inferenceExpression"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "and": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "and"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "or": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "or"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "implies": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "implies"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "checkInference": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "ok": {
+          "const": true
+        },
+        "operation": {
+          "const": "checkInference"
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "counterexample",
+            "inconsistentPremises"
+          ]
+        },
+        "counterexample": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 10,
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+              },
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            }
+          ]
+        },
+        "atoms": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 10,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          }
+        },
+        "legalPremises": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "expression": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "\\S"
+              },
+              "pinpoint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "expression",
+              "source",
+              "pinpoint"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "facts": {
+          "type": "object",
+          "maxProperties": 10,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S"
+                },
+                "maxItems": 8,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "evidence"
+                  ],
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/inferenceExpression"
+        },
+        "engine": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "live-lean",
+                "verified-enumeration"
+              ]
+            },
+            "model": {
+              "const": "NyayLean.Reasoning"
+            },
+            "valuations": {
+              "enum": [
+                2,
+                4,
+                8,
+                16,
+                32,
+                64,
+                128,
+                256,
+                512,
+                1024
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "model",
+            "valuations"
+          ],
+          "additionalProperties": false
+        },
+        "legalSourceStatus": {
+          "const": "caller_cited_unverified"
+        },
+        "legalAcceptance": {
+          "const": "unresolved"
+        },
+        "priorUse": {
+          "const": "unresolved"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "ok",
+        "operation",
+        "status",
+        "counterexample",
+        "atoms",
+        "legalPremises",
+        "facts",
+        "conclusion",
+        "engine",
+        "legalSourceStatus",
+        "legalAcceptance",
+        "priorUse"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "counterexample"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counterexample": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "counterexample": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

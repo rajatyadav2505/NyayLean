@@ -1,13 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "NyayLean agent request v1.0",
-  "description": "Run discover against the same checkout for its topic and fact identifiers. Each evaluation addresses one registered topic under the supplied fact assumptions. Omitted or null-valued facts are unknown.",
+  "description": "Run discover against the same checkout for its topic and fact identifiers. Each evaluation addresses one registered topic under the supplied fact assumptions. Omitted or null-valued facts are unknown. Use checkInference to evaluate an original, source-cited propositional argument.",
   "oneOf": [
     {
       "$ref": "#/$defs/discover"
     },
     {
       "$ref": "#/$defs/evaluate"
+    },
+    {
+      "$ref": "#/$defs/checkInference"
     }
   ],
   "$defs": {
@@ -777,6 +780,211 @@
           }
         }
       }
+    },
+    "inferenceExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "atom": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+            }
+          },
+          "required": [
+            "atom"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/inferenceExpression"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "and": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "and"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "or": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "or"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "implies": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "implies"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "checkInference": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "operation": {
+          "const": "checkInference"
+        },
+        "atoms": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 10,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          }
+        },
+        "legalPremises": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "expression": {
+                "$ref": "#/$defs/inferenceExpression"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "\\S"
+              },
+              "pinpoint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "expression",
+              "source",
+              "pinpoint"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "facts": {
+          "type": "object",
+          "maxProperties": 10,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S"
+                },
+                "maxItems": 8,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "evidence"
+                  ],
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/inferenceExpression"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "operation",
+        "atoms",
+        "legalPremises",
+        "facts",
+        "conclusion"
+      ],
+      "additionalProperties": false,
+      "$comment": "The evaluator also checks that fact and expression identifiers are declared in atoms, that each expression has depth at most 24, and that all expressions together have at most 256 nodes."
     }
   },
   "$comment": "Case assertions record attributed statements separately from supplied fact values. The CLI checks duplicate JSON keys, unique party and source IDs, resolved party and source references, and calendar dates. Enable date format checking when validating with an external schema implementation."

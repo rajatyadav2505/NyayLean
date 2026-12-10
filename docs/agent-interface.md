@@ -100,6 +100,10 @@ The fictional parties agree that a later Maharashtra maintenance application con
 
 Read the individual rule results. Its structured ledger deliberately records competing assertions about the same `award` fact while its scenario value remains `null`. The example supports `disclose`, leaves `adjust` conditional on `award`, contradicts the factual basis of `variation` and leaves `production` conditional on `material`. The court still decides what to grant. To see the difference an operative order could make, use a separate copy and change only `award.value` to `true`. Mark the new reference or state expressly that this is a hypothetical. A citation for the disclosure and adjustment directions is *Rajnesh v Neha*, 2020 INSC 631, Part B, VI(a)(i)–(iii), p. 55. [Judgment at the Chhattisgarh State Judicial Academy](https://www.csja.gov.in/study/Rajnesh%20Vs.%20Neha.pdf#page=55)
 
+## Test an argument outside the registered topics
+
+Send a `checkInference` request through the same CLI or `nyaylean_query` MCP tool. Translate the proposed reasoning into propositions and identify the source and pinpoint supporting each legal premise. Run competing factual accounts separately. A counterexample identifies a possible combination of assumptions that defeats the inference. The response records legal acceptance and prior use as unresolved. [Inference format and sample](check-inference.md)
+
 ## Check whether an argument appears in the court records
 
 Use the [private Supreme Court page search](private-sci-search.md) to look for a distinctive phrase in the verified court PDFs. It returns the case and physical PDF page. Read that page to identify who advanced the point and how the court treated it. Record the query, source edition and pages searched. Different wording, unreported submissions and pages without extractable text can all leave prior use unresolved.

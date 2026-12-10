@@ -23,7 +23,7 @@ def tool_catalog():
     return [
         {"name": "nyaylean_discover", "description": "List the modeled Indian-law topics and the precise fact identifiers to use for a litigant's case.",
          "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
-        {"name": "nyaylean_query", "description": "Evaluate a versioned case intake using the server’s selected engine, or discover the register. Returns the engine mode, legal sources, conditional arguments, counterarguments and missing evidence.",
+        {"name": "nyaylean_query", "description": "Use discover to list topics, evaluate to enumerate arguments for a case, or checkInference to test a caller’s own cited premises and conclusion. Results identify the engine mode and any counterexample to the proposed inference.",
          "inputSchema": {"type": "object", **schema}},
     ]
 

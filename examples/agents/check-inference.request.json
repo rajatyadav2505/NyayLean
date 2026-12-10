@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "operation": "checkInference",
+  "atoms": {
+    "governingLaw": "The identified proposition is law declared by the Supreme Court that governs this issue.",
+    "indianCourt": "The forum is a court within the territory of India.",
+    "boundOnPoint": "The forum is bound by that proposition on this issue."
+  },
+  "legalPremises": [{
+    "source": "Constitution of India, Government of India Legislative Department edition",
+    "pinpoint": "Article 141",
+    "expression": {"implies": [{"and": [{"atom": "governingLaw"}, {"atom": "indianCourt"}]}, {"atom": "boundOnPoint"}]}
+  }],
+  "facts": {
+    "governingLaw": {"value": null},
+    "indianCourt": {"value": true, "evidence": ["Fictional docket F-1, forum heading"]}
+  },
+  "conclusion": {"atom": "boundOnPoint"}
+}

@@ -17,7 +17,8 @@ on:
       - 'scripts/act_identity.py'
       - 'scripts/act_ocr.py'
       - 'scripts/act_texts.py'
-      - 'data/state_act_texts/**'
+      - 'data/state_act_texts/selection.jsonl'
+      - 'data/state_act_texts/coverage.json'
       - 'data/india_code/state_acts.jsonl'
       - 'data/india_code/coverage.json'
       - 'data/india_code/collections.jsonl'
@@ -36,7 +37,6 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
       total: ${{ steps.plan.outputs.total }}
       checksum: ${{ steps.plan.outputs.checksum }}
-      acquire: ${{ steps.plan.outputs.acquire }}
       ocr: ${{ steps.plan.outputs.ocr }}
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +45,6 @@ jobs:
         env:
           JURISDICTION: ${{ inputs.jurisdiction }}
           MODELS: ${{ inputs.ocr_languages }}
-          BEFORE: ${{ github.event.before }}
         run: |
           python3 scripts/state_act_selection.py --check
           args=()
@@ -58,19 +57,10 @@ jobs:
             echo 'Specify one to five three-letter Tesseract language pack codes.' >&2
             exit 1
           fi
-          acquire=true
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
-            git fetch --no-tags --depth=1 origin "$BEFORE"
-            if git cat-file -e "$BEFORE:.github/workflows/state-act-texts.yml" 2>/dev/null &&
-               git diff --quiet "$BEFORE" HEAD -- data/state_act_texts/selection.jsonl; then
-              acquire=false
-            fi
-          fi
           {
             echo "shards=$shards"
             echo "total=$(jq -r length <<< "$shards")"
             echo "checksum=$checksum"
-            echo "acquire=$acquire"
             echo "ocr=$ocr"
           } >> "$GITHUB_OUTPUT"
           jq -r '"Selected \(.selected_records) item(s) from \(.jurisdictions|length) State/UT collection(s). India Code snapshot observed \(.observation_date)."' "$RUNNER_TEMP/selection/coverage.json" >> "$GITHUB_STEP_SUMMARY"
@@ -83,7 +73,6 @@ jobs:
 
   documents:
     needs: select
-    if: needs.select.outputs.acquire == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:

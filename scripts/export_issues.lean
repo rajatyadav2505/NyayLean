@@ -73,6 +73,35 @@ private def evaluate (c : Check) : Result :=
   ⟨c.entryId, c.point, o.recordedOn, c.day, evidenceLabel o.evidence, effective,
     statusLabel (classifyAt c.day o)⟩
 
+open NyayLean.Statutes.TerritorialRepeals
+
+private def territorialLabel : TerritorialEffect → String
+  | .repealByThisAct => "Repealed in this territory by the specified enactment"
+  | .continuanceUnaffected => "Continuance in this territory unaffected by this repeal"
+  | .outsideReviewedScope => "Outside the territorial reach reviewed here"
+  | .beforeCommencement => "Before commencement of the repealing provision"
+
+private def indigoCheck (place : Territory) (placeName : String) (day : Nat) : Result :=
+  ⟨"up-bengal-indigo-1836", "Effect in " ++ placeName, 20151218, day,
+    "Uttar Pradesh Revenue Code section 230 and First Schedule, List A, entry 5", some 20160211,
+    territorialLabel (indigoEffectOn day place)⟩
+
+private def territorialChecks : List Result := [
+  indigoCheck .uttarPradesh "Uttar Pradesh immediately before commencement" 20160210,
+  indigoCheck .uttarPradesh "Uttar Pradesh on commencement" 20160211,
+  indigoCheck .uttarakhand "Uttarakhand on commencement" 20160211,
+  ⟨"maharashtra-city-bombay-municipal-supplementary-1888",
+    "Effect of section 2 in Maharashtra, given its commencement", 20160824, 20261210,
+    "Maharashtra Repealing Act section 2, Schedule entry 3, and territorial premise", none,
+    territorialLabel (territorialEffect .cityOfBombayMunicipalSupplementary1888 .maharashtra true)⟩
+]
+
+private def augustTelecomCheck (id : String) : Result :=
+  ⟨id, "Did S.O. 4616(E) commence section 60?", 20260821, 20260821,
+    "Gazette of India, S.O. 4616(E), 21 August 2026", none,
+    if commencedBy .aug2026 (.wholeSection 60) then "Commenced by this notification"
+    else "Outside this notification, which commenced section 3(7)"⟩
+
 -- Test the inputs used by the exporter, their mapped outputs, and the repeal boundary.
 example : (checks.map evaluate).map Result.result = [
     "Question referred on the date of the order", "Interim relief in this case",
@@ -81,4 +110,6 @@ example : (checks.map evaluate).map Result.result = [
     "Whole-Act repeal scheduled", "Whole-Act repeal effective, subject to savings",
     "Commencement unverified"] := by decide
 
-def main : IO Unit := IO.println (Lean.toJson (checks.map evaluate)).compress
+def main : IO Unit :=
+  IO.println (Lean.toJson (checks.map evaluate ++ territorialChecks ++
+    ["repeal-37", "repeal-92"].map augustTelecomCheck)).compress

@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/state-mirror-repair.yml']
+    paths:
+      - '.github/workflows/state-mirror-repair.yml'
+      - 'scripts/state_mirror_repair.py'
+      - 'scripts/act_mirror.py'
 
 permissions:
   contents: read
@@ -16,31 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  launch:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    outputs:
-      collect: ${{ steps.trigger.outputs.collect }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Start when the pinned repair is introduced or manually requested
-        id: trigger
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          collect=true
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
-            git fetch --no-tags --depth=1 origin "$BEFORE"
-            if git cat-file -e "$BEFORE:.github/workflows/state-mirror-repair.yml" 2>/dev/null; then
-              git show "$BEFORE:.github/workflows/state-mirror-repair.yml" > "$RUNNER_TEMP/previous-repair.yml"
-              if grep -Fq -- "$RETRY_FROM" "$RUNNER_TEMP/previous-repair.yml"; then collect=false; fi
-            fi
-          fi
-          echo "collect=$collect" >> "$GITHUB_OUTPUT"
-
   repair:
-    needs: launch
-    if: needs.launch.outputs.collect == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:

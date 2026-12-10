@@ -46,11 +46,14 @@ def valid_tree_page(url, endpoint, prefix):
     if (page.scheme, page.netloc) != (target.scheme, target.netloc) or page.fragment:
         return False
     path = unquote(page.path).rstrip("/")
+    query_scope = parse_qs(page.query, keep_blank_values=True).get("path")
+    scope = "/".join(prefix)
+    if query_scope is not None and query_scope != [scope]:
+        return False
     if path == unquote(target.path).rstrip("/"):
         return True
     # HF can move the tree subpath to a query parameter in its Next link.
-    return (path == urlsplit(TREE).path and
-            "/".join(prefix) in parse_qs(page.query).get("path", []))
+    return path == urlsplit(TREE).path and query_scope == [scope]
 
 
 def index_state(jurisdiction, fetch, year=None):
@@ -62,9 +65,17 @@ def index_state(jurisdiction, fetch, year=None):
         endpoint = TREE + "/" + "/".join(quote(component, safe="") for component in prefix)
         url, seen, names = endpoint + "?recursive=true&limit=1000", set(), set()
         while url:
-            if url in seen or not valid_tree_page(url, endpoint, prefix):
+            if not valid_tree_page(url, endpoint, prefix):
                 raise ValueError("unexpected pinned mirror pagination path: " + urlsplit(url).path)
-            seen.add(url)
+            # Equivalent escaped paths and the tree-root ?path= variant can refer to the same page.
+            query = parse_qs(urlsplit(url).query, keep_blank_values=True)
+            if "cursor" in query:
+                page_key = ("cursor", tuple(query["cursor"]))
+            else:
+                page_key = tuple(sorted((k, tuple(v)) for k, v in query.items() if k != "path"))
+            if page_key in seen:
+                raise ValueError("repeated pinned mirror pagination page")
+            seen.add(page_key)
             try:
                 with fetch(url) as response:
                     entries = json.load(response)

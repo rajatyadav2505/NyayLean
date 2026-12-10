@@ -58,6 +58,35 @@ class StateMirrorTests(unittest.TestCase):
             self.assertTrue(repair.valid_tree_page(url, endpoint, prefix),url)
         self.assertFalse(repair.valid_tree_page(repair.TREE+"?path=state/english/Bihar",endpoint,prefix))
         self.assertFalse(repair.valid_tree_page(endpoint.replace("huggingface.co","example.com"),endpoint,prefix))
+        for other in (
+            endpoint + "?path=state%2Fenglish%2FBihar&cursor=x",
+            repair.TREE + "?path=state%2Fenglish%2FWest_Bengal&path=state%2Fenglish%2FBihar",
+            endpoint.replace(repair.MIRROR_REVISION, "main") + "?cursor=x",
+            endpoint.replace(repair.MIRROR_REPO, "different/repo") + "?cursor=x",
+        ):
+            with self.subTest(url=other):
+                self.assertFalse(repair.valid_tree_page(other, endpoint, prefix))
+
+    def test_index_follows_encoded_next_link_and_rejects_repeated_cursor_under_an_alias(self):
+        scope = "state/english/West_Bengal"
+        subpath = "state%2Fenglish%2FWest_Bengal"
+        initial = f"{repair.TREE}/{scope}?recursive=true&limit=1000"
+        next_page = f"{repair.TREE}/{subpath}?cursor=abc%3D&recursive=true"
+        alias = f"{repair.TREE}?recursive=true&path={subpath}&cursor=abc%3d"
+        hindi = initial.replace("/english/", "/hindi/")
+
+        def page(rows, link=None):
+            response = io.BytesIO(json.dumps(rows).encode())
+            response.headers = {"Link": f'<{link}>; rel="next"'} if link else {}
+            return response
+
+        pdf = {"type": "file", "path": scope + "/2022/act.pdf", "size": 123, "oid": "a" * 40}
+        feeds = {initial: page([], next_page), next_page: page([pdf]), hindi: page([])}
+        index = repair.index_state("West Bengal", feeds.__getitem__)
+        self.assertEqual(index[123], [(pdf["path"], "git_blob_sha1", pdf["oid"])])
+        feeds = {initial: page([], next_page), next_page: page([], alias)}
+        with self.assertRaisesRegex(ValueError, "repeated pinned mirror pagination"):
+            repair.index_state("West Bengal", feeds.__getitem__)
 
     def test_retry_recovers_from_catalogued_year_even_if_wide_tree_unavailable(self):
         uid="bbbbbbbb-cccc-dddd-eeee-ffffffffffff"

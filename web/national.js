@@ -112,14 +112,129 @@ async function startNational() {
   };
   const options = byId("publication"), jurisdiction = byId("jurisdiction"), search = byId("national-search");
   const editions = new Map(), cache = new Map(), notices = new Set();
+  const receipts = {}, completed = new Set();
+  let courts;
   let edition, currentPage = 1, revision = 0, local = null;
   const notice = extra => {
     const node = byId("publication-notice");
     node.textContent = [...notices, extra].filter(Boolean).join(" ");
     node.hidden = !node.textContent;
   };
+  function acquisitionCard(id, paragraphs, sources) {
+    const node = byId(id);
+    node.replaceChildren(...paragraphs.map(value => element("p", value)));
+    for (const [label, href] of sources) node.append(link(label, href));
+  }
+  function reportAcquisitions() {
+    const joined = receipts.joined, direct = receipts.direct;
+    const paragraphs = [], sources = [];
+    if (joined) {
+      paragraphs.push(number(joined.summary.coverage.unique_acts_with_verified_pdf) + " of " +
+        number(joined.records.size) + " Acts have at least one verified PDF across the reconciled captures.");
+      const outcomes = joined.summary.coverage.current_listing_coverage;
+      paragraphs.push(number(outcomes.complete || 0) + " current attachment listings matched in full, " +
+        number(outcomes.partial || 0) + " in part. All original publisher files were verified for " +
+        number(joined.summary.coverage.acts_with_all_publisher_originals) + " Acts.");
+      sources.push(["Reconciled coverage", joined.url], ["Per-Act receipts", "../data/act_texts/runs/joined-acts.tsv"]);
+    }
+    if (direct) {
+      const d = direct.summary;
+      paragraphs.push("Direct government-portal captures verified PDFs for " + number(d.acts_with_verified_pdf || 0) +
+        " of " + number(d.inventory_items) + " Acts. " + number(d.acts_with_a_complete_retrieval_receipt || 0) +
+        " have a complete retrieval in at least one direct capture.");
+      sources.push(["Direct capture sources", direct.url]);
+    }
+    if (paragraphs.length || (completed.has("joined") && completed.has("direct"))) {
+      acquisitionCard("central-coverage", paragraphs.length ? paragraphs : ["Central receipt data is unavailable."], sources);
+    }
+    if (receipts.state) {
+      const s = receipts.state.summary;
+      const summary = number(s.with_pdf) + " of " + s.selected + " selected Acts across " + s.jurisdictions +
+        " jurisdictions have a verified PDF. The initial capture covered " + s.direct_with_pdf +
+        " Acts. Recovery added " + (s.with_pdf - s.direct_with_pdf) + ".";
+      acquisitionCard("state-coverage", [summary, s.pdf_objects + " distinct PDF files, " +
+        s.text_objects + " with derived text. Catalogue observation " + s.observed + "."],
+        [["State/UT recovery receipts", receipts.state.url],
+         ["Initial capture", "https://github.com/rajatyadav2505/NyayLean/tree/source-snapshots/state-act-texts/runs/" + s.direct_run]]);
+    } else if (completed.has("state")) {
+      acquisitionCard("state-coverage", ["State and union territory acquisition receipts are unavailable."], []);
+    }
+    if (edition) renderResults();
+  }
+  function rowReceipt(row, li) {
+    const obs = NationalReceipts.actReceipt(row, receipts);
+    const text = element("p", NationalReceipts.label(obs));
+    text.className = "document-status";
+    li.append(text);
+    if (!obs.url) return;
+    const details = element("details");
+    details.className = "receipt-detail";
+    details.append(element("summary", "Document receipts"));
+    if (obs.listed !== undefined) {
+      if (/^\d+$/.test(obs.listed)) {
+        details.append(element("p", "Latest official listing: " + obs.matched + " of " + obs.listed +
+          " attachments matched. Publisher originals verified: " + obs.originals + "."));
+      } else if (obs.verified) details.append(element("p", "A captured PDF is verified. Current listing coverage is unresolved."));
+    }
+    if (obs.pdfs?.length) {
+      details.append(element("p", row.jurisdiction.toLowerCase() === "central" ?
+        "Files in the direct government-portal receipts" : "Verified files"));
+      for (const file of obs.pdfs) {
+        const p = element("p");
+        if (safeURL(file.url)) p.append(link("Official PDF ↗", safeURL(file.url)), " · ");
+        if (safeURL(file.mirror)) p.append(link("Verified mirror copy ↗", safeURL(file.mirror)), " · ");
+        p.append(file.verification.replaceAll("_", " ") + (file.text ? " · derived text recorded" : ""), element("br"),
+          element("code", "SHA-256 " + file.sha256));
+        details.append(p);
+      }
+    }
+    details.append(link("Acquisition evidence", obs.url));
+    if (obs.directURL) details.append(" · ", link("Direct Act receipt", obs.directURL));
+    for (const id of obs.runIds || []) {
+      details.append(" · ", link("Verified in run " + id, "https://github.com/rajatyadav2505/NyayLean/actions/runs/" + id));
+    }
+    li.append(details);
+  }
+  function listCourt() {
+    if (!courts) return;
+    const query = words(byId("court-search").value).split(" ").filter(Boolean);
+    const rows = courts.records.filter(row => {
+      const full = words([row.title, row.date, row.kind].join(" "));
+      return query.every(w => full.includes(w));
+    });
+    byId("court-count").textContent = number(rows.length) + (rows.length === 1 ? " verified record" : " verified records");
+    byId("court-list").replaceChildren(...rows.map(row => {
+      const li = element("li"), small = element("small", row.kind + " · " + row.date);
+      if (safeURL(row.source)) li.append(link(row.title, safeURL(row.source)));
+      else li.append(row.title);
+      if (safeURL(row.listing)) small.append(" · ", link("Court listing ↗", safeURL(row.listing)));
+      li.append(small);
+      return li;
+    }));
+  }
+  async function loadAcquisition(name, request) {
+    try { receipts[name] = await request(); }
+    catch { /* An unavailable receipt leaves the source catalogue accessible. */ }
+    completed.add(name);
+    reportAcquisitions();
+  }
+  loadAcquisition("joined", NationalReceipts.getJoined);
+  loadAcquisition("direct", NationalReceipts.getDirect);
+  loadAcquisition("state", async () => NationalReceipts.getState(await load("./national.state.json")));
+  NationalReceipts.getCourt().then(result => {
+    courts = result;
+    const counts = courts.coverage.by_kind;
+    byId("court-coverage").replaceChildren(document.createTextNode(counts.landmark + " landmarks, " +
+      counts.judgment + " latest judgments and " + counts.order + " latest orders in the verified snapshot. "),
+      link("Document verification receipt", "../data/sci/receipts/coverage.json"));
+    listCourt();
+  }).catch(() => { byId("court-coverage").textContent = "The Supreme Court document receipts could not be opened."; });
+  byId("court-search").addEventListener("input", listCourt);
   function renderResults() {
-    const records = matching(edition?.records || [], jurisdiction.value, search.value);
+    const selectedCoverage = byId("document-filter").value;
+    const matches = matching(edition?.records || [], jurisdiction.value, search.value);
+    const records = selectedCoverage ?
+      matches.filter(({row}) => NationalReceipts.filter(NationalReceipts.actReceipt(row, receipts), selectedCoverage)) : matches;
     const pages = Math.max(1, Math.ceil(records.length / pageSize));
     currentPage = Math.min(currentPage, pages);
     byId("match-count").textContent = number(records.length) + (records.length === 1 ? " matching record" : " matching records");
@@ -142,6 +257,7 @@ async function startNational() {
       for (const url of new Set(gazettes.map(safeURL).filter(Boolean))) links.append(link("Gazette ↗", url));
       links.append(link("Search legal status", legalStatusLink(row.title)));
       li.append(element("small", label), title, links);
+      rowReceipt(row, li);
       list.append(li);
     }
   }
@@ -205,7 +321,7 @@ async function startNational() {
     currentPage += shift;
     renderResults();
   });
-  [search, jurisdiction].forEach(control => control.addEventListener(control === search ? "input" : "change", () => {
+  [search, jurisdiction, byId("document-filter")].forEach(control => control.addEventListener(control === search ? "input" : "change", () => {
     currentPage = 1; renderResults();
   }));
   options.addEventListener("change", () => select(options.value));

@@ -8,6 +8,7 @@
   <meta name="description" content="Search Indian central, state and union territory Act records and inspect the coverage of the published India Code collections.">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./national.css">
+  <script src="./national.receipts.js" defer></script>
   <script src="./national.js" defer></script>
 </head>
 <body>
@@ -26,9 +27,22 @@
       <p id="publication-notice" hidden></p>
       <details><summary>Collection coverage and sources</summary><div id="collection-report"></div></details>
     </div>
+    <section id="document-coverage" aria-labelledby="document-title">
+      <h2 id="document-title">Document coverage</h2>
+      <div id="acquisition-cards">
+        <div><h3>Central Acts</h3><div id="central-coverage" role="status">Loading acquisition receipts…</div></div>
+        <div><h3>State and union territory Acts</h3><div id="state-coverage" role="status">Loading the selected collection…</div></div>
+      </div>
+      <details id="court-receipts"><summary>Supreme Court judgment and order PDFs</summary>
+        <p id="court-coverage" role="status">Loading verified decisions…</p>
+        <label for="court-search">Find a case by title, date or type</label><input type="search" id="court-search" autocomplete="off">
+        <p id="court-count" role="status"></p><ol id="court-list" aria-label="Verified decisions"></ol>
+      </details>
+    </section>
     <div class="national-filters">
       <label>Search Acts<input type="search" id="national-search" placeholder="Title, Act number or year" autocomplete="off"></label>
       <label>Jurisdiction<select id="jurisdiction"><option value="">All jurisdictions</option></select></label>
+      <label>Document coverage<select id="document-filter"><option value="">All catalogue records</option><option value="has_pdf">Has a verified PDF</option><option value="partial">Partial attachment coverage</option><option value="no_pdf">Checked, no verified PDF</option><option value="not_selected">Outside the selected collection</option></select></label>
     </div>
     <p id="match-count" class="list-meta" aria-live="polite"></p>
     <ol id="national-results" class="national-list" aria-label="Act records"></ol>

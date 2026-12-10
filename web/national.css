@@ -4,7 +4,7 @@
 #publication { margin-left: .6rem; }
 #collection-report { max-height: 22rem; overflow: auto; margin-top: .75rem; }
 #collection-report p { margin: .45rem 0; line-height: 1.45; }
-.national-filters { display: grid; grid-template-columns: minmax(10rem, 2fr) minmax(12rem, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.national-filters { display: grid; grid-template-columns: minmax(10rem, 2fr) repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.5rem 0; }
 .national-filters input, .national-filters select, #publication { padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: var(--paper); }
 .national-filters input, .national-filters select { display: block; width: 100%; min-height: 2.7rem; margin-top: .35rem; }
 .national-list { list-style: none; padding: 0; margin: 0; }
@@ -15,4 +15,18 @@
 .national-links { margin-top: .35rem; }
 .national-paging { padding: 1rem 0; }
 .national-paging button { border: 1px solid var(--line); padding: .5rem .8rem; }
+#document-coverage { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+#document-coverage h2, #acquisition-cards h3 { margin: .3rem 0; color: var(--forest); }
+#acquisition-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem 2rem; margin: .8rem 0 1rem; }
+#acquisition-cards p, #court-receipts p { line-height: 1.4; margin: .35rem 0; }
+#acquisition-cards a { margin-right: .75rem; }
+#court-receipts summary, .receipt-detail summary { color: var(--rust); cursor: pointer; }
+#court-receipts input { display: block; margin: .4rem 0; padding: .5rem; font: inherit; width: min(100%,35rem); }
+#court-list { max-height: 25rem; overflow: auto; padding-inline-start: 2rem; }
+#court-list li { margin: .5rem 0; }
+#court-list small { color: var(--muted); display: block; }
+.document-status { margin: .4rem 0; }
+.receipt-detail p { margin: .35rem 0; }
+.receipt-detail code { word-break: break-all; font-size: .8em; }
+@media (max-width: 640px) { #acquisition-cards { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 640px) { .national-filters { grid-template-columns: 1fr; } #publication { display: block; margin: .3rem 0; max-width: 100%; } }

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "operation": "evaluate",
+  "caseId": "fictional-maintenance-01",
+  "topic": "maintenance",
+  "caseContext": {
+    "court": "Example Family Court (fictional)",
+    "jurisdiction": "Maharashtra, India",
+    "stage": "Later maintenance application, before directions on financial disclosure.",
+    "reliefSought": "Disclosure of the earlier proceeding and consideration of any relevant earlier award. No variation is sought.",
+    "opposingPosition": "The parties disagree whether the earlier order made an award relevant to this claim and whether the other party holds the requested payroll records. The response accepts the overlapping-proceedings directions in Rajnesh v Neha, 2020 INSC 631, Part B, VI(a)(i)–(iii), p. 55, while disputing their factual application.",
+    "relevantDates": [
+      {
+        "event": "Earlier proceeding filed",
+        "date": "2025-02-12"
+      },
+      {
+        "event": "Later application filed",
+        "date": "2025-11-03"
+      }
+    ]
+  },
+  "facts": {
+    "prior": {
+      "value": true,
+      "evidence": [
+        "E01 joint case note, para 2",
+        "E02 earlier filing receipt, p 1"
+      ]
+    },
+    "later": {
+      "value": true,
+      "evidence": [
+        "E03 later petition, caption and para 6"
+      ]
+    },
+    "award": {
+      "value": null,
+      "evidence": [
+        "E01 joint case note, para 3 records opposing accounts",
+        "E04 earlier order-sheet extract, p 2 omits the operative directions"
+      ]
+    },
+    "vary": {
+      "value": false,
+      "evidence": [
+        "E05 later prayer clause, p 4 expressly disclaims variation"
+      ]
+    },
+    "dispute": {
+      "value": true,
+      "evidence": [
+        "E06 objections, para 5 identifies the disputed affidavit entry"
+      ]
+    },
+    "material": {
+      "value": null,
+      "evidence": [
+        "E06 objections, para 5 requests payroll records",
+        "E07 response, para 3 disputes possession"
+      ]
+    }
+  }
+}

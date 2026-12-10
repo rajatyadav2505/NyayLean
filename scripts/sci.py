@@ -50,15 +50,10 @@ def sci_url(value):
     )
 
 
-def read_url(url, limit, *, referer=None):
+def read_url(url, limit):
     if not sci_url(url):
         raise ValueError("Unrecognized document host: " + url)
-    headers = {"User-Agent": "NyayLean/1.0"}
-    if referer is not None:
-        if not sci_url(referer) or urlsplit(referer).netloc != urlsplit(url).netloc:
-            raise ValueError("Document referrer must be on the same official host")
-        headers["Referer"] = referer
-    req = Request(url, headers=headers)
+    req = Request(url, headers={"User-Agent": "NyayLean/1.0"})
     for attempt in range(3):
         try:
             with urlopen(req, timeout=45) as response:
@@ -84,21 +79,12 @@ class Listing(HTMLParser):
         self.row = self.cell = self.link = None
         self.option = None
         self.text = []
-        self.headings = []
-        self.heading = None
-        self.hidden_content = 0
         self.table_depth = 0
         self.row_depth = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag in {"script", "style", "template", "noscript"}:
-            self.hidden_content += 1
-        elif self.hidden_content:
-            return
-        elif tag == "h1":
-            self.heading = []
-        elif tag == "table":
+        if tag == "table":
             self.table_depth += 1
         elif tag == "tr" and self.row is None:
             self.row = []
@@ -115,14 +101,7 @@ class Listing(HTMLParser):
             self.embeds.append(attrs.get("src") or attrs.get("data") or "")
 
     def handle_endtag(self, tag):
-        if tag in {"script", "style", "template", "noscript"}:
-            self.hidden_content = max(0, self.hidden_content - 1)
-        elif self.hidden_content:
-            return
-        elif tag == "h1" and self.heading is not None:
-            self.headings.append(clean("".join(self.heading)))
-            self.heading = None
-        elif tag == "a" and self.link is not None:
+        if tag == "a" and self.link is not None:
             self.link["label"] = clean(" ".join(self.link.pop("parts")))
             self.links.append(self.link)
             if self.cell is not None:
@@ -145,11 +124,7 @@ class Listing(HTMLParser):
             self.option = None
 
     def handle_data(self, data):
-        if self.hidden_content:
-            return
         self.text.append(data.strip())
-        if self.heading is not None:
-            self.heading.append(data)
         if self.cell is not None:
             self.cell["parts"].append(data)
         if self.link is not None:
@@ -198,29 +173,18 @@ def latest(parser, source=HOME):
 def latest_sources(fetch=read_url):
     """Refresh each panel independently, including SCI's explicit no-document result."""
     feeds = {"judgment": HOME + "latest-judgements/", "order": HOME + "latest-orders/"}
-    try:
-        home_url, body = fetch(HOME, 16_000_000)
-    except OSError as error:
-        print(f"SCI homepage unavailable; checking dedicated latest listings ({error})", flush=True)
-        rows = {kind: [] for kind in feeds}
-        home_url = HOME
-    else:
-        rows = latest(parse_page(body), home_url)
-        print(f"SCI homepage: {len(rows['judgment'])} judgment links, {len(rows['order'])} order links", flush=True)
+    home = parse_page(fetch(HOME, 16_000_000)[1])
+    rows = latest(home)
     provenance = {}
     for kind, fallback in feeds.items():
-        source, status = home_url, "records"
+        source, status = HOME, "records"
         if not rows[kind]:
-            source, body = fetch(fallback, 16_000_000)
-            page = parse_page(body)
+            source = fallback
+            page = parse_page(fetch(source, 16_000_000)[1])
             rows[kind] = latest(page, source)[kind]
             if not rows[kind]:
-                heading = r"Latest\s+Judg(?:e)?ments?" if kind == "judgment" else r"Latest\s+Orders?"
-                on_listing = any(re.fullmatch(heading, title, re.I) for title in page.headings)
-                explicit_empty = any(re.fullmatch(r"No\s+(?:documents?|records?)\s+found[.!]?", fragment, re.I)
-                                     for fragment in page.text)
-                if not on_listing or not explicit_empty:
-                    raise ValueError(f"Unrecognized {kind} listing at {source}: {page.headings!r}, {len(page.links)} links")
+                if not re.search(r"no\s+(?:documents?|records?)\s+found", clean(" ".join(page.text)), re.I):
+                    raise ValueError(f"Unrecognized {kind} index at {source} ({len(page.links)} links)")
                 status = "court_reported_no_documents"
         documents = {}
         for row in rows[kind]:
@@ -231,7 +195,6 @@ def latest_sources(fetch=read_url):
                 old.setdefault("additional_upload_times", []).append(row["uploaded_on"])
         provenance[kind] = dict(source_url=source, status=status, listing_rows=len(rows[kind]),
                                 document_links=len(documents))
-        print(f"SCI {kind}: {source} — {status}, {len(documents)} distinct document links", flush=True)
         rows[kind] = list(documents.values())
     return rows, provenance
 
@@ -335,26 +298,15 @@ def pdf_bytes(blob):
     return blob.startswith(b"%PDF-") and b"%%EOF" in blob[-4096:]
 
 
-def embedded_pdf_url(viewer):
-    parts = urlsplit(viewer)
-    if parts.path == "/view-pdf/" and parts.hostname in {"sci.gov.in", "www.sci.gov.in"}:
-        return parts._replace(path="/sci-get-pdf/").geturl()
-    return None
-
-
 def static_pdf(url, viewer):
-    endpoint = embedded_pdf_url(viewer)
-    attempted = set()
-    failures = []
-    if url == viewer and endpoint:
-        attempted.add(endpoint)
+    # SCI's document endpoint accepts the same case keys as its HTML viewer.
+    if url == viewer and urlsplit(viewer).path == "/view-pdf/":
         try:
-            resolved, data = read_url(endpoint, MAX_PDF, referer=viewer)
+            resolved, data = read_url(viewer.replace("/view-pdf/", "/sci-get-pdf/", 1), MAX_PDF)
             if pdf_bytes(data):
                 return resolved, data
-            failures.append("Embedded endpoint returned a non-PDF response")
-        except (OSError, ValueError) as error:
-            failures.append(f"Embedded endpoint: {error}")
+        except (OSError, ValueError):
+            pass
     resolved, data = read_url(url, MAX_PDF)
     if pdf_bytes(data):
         return resolved, data
@@ -365,17 +317,11 @@ def static_pdf(url, viewer):
         r"(view|download|open)\s+(the\s+)?(judg[e]?ment|pdf|order)", a["label"], re.I)]
     for value in links:
         target = urljoin(resolved, value)
-        if not value or not sci_url(target) or target == resolved or target in attempted:
-            continue
-        attempted.add(target)
-        try:
+        if sci_url(target) and value and target != resolved:
             final, body = read_url(target, MAX_PDF)
             if pdf_bytes(body):
                 return final, body
-        except (OSError, ValueError) as error:
-            failures.append(f"Linked document: {error}")
-    failures.append("Viewer returned HTML without a downloadable judgment")
-    raise ValueError(". ".join(failures))
+    raise ValueError("Viewer returned HTML without a downloadable judgment")
 
 
 def browser_pdf(viewer, browser):
@@ -411,9 +357,7 @@ def document_pdf(row, overrides, year_indexes, browser):
     viewer = row["url"]
     direct = overrides.get(row["id"]) or row.get("direct_pdf_url")
     index_only = row.get("document_url_status") == "index_only"
-    # Records for embedded documents already name the same URL the viewer
-    # will request with its case-specific Referer.
-    if direct and direct not in (viewer, embedded_pdf_url(viewer)):
+    if direct and direct != viewer:
         try:
             final, data = static_pdf(direct, viewer)
             return viewer, final, data

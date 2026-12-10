@@ -67,32 +67,14 @@ class SciTests(unittest.TestCase):
     def test_empty_judgment_page_preserves_orders(self):
         order = (b'<a href="/view-pdf/?diary_no=12025&amp;type=o&amp;order_date=2025-01-02">'
                  b'A VS. B - - Diary Number 1 / 2025 - 02-Jan-2025 (Uploaded On 03-01-2025 09:00:00)</a>')
-        listing = sci.HOME + "latest-judgements/"
-        pages = {sci.HOME: order, listing: b"<h1>Latest Judgements</h1><p>No Documents found.</p>"}
+        pages = {sci.HOME: order, sci.HOME + "latest-judgements/": b"<p>No Documents found.</p>"}
         rows, coverage = sci.latest_sources(lambda url, limit: (url, pages[url]))
         self.assertEqual(len(rows["order"]), 1)
         self.assertEqual(rows["judgment"], [])
         self.assertEqual(coverage["judgment"]["status"], "court_reported_no_documents")
-        for incomplete in (b"<h1>Latest Judgements</h1><p>Loading...</p>",
-                           b"<h1>Search</h1><p>No Documents found.</p>",
-                           b"<h1>Latest Judgements</h1><template><p>No Documents found.</p></template>"):
-            pages[listing] = incomplete
-            with self.subTest(body=incomplete), self.assertRaisesRegex(ValueError, "Unrecognized judgment listing"):
-                sci.latest_sources(lambda url, limit: (url, pages[url]))
-
-    def test_unreachable_homepage_recovers_from_fresh_dedicated_pages(self):
-        order = (b'<a href="/view-pdf/?diary_no=12025&amp;type=o&amp;order_date=2025-01-02">'
-                 b'A VS. B - - Diary Number 1 / 2025 - 02-Jan-2025 (Uploaded On 03-01-2025 09:00:00)</a>')
-        def fetch(url, limit):
-            if url == sci.HOME:
-                raise OSError("timeout")
-            if url.endswith("/latest-orders/"):
-                return url, order
-            return url, b"<h1>Latest Judgements</h1><p>No Documents found.</p>"
-        rows, coverage = sci.latest_sources(fetch)
-        self.assertEqual(rows["order"][0]["source_url"], sci.HOME + "latest-orders/")
-        self.assertEqual(coverage["judgment"]["status"], "court_reported_no_documents")
-        self.assertEqual(coverage["order"]["document_links"], 1)
+        pages[sci.HOME + "latest-judgements/"] = b"<p>Loading...</p>"
+        with self.assertRaises(ValueError):
+            sci.latest_sources(lambda url, limit: (url, pages[url]))
 
     def test_embedded_original_precedes_rediscovery_of_index_only_row(self):
         direct = "https://api.sci.gov.in/supremecourt/case.pdf"

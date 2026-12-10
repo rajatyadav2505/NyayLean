@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0",
+  "operation": "evaluate",
+  "caseId": "fictional-maintenance-baseline",
+  "topic": "maintenance",
+  "caseContext": {
+    "jurisdiction": "India, Maharashtra",
+    "court": "A Magistrate is hearing the later application. The earlier proceeding is in a Family Court.",
+    "stage": "Interim maintenance is sought in the later proceeding. The earlier proceeding is identified in both pleadings. The earlier order's operative directions are missing from the materials.",
+    "reliefSought": "Respondent B asks the later court for disclosure of earlier orders and consideration of any overlapping award. Neither party asks this court to vary the earlier order.",
+    "opposingPosition": "Applicant A disputes B's account of the earlier order and denies holding the payroll documents B requests.",
+    "relevantDates": [
+      {"event": "Earlier application filed", "date": "2025-01-06"},
+      {"event": "Later application filed", "date": "2025-03-03"},
+      {"event": "Parties recorded agreed relief and competing accounts", "date": "2025-03-21"}
+    ]
+  },
+  "case": {
+    "asOf": "2025-03-21",
+    "parties": [
+      {
+        "id": "A",
+        "role": "Applicant in both maintenance proceedings"
+      },
+      {
+        "id": "B",
+        "role": "Respondent in both maintenance proceedings"
+      }
+    ],
+    "sources": [
+      {
+        "id": "E01",
+        "label": "Fictional joint case note, 21 March 2025",
+        "locator": "Paragraphs 2–3, chronology and competing accounts of the earlier order"
+      },
+      {
+        "id": "E02",
+        "label": "Fictional earlier application and filing receipt, 6 January 2025",
+        "locator": "Page 1, caption and prayer for interim maintenance under section 24 of the Hindu Marriage Act"
+      },
+      {
+        "id": "E03",
+        "label": "Fictional later application, 3 March 2025",
+        "locator": "Page 1 and paragraph 6, interim monetary relief under the Protection of Women from Domestic Violence Act for the same applicant and overlapping period"
+      },
+      {
+        "id": "E04",
+        "label": "Fictional extract from the earlier order sheet",
+        "locator": "Page 2, entry referring to a hearing, with the operative directions unavailable"
+      },
+      {
+        "id": "E05",
+        "label": "Fictional agreed statement of relief, 21 March 2025",
+        "locator": "Page 4, both parties expressly exclude variation of the earlier order"
+      },
+      {
+        "id": "E06",
+        "label": "Fictional objection by Respondent B",
+        "locator": "Paragraph 5, objection to item 4 of A's financial affidavit and a request for payroll records"
+      },
+      {
+        "id": "E07",
+        "label": "Fictional response by Applicant A",
+        "locator": "Paragraph 3, denial of possession of the payroll records requested"
+      }
+    ],
+    "assertions": [
+      {
+        "fact": "prior",
+        "statement": "A previously sought the same interim maintenance from B for an overlapping period under another statute.",
+        "status": "evidenced",
+        "sourceIds": [
+          "E01",
+          "E02",
+          "E03"
+        ]
+      },
+      {
+        "fact": "later",
+        "statement": "A filed the subsequent application against B on 3 March 2025.",
+        "status": "evidenced",
+        "sourceIds": [
+          "E03"
+        ]
+      },
+      {
+        "fact": "award",
+        "statement": "B says the earlier court made a monthly maintenance award covering the same period.",
+        "status": "alleged",
+        "sourceIds": [
+          "E01"
+        ],
+        "partyId": "B"
+      },
+      {
+        "fact": "award",
+        "statement": "A denies that the earlier court made a relevant award.",
+        "status": "denied",
+        "sourceIds": [
+          "E01"
+        ],
+        "partyId": "A"
+      },
+      {
+        "fact": "award",
+        "statement": "The parties disagree about the operative directions. The order-sheet extract does not resolve the disagreement.",
+        "status": "disputed",
+        "sourceIds": [
+          "E01",
+          "E04"
+        ]
+      },
+      {
+        "fact": "vary",
+        "statement": "Both parties expressly exclude variation from the relief sought here.",
+        "status": "evidenced",
+        "sourceIds": [
+          "E05"
+        ]
+      },
+      {
+        "fact": "dispute",
+        "statement": "B's objection identifies and disputes item 4 of A's financial affidavit.",
+        "status": "evidenced",
+        "sourceIds": [
+          "E06"
+        ],
+        "partyId": "B"
+      },
+      {
+        "fact": "material",
+        "statement": "Possession by A of the payroll records identified by B remains disputed.",
+        "status": "disputed",
+        "sourceIds": [
+          "E06",
+          "E07"
+        ]
+      },
+      {
+        "fact": "changed",
+        "statement": "The file contains no identified evidence of a material change in finances during these proceedings.",
+        "status": "unknown",
+        "sourceIds": []
+      }
+    ]
+  },
+  "facts": {
+    "prior": {
+      "value": true,
+      "evidence": [
+        "E01 ¶2",
+        "E02 p. 1",
+        "E03 ¶6"
+      ]
+    },
+    "later": {
+      "value": true,
+      "evidence": [
+        "E03 p. 1"
+      ]
+    },
+    "award": {
+      "value": null,
+      "evidence": [
+        "E01 ¶3",
+        "E04 p. 2"
+      ]
+    },
+    "vary": {
+      "value": false,
+      "evidence": [
+        "E05 p. 4"
+      ]
+    },
+    "dispute": {
+      "value": true,
+      "evidence": [
+        "E06 ¶5"
+      ]
+    },
+    "material": {
+      "value": null,
+      "evidence": [
+        "E06 ¶5",
+        "E07 ¶3"
+      ]
+    }
+  }
+}

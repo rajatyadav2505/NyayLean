@@ -8,3 +8,7 @@ import NyayLean.Maxims
 import NyayLean.Combinations
 import NyayLean.Conflicts
 import NyayLean.Issues
+import NyayLean.JudgmentReview
+import NyayLean.Reasoning
+import NyayLean.JudgmentAudit
+import NyayLean.MaxwellCanons

@@ -114,14 +114,15 @@ def register(preview=False, status_entries=()):
 
 def build(dest,preview=False,references=None):
     from status_register import status_register
+    from judgment_audit import build as build_judgment_audit
     dest.mkdir(parents=True,exist_ok=True)
-    for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use"):
+    for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use","data/interpretation"):
         if (ROOT/name).exists():
             shutil.copytree(ROOT/name,dest/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns("records.json"))
     findings = []
     observations = None
     if not preview:
-        for script, output in (("export_conflicts.lean","conflicts.json"), ("export_pairs.lean","conflict-pairs.json")):
+        for script, output in (("export_conflicts.lean","conflicts.json"), ("export_pairs.lean","conflict-pairs.json"), ("export_reasoning.lean","reasoning.json")):
             result = subprocess.run(["lake","env","lean","--run","scripts/"+script],cwd=ROOT,check=True,capture_output=True,text=True)
             data = json.loads(result.stdout)
             (dest/"web"/output).write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
@@ -141,6 +142,7 @@ def build(dest,preview=False,references=None):
             row["text_page"] = extracted["coverage"]["matched_articles"].get(row["article"])
     (dest/"web/constitution.json").write_text(json.dumps(constitution, ensure_ascii=False, separators=(",",":")))
     status = status_register(findings, observations)
+    (dest/"web/judgment-reviews.json").write_text(json.dumps(build_judgment_audit(preview), ensure_ascii=False, separators=(",",":")))
     (dest/"web/status.json").write_text(json.dumps(status, ensure_ascii=False, separators=(",",":")))
     (dest/"web/records.json").write_text(json.dumps(register(preview, status["entries"]),ensure_ascii=False,separators=(",",":")))
     (dest/"index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=web/"><title>NyayLean</title><a href="web/">Open NyayLean</a></html>\n')

@@ -30,6 +30,8 @@ jobs:
           python3 scripts/constitutional_references.py --output "$HOME/_nyaylean/constitutional-references.json"
       - name: Build the public explorer
         run: python3 scripts/site.py --references "$HOME/_nyaylean/constitutional-references.json"
+      - name: Replay the finite logic certificates
+        run: node tests/logic.cjs dist/web/reasoning.json
       - name: Test the explorer on desktop and mobile Chromium
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-env"

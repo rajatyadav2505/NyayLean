@@ -64,17 +64,55 @@ class SciTests(unittest.TestCase):
         self.assertFalse(sci.pdf_bytes(b"%PDF-1.6 partial"))
         self.assertTrue(sci.pdf_bytes(b"%PDF-1.6\n%%EOF\n"))
 
+    def test_whitespace_prefixed_response_is_archived_byte_for_byte(self):
+        import hashlib
+        payload = b"\n" * 24 + b"%PDF-1.5\n%%EOF\r\n"
+        self.assertFalse(sci.pdf_bytes(b"<!--" + payload))
+        self.assertFalse(sci.pdf_bytes(b" " * 1025 + payload))
+        self.assertFalse(sci.pdf_bytes(payload + b"<html>"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://api.sci.gov.in/example.pdf"
+            rows = [dict(id=i, url=url) for i in ("example", "also-listed")]
+            (root / "landmarks.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+            with patch.object(sci, "read_url", return_value=(url, payload)), patch.object(sci.time, "sleep"):
+                self.assertEqual(sci.download(root, root / "out", {}), 0)
+            receipts = [json.loads(line) for line in (root / "out/downloads.jsonl").read_text().splitlines()]
+            self.assertEqual([r["id"] for r in receipts], ["example", "also-listed"])
+            for r in receipts:
+                self.assertEqual(r["sha256"], hashlib.sha256(payload).hexdigest())
+                self.assertEqual(r["pdf_header_offset"], 24)
+                self.assertEqual((root / "out" / r["file"]).read_bytes(), payload)
+
     def test_empty_judgment_page_preserves_orders(self):
         order = (b'<a href="/view-pdf/?diary_no=12025&amp;type=o&amp;order_date=2025-01-02">'
                  b'A VS. B - - Diary Number 1 / 2025 - 02-Jan-2025 (Uploaded On 03-01-2025 09:00:00)</a>')
-        pages = {sci.HOME: order, sci.HOME + "latest-judgements/": b"<p>No Documents found.</p>"}
+        listing = sci.HOME + "latest-judgements/"
+        pages = {sci.HOME: order, listing: b"<h1>Latest Judgements</h1><p>No Documents found.</p>"}
         rows, coverage = sci.latest_sources(lambda url, limit: (url, pages[url]))
         self.assertEqual(len(rows["order"]), 1)
         self.assertEqual(rows["judgment"], [])
         self.assertEqual(coverage["judgment"]["status"], "court_reported_no_documents")
-        pages[sci.HOME + "latest-judgements/"] = b"<p>Loading...</p>"
-        with self.assertRaises(ValueError):
-            sci.latest_sources(lambda url, limit: (url, pages[url]))
+        for incomplete in (b"<h1>Latest Judgements</h1><p>Loading...</p>",
+                           b"<h1>Search</h1><p>No Documents found.</p>",
+                           b"<h1>Latest Judgements</h1><template><p>No Documents found.</p></template>"):
+            pages[listing] = incomplete
+            with self.subTest(body=incomplete), self.assertRaisesRegex(ValueError, "Unrecognized judgment listing"):
+                sci.latest_sources(lambda url, limit: (url, pages[url]))
+
+    def test_unreachable_homepage_recovers_from_fresh_dedicated_pages(self):
+        order = (b'<a href="/view-pdf/?diary_no=12025&amp;type=o&amp;order_date=2025-01-02">'
+                 b'A VS. B - - Diary Number 1 / 2025 - 02-Jan-2025 (Uploaded On 03-01-2025 09:00:00)</a>')
+        def fetch(url, limit):
+            if url == sci.HOME:
+                raise OSError("timeout")
+            if url.endswith("/latest-orders/"):
+                return url, order
+            return url, b"<h1>Latest Judgements</h1><p>No Documents found.</p>"
+        rows, coverage = sci.latest_sources(fetch)
+        self.assertEqual(rows["order"][0]["source_url"], sci.HOME + "latest-orders/")
+        self.assertEqual(coverage["judgment"]["status"], "court_reported_no_documents")
+        self.assertEqual(coverage["order"]["document_links"], 1)
 
     def test_embedded_original_precedes_rediscovery_of_index_only_row(self):
         direct = "https://api.sci.gov.in/supremecourt/case.pdf"

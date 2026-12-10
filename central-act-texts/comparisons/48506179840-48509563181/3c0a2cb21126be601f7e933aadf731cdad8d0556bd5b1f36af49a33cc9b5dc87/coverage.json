@@ -1,0 +1,186 @@
+{
+  "receipt_sha256": "3c0a2cb21126be601f7e933aadf731cdad8d0556bd5b1f36af49a33cc9b5dc87",
+  "outcomes_sha256": "32a221910433bacc2865bf79bd121c2c41699a31ba788d6a3adc905bef763aca",
+  "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+  "inventory_items": 848,
+  "verified_artifacts": 12,
+  "acts_with_verified_pdf": 722,
+  "acts_with_verified_pdf_and_text": 722,
+  "acts_with_a_complete_retrieval_receipt": 142,
+  "acts_without_pdf_and_pending_or_unavailable_evidence": 126,
+  "unique_verified_pdf_objects": 729,
+  "distinct_verified_pdf_bytes": 361444704,
+  "distinct_derived_text_objects": 729,
+  "distinct_derived_text_bytes": 60691943,
+  "unique_item_source_pdf_associations": 729,
+  "verified_item_dspace_bitstream_pairs": 729,
+  "runs": [
+    {
+      "run": 48506179840,
+      "attempt": 1,
+      "source_sha": "a7d41ff52848a1270273ead8315136fc9619dbcd",
+      "source_status": "completed",
+      "conclusion": "failure",
+      "shards": [
+        {
+          "part": 1,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:03acff4b5bd28ae5b7730303e58b2e1d279ec47622fd8b05c1c03af156c093fc",
+          "artifact_id": 16384861833,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16384861833"
+        },
+        {
+          "part": 2,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:9d033462a512a621a375e651c11e513ed420c2c69cccd89129f2e3b1d090ade9",
+          "artifact_id": 16383613017,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16383613017"
+        },
+        {
+          "part": 3,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:dc0a17a6e3bf69f3acf01097a88edd662055efd7d7b58080d80d2f7f0c1921b8",
+          "artifact_id": 16384766823,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16384766823"
+        },
+        {
+          "part": 4,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:fa714d3b722d358646a3beef8021c5cee6e10327034530d08ec9daa3188171aa",
+          "artifact_id": 16383829383,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16383829383"
+        },
+        {
+          "part": 5,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:7974dc41195e21c7e86ef8fa3faf408ba621e82913d0782a6b79c6f167a74162",
+          "artifact_id": 16384553393,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16384553393"
+        },
+        {
+          "part": 6,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:74b9ee94b0e4d223ba79e227e39a8772f0eb733014f39421241d85491096c69f",
+          "artifact_id": 16384198960,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16384198960"
+        },
+        {
+          "part": 7,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:d94c7bda22c2734632870b59189ec4ec7c91f91c496473b296abbcb6e969bc97",
+          "artifact_id": 16386130827,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16386130827"
+        },
+        {
+          "part": 8,
+          "status": "reconciled",
+          "record_count": 71,
+          "archive_sha256": "sha256:430c156a6fc24d3b739a3a3fce1e92eff8ccb6f23c35100b677f259a72721c29",
+          "artifact_id": 16386960345,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16386960345"
+        },
+        {
+          "part": 9,
+          "status": "reconciled",
+          "record_count": 70,
+          "archive_sha256": "sha256:3074e448d25191770dc94cd221c289a567d1a2941b3aa07fd9101454afd08f5b",
+          "artifact_id": 16386720461,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16386720461"
+        },
+        {
+          "part": 10,
+          "status": "reconciled",
+          "record_count": 70,
+          "archive_sha256": "sha256:9350042d4359fdc279852502d96ebf395e3f4f620654bcac609d06fd97845904",
+          "artifact_id": 16386214056,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16386214056"
+        },
+        {
+          "part": 11,
+          "status": "reconciled",
+          "record_count": 70,
+          "archive_sha256": "sha256:d7e1170bd642d98a193a020de35ef1f06ad3cb2e4c8bc9c720992df7dfb4012d",
+          "artifact_id": 16387151825,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16387151825"
+        },
+        {
+          "part": 12,
+          "status": "reconciled",
+          "record_count": 70,
+          "archive_sha256": "sha256:0b47135f748f19703281af12e4c8fbaebe9f48a5e253bde1d4d8b51f9579c586",
+          "artifact_id": 16386463753,
+          "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179840/artifacts/16386463753"
+        }
+      ]
+    },
+    {
+      "run": 48509563181,
+      "attempt": 1,
+      "source_sha": "5439f6d7af7d5c81294089c96d61d7b7696cd9c4",
+      "source_status": "queued",
+      "conclusion": null,
+      "shards": [
+        {
+          "part": 1,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 2,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 3,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 4,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 5,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 6,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 7,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 8,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 9,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 10,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 11,
+          "status": "no_audited_artifact"
+        },
+        {
+          "part": 12,
+          "status": "no_audited_artifact"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Union of item and byte identities captured in the two government-portal document runs. Counts exclude quarantined, unverified files. Repeated retrieval or OCR of the same PDF does not create another PDF.",
+    "ORIGINAL member URL, source checksum and per-rendition verification are retained. Publisher-checksum originals, independently verified official renditions and Gazette editions remain distinguishable.",
+    "An absent shard contributes no positive or negative document finding. A partial or fully retrieved item describes this capture; enactment, consolidation and force require separate review."
+  ]
+}

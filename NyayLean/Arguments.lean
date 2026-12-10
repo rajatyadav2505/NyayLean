@@ -49,7 +49,15 @@ theorem supported_iff_enumerated (g : String → Prop) (e : Expr) :
   induction e with
   | fact id => simp [holds, paths, valid, tokenHolds]
   | via id e ih =>
-    simpa [holds, paths, List.mem_map, valid_append, valid, tokenHolds] using ih
+    change holds g e ↔ _
+    rw [ih]
+    constructor
+    · rintro ⟨p, hp, hv⟩
+      refine ⟨p ++ [.rule id], List.mem_map.mpr ⟨p, hp, rfl⟩, ?_⟩
+      exact (valid_append g _ _).mpr ⟨hv, by simp [valid, tokenHolds]⟩
+    · rintro ⟨q, hq, hv⟩
+      obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hq
+      exact ⟨p, hp, ((valid_append g _ _).mp hv).1⟩
   | either a b ia ib =>
     rw [holds, ia, ib]
     constructor

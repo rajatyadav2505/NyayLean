@@ -20,7 +20,8 @@ jobs:
           from pathlib import Path
           from scripts.sci import MAX_PDF, pdf_bytes
 
-          row = json.loads(Path('data/sci/latest_orders.jsonl').read_text().splitlines()[0])
+          rows = (json.loads(line) for line in Path('data/sci/latest_judgments.jsonl').read_text().splitlines())
+          row = next(r for r in rows if r['id'] == 'sci-judgment-604872026-2026-12-02')
           parsed = urllib.parse.urlsplit(row['url'])
           params = dict(urllib.parse.parse_qsl(parsed.query))
           order = ['diary_no', 'type', 'order_date', 'from']
@@ -38,15 +39,24 @@ jobs:
                       if len(body) > MAX_PDF:
                           print(label, 'response exceeds the document size limit')
                           return False
-                      print(label, resp.status, resp.geturl(), resp.headers.get('Content-Type'), len(body), repr(body[:140]))
+                      print(label, resp.status, resp.geturl(), resp.headers.get('Content-Type'), len(body),
+                            'header offset', body.find(b'%PDF-'), 'last EOF', body.rfind(b'%%EOF'),
+                            'prefix', repr(body[:48]), 'suffix', repr(body[-96:]))
+                      if b'%PDF-' in body[:1024]:
+                          import tempfile, subprocess
+                          with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+                              f.write(body); f.flush()
+                              info = subprocess.run(['pdfinfo', f.name], capture_output=True, text=True)
+                              print('pdfinfo', info.returncode, info.stdout[:450], info.stderr[:450])
                       if pdf_bytes(body):
                           return True
-                      html = body.decode('utf-8', 'replace')
-                      if label == 'viewer':
+                      report_html = 'html' in resp.headers.get('Content-Type', '').lower()
+                      html = body.decode('utf-8', 'replace') if report_html else ''
+                      if report_html and label == 'viewer':
                           for line in html.splitlines():
                               if any(k in line.lower() for k in ('iframe','get_pdf','get-pdf','pdf_link','pdf_url','pdfurl','viewer.js','getpdf','pdf-view','admin-ajax','object data')):
                                   print(line[:500])
-                      else:
+                      elif report_html:
                           print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>', ' ',html))[:650])
               except OSError as err:
                   print(label, type(err).__name__, err)

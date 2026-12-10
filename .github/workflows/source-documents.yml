@@ -29,6 +29,7 @@ on:
       - 'data/constitution/edition.json'
       - 'scripts/act_texts.py'
       - 'scripts/act_identity.py'
+      - 'scripts/check_act_identity_live.py'
       - 'scripts/act_ocr.py'
       - 'scripts/india_code.py'
 permissions:
@@ -127,7 +128,7 @@ jobs:
         env:
           OCR: ${{ needs.plan.outputs.ocr }}
         run: |
-          if [[ "$OCR" == true ]]; then
+          if [[ "$OCR" == true || "$GITHUB_EVENT_NAME" == push ]]; then
             sudo apt-get -qq update
             sudo apt-get -qq install -y poppler-utils tesseract-ocr-eng tesseract-ocr-hin tesseract-ocr
           elif ! command -v pdftotext; then
@@ -141,6 +142,10 @@ jobs:
           args=()
           if [[ "$OCR" == true ]]; then args+=(--ocr-languages eng+hin); fi
           python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory data/act_texts/selected_editions.jsonl --allow-official-renditions --extract-text "${args[@]}"
+      - name: Recheck two previously rejected India Code originals
+        if: always() && github.event_name == 'push'
+        timeout-minutes: 12
+        run: python3 scripts/check_act_identity_live.py "$RUNNER_TEMP/acts/identity-samples"
       - name: Preserve selected editions and verification receipts
         if: always()
         uses: actions/upload-artifact@v4

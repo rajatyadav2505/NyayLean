@@ -1,0 +1,44 @@
+name: National source snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/national-snapshot.yml'
+permissions:
+  contents: read
+jobs:
+  acts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect Central and State and Union Territory Acts indexes
+        run: python3 scripts/india_code.py --scope all --page-size 100 --output snapshot/india-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: india-code-national-inventory
+          path: snapshot/
+          if-no-files-found: warn
+  judgments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover every year in the Court's landmark selector
+        run: python3 scripts/sci.py index --out snapshot/sci
+      - name: Download official full decisions and identify unresolved records
+        if: always()
+        run: |
+          if [ -f snapshot/sci/landmarks.jsonl ]; then source_dir=snapshot/sci; else source_dir=data/sci; fi
+          python3 scripts/sci.py download --source "$source_dir" --out documents
+      - name: Save original judgments and retrieval receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sci-landmark-judgments
+          path: |
+            snapshot/sci
+            documents
+          retention-days: 14

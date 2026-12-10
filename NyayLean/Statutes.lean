@@ -1,4 +1,5 @@
 import NyayLean.Statutes.Schedules
+import NyayLean.Statutes.BankersBooks
 import Std
 
 /-!
@@ -32,7 +33,7 @@ def repealDirectory : List DirectoryEntry :=
 def lookupRepeals (year actNumber : String) : List DirectoryEntry :=
   repealDirectory.filter (fun row => row.year == year && row.actNumber == actNumber)
 
-/-- Names the old enactment and statutory basis for five repeal events, with
+/-- Names the old enactment and statutory basis for selected repeal events, with
 their effective date. The same enactment can still govern a saved matter. -/
 structure Replacement where
   oldAct : String
@@ -48,7 +49,8 @@ def replacements : List Replacement := [
   ⟨"Indian Penal Code, 1860", 1860, 45, "Bharatiya Nyaya Sanhita, 2023", 358, "2024-07-01"⟩,
   ⟨"Code of Criminal Procedure, 1973", 1974, 2, "Bharatiya Nagarik Suraksha Sanhita, 2023", 531, "2024-07-01"⟩,
   ⟨"Indian Evidence Act, 1872", 1872, 1, "Bharatiya Sakshya Adhiniyam, 2023", 170, "2024-07-01"⟩,
-  ⟨"Income-tax Act, 1961", 1961, 43, "Income-tax Act, 2025", 536, "2026-04-01"⟩
+  ⟨"Income-tax Act, 1961", 1961, 43, "Income-tax Act, 2025", 536, "2026-04-01"⟩,
+  ⟨"Bankers' Books Evidence Act, 1891", 1891, 18, "Bankers' Books Evidence Act, 2026", 16, "2026-10-01"⟩
 ]
 
 /-! ## Commencement instruments dated 23 February 2024 -/

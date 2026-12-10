@@ -1,0 +1,343 @@
+"""Index public SCI listings or download the full judgments they link to.
+
+python3 scripts/sci.py index --out /tmp/sci-snapshot
+python3 scripts/sci.py download --out /tmp/sci-pdfs [--browser]
+The optional browser fallback needs Playwright and its Chromium installation.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.request import Request, urlopen
+
+HOME = "https://www.sci.gov.in/"
+LANDMARKS = HOME + "landmark-judgment-summaries/"
+DATA = Path(__file__).resolve().parents[1] / "data" / "sci"
+NAMES = {"landmark": "landmarks", "judgment": "latest_judgments", "order": "latest_orders"}
+UPLOAD = re.compile(r"^(.*?)\s+-\s+(.*?)\s*-\s*Diary Number\s+(\d+)\s*/\s*(\d+)\s*-\s*([\dA-Za-z-]+)\s*\(Uploaded On\s+([\d: -]+)\)", re.I)
+CASE = re.compile(r"\s+(?=(?:[A-Za-z][\w ()./-]{0,18}?\bNo\.|MA\s+\d+/)\s*\d)", re.I)
+MAX_PDF = 250 * 1024 * 1024
+
+
+def clean(value):
+    return " ".join(value.split())
+
+
+def sci_url(value):
+    parsed = urlsplit(value)
+    host = parsed.hostname or ""
+    return parsed.scheme == "https" and any(
+        host == d or host.endswith("." + d)
+        for d in ("sci.gov.in", "ecourts.gov.in", "s3waas.gov.in", "sci.nic.in")
+    )
+
+
+def read_url(url, limit):
+    if not sci_url(url):
+        raise ValueError("Unrecognized document host: " + url)
+    with urlopen(Request(url, headers={"User-Agent": "NyayLean/1.0"}), timeout=45) as response:
+        if not sci_url(response.url):
+            raise ValueError("Redirect outside official hosts")
+        data = response.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError("Response exceeds size limit")
+        return response.url, data
+
+
+class Listing(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows, self.links, self.years, self.embeds = [], [], set(), []
+        self.row = self.cell = self.link = None
+        self.option = None
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "tr":
+            self.row = []
+        elif tag == "td" and self.row is not None:
+            self.cell = {"parts": [], "links": []}
+        elif tag == "br" and self.cell is not None:
+            self.cell["parts"].append("\n")
+        elif tag == "a":
+            self.link = {"href": attrs.get("href", ""), "parts": [], "rel": attrs.get("rel", "")}
+        elif tag == "option":
+            self.option = [attrs.get("value", ""), ""]
+        elif tag in {"iframe", "embed", "object"}:
+            self.embeds.append(attrs.get("src") or attrs.get("data") or "")
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.link is not None:
+            self.link["label"] = clean(" ".join(self.link.pop("parts")))
+            self.links.append(self.link)
+            if self.cell is not None:
+                self.cell["links"].append(self.link)
+            self.link = None
+        elif tag == "td" and self.cell is not None:
+            self.row.append(self.cell)
+            self.cell = None
+        elif tag == "tr":
+            if self.row:
+                self.rows.append(self.row)
+            self.row = self.cell = None
+        elif tag == "option" and self.option is not None:
+            for value in self.option:
+                if re.fullmatch(r"(?:19|20)\d\d", value.strip()):
+                    self.years.add(int(value.strip()))
+            self.option = None
+
+    def handle_data(self, data):
+        self.text.append(data.strip())
+        if self.cell is not None:
+            self.cell["parts"].append(data)
+        if self.link is not None:
+            self.link["parts"].append(data)
+        if self.option is not None:
+            self.option[1] += data
+
+
+def parse_page(data):
+    parser = Listing()
+    parser.feed(data.decode("utf-8-sig"))
+    parser.close()
+    return parser
+
+
+def record(kind, title, day, case_number, url, source_url):
+    diary = parse_qs(urlsplit(url).query).get("diary_no", [None])[0]
+    key = diary if diary and diary.isdigit() else hashlib.sha256(
+        (title + "|" + case_number + "|" + url).encode()
+    ).hexdigest()[:16]
+    return {"id": f"sci-{kind}-{key}-{day}", "kind": kind, "title": title,
+            "date": day, "case_number": case_number, "url": url, "source_url": source_url}
+
+
+def latest(parser):
+    news = {"judgment": [], "order": []}
+    for anchor in parser.links:
+        href = urljoin(HOME, anchor["href"])
+        match = UPLOAD.search(anchor["label"])
+        if match is None:
+            if "/view-pdf/" in href and "Diary Number" in anchor["label"]:
+                raise ValueError("Unrecognized listing format: " + anchor["label"])
+            continue
+        title, case_number, diary, year, date, uploaded = match.groups()
+        params = parse_qs(urlsplit(href).query)
+        kind = {"j": "judgment", "o": "order"}[params["type"][0]]
+        day = datetime.strptime(date, "%d-%b-%Y").date().isoformat()
+        if not sci_url(href) or params["diary_no"] != [diary + year] or params["order_date"] != [day]:
+            raise ValueError("Viewer disagrees with listing: " + href)
+        row = record(kind, title, day, case_number, href, HOME)
+        row["uploaded_on"] = uploaded.strip()
+        news[kind].append(row)
+    if not all(news.values()):
+        raise ValueError("One or both latest panels are empty")
+    return news
+
+
+def landmark_rows(parser, page, year):
+    result = []
+    for cells in parser.rows:
+        if not cells or not clean("".join(cells[0]["parts"])).isdigit():
+            continue
+        if len(cells) < 4:
+            raise ValueError("Landmark row has fewer than four columns")
+        date = datetime.strptime(clean("".join(cells[1]["parts"])), "%d-%m-%Y").date()
+        if date.year != year:
+            raise ValueError(f"Expected {year}, got {date}")
+        title_lines = [clean(part) for part in "".join(cells[2]["parts"]).splitlines() if clean(part)]
+        if not title_lines:
+            raise ValueError("Missing cause title")
+        if len(title_lines) == 1:
+            title_lines = CASE.split(title_lines[0], maxsplit=1)
+        anchor = next((a for cell in cells for a in cell["links"]
+                       if re.search(r'view\s+judg[e]?ment', a["label"], re.I)), None)
+        href = urljoin(page, anchor["href"]) if anchor and anchor["href"] else page
+        if not sci_url(href):
+            raise ValueError("Unexpected judgment link: " + href)
+        row = record("landmark", title_lines[0], date.isoformat(), " ".join(title_lines[1:]), href, page)
+        if href == page:
+            row["document_url_status"] = "index_only"
+        result.append(row)
+    if not result and not re.search(r"no records? found", " ".join(parser.text), re.I):
+        raise ValueError("No recognizable landmark rows or official empty result")
+    return result
+
+
+def index(out):
+    if out.exists():
+        raise ValueError("Choose a new snapshot directory")
+    initial = parse_page(read_url(LANDMARKS, 32_000_000)[1])
+    if not initial.years:
+        raise ValueError("Cannot determine the SCI year selector")
+    rows = latest(parse_page(read_url(HOME, 16_000_000)[1]))
+    rows["landmark"] = []
+    counts = {}
+    for year in sorted(initial.years, reverse=True):
+        first = LANDMARKS + "?judgment_year=" + str(year)
+        queue, seen = [first], set()
+        count = 0
+        while queue:
+            page = queue.pop(0)
+            if page in seen:
+                continue
+            seen.add(page)
+            parser = parse_page(read_url(page, 64_000_000)[1])
+            chunk = landmark_rows(parser, page, year)
+            count += len(chunk)
+            rows["landmark"].extend(chunk)
+            for anchor in parser.links:
+                href = urljoin(page, anchor["href"])
+                p = urlsplit(href)
+                q = parse_qs(p.query)
+                if (p.hostname == "www.sci.gov.in" and "landmark-judgment-summaries" in p.path
+                    and ("next" in anchor["rel"].split() or anchor["label"].lower() in {"next", "next page", "›", "»"}
+                         or re.search(r"/page/\d+", p.path) or {"paged", "page"} & q.keys())
+                    and href not in seen and href not in queue and q.get("judgment_year", [str(year)]) == [str(year)]):
+                    queue.append(href)
+            time.sleep(0.25)
+        counts[year] = count
+    for kind, entries in rows.items():
+        ids = Counter(row["id"] for row in entries)
+        if any(n > 1 for n in ids.values()):
+            raise ValueError("Duplicate record within " + kind)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        stage = Path(tmp) / "sci"
+        stage.mkdir()
+        for kind, entries in rows.items():
+            (stage / (NAMES[kind] + ".jsonl")).write_text("".join(
+                json.dumps(row, ensure_ascii=False) + "\n" for row in entries), encoding="utf-8")
+        coverage = {"retrieved_at": datetime.now(timezone.utc).isoformat(), "landmark_year_counts": counts,
+                    "counts": {kind: len(entries) for kind, entries in rows.items()},
+                    "latest_scope": "Listings on the SCI homepage at retrieval"}
+        (stage / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n", encoding="utf-8")
+        stage.rename(out)
+
+
+def pdf_bytes(blob):
+    return blob.startswith(b"%PDF-") and b"%%EOF" in blob[-4096:]
+
+
+def static_pdf(url, viewer):
+    resolved, data = read_url(url, MAX_PDF)
+    if pdf_bytes(data):
+        return resolved, data
+    if url != viewer:
+        raise ValueError("Expected PDF at original-document URL")
+    page = parse_page(data)
+    links = page.embeds + [a["href"] for a in page.links if re.search(
+        r"(view|download|open)\s+(the\s+)?(judg[e]?ment|pdf|order)", a["label"], re.I)]
+    for value in links:
+        target = urljoin(resolved, value)
+        if sci_url(target) and value and target != resolved:
+            final, body = read_url(target, MAX_PDF)
+            if pdf_bytes(body):
+                return final, body
+    raise ValueError("Viewer returned HTML without a downloadable judgment")
+
+
+def browser_pdf(viewer, browser):
+    page = browser.new_page()
+    hits = {}
+    def observe(response):
+        if sci_url(response.url) and (".pdf" in response.url.lower()
+                or "application/pdf" in response.headers.get("content-type", "")):
+            try:
+                size = int(response.headers.get("content-length", "0"))
+                if size > MAX_PDF:
+                    return
+                data = response.body()
+                if len(data) <= MAX_PDF and pdf_bytes(data):
+                    hits[hashlib.sha256(data).hexdigest()] = (response.url, data)
+            except Exception:
+                pass
+    page.on("response", observe)
+    try:
+        page.goto(viewer, wait_until="domcontentloaded", timeout=45000)
+        for _ in range(30):
+            page.wait_for_timeout(500)
+            if hits:
+                break
+        if len(hits) != 1:
+            raise ValueError(f"Viewer produced {len(hits)} identifiable PDFs")
+        return next(iter(hits.values()))
+    finally:
+        page.close()
+
+
+def download(source, out, overrides, browser=None):
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [json.loads(line) for line in (source / "landmarks.jsonl").read_text().splitlines()]
+    failures = 0
+    with tempfile.NamedTemporaryFile("w", dir=out, delete=False, encoding="utf-8") as log:
+        for row in rows:
+            outcome = {"id": row["id"], "viewer_url": row["url"]}
+            try:
+                if row.get("document_url_status") == "index_only" and row["id"] not in overrides:
+                    raise ValueError("Source index has no linked judgment")
+                direct = overrides.get(row["id"], row["url"])
+                try:
+                    url, data = static_pdf(direct, row["url"])
+                except Exception:
+                    if browser is None:
+                        raise
+                    url, data = browser_pdf(row["url"], browser)
+                digest = hashlib.sha256(data).hexdigest()
+                path = out / (digest + ".pdf")
+                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                    with tempfile.NamedTemporaryFile("wb", dir=out, delete=False) as doc:
+                        doc.write(data)
+                    os.replace(doc.name, path)
+                outcome.update(status="downloaded", url=url, bytes=len(data), sha256=digest, file=path.name)
+            except Exception as exc:
+                outcome.update(status="unresolved", reason=str(exc))
+                failures += 1
+            log.write(json.dumps(outcome, ensure_ascii=False) + "\n")
+            log.flush()
+            time.sleep(0.25)
+    os.replace(log.name, out / "downloads.jsonl")
+    return failures
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    sub = cli.add_subparsers(dest="action", required=True)
+    ref = sub.add_parser("index")
+    ref.add_argument("--out", required=True, type=Path)
+    docs = sub.add_parser("download")
+    docs.add_argument("--source", type=Path, default=DATA)
+    docs.add_argument("--out", required=True, type=Path)
+    docs.add_argument("--overrides", type=Path, default=DATA / "pdf_sources.json")
+    docs.add_argument("--browser", action="store_true")
+    opts = cli.parse_args()
+    if opts.action == "index":
+        index(opts.out)
+        return 0
+    overrides = json.loads(opts.overrides.read_text()) if opts.overrides.exists() else {}
+    if opts.browser:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            try:
+                failed = download(opts.source, opts.out, overrides, browser)
+            finally:
+                browser.close()
+    else:
+        failed = download(opts.source, opts.out, overrides)
+    print(f"{failed} unresolved document(s); results in {opts.out / 'downloads.jsonl'}")
+    return int(bool(failed))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

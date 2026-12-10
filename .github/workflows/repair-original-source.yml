@@ -1,0 +1,46 @@
+name: Repair transient Central Act source listings
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Verify Central Act originals by shard"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: original-transient-repairs-48513121614
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.id == 48513121614 &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF text extraction tools
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y poppler-utils
+          fi
+      - name: Retry recorded transient listing failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/act_original_repair.py "$RUNNER_TEMP/original-repairs" 48513121614
+      - name: Retain repair receipts and recovered originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-transient-repairs
+          path: ${{ runner.temp }}/original-repairs
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0

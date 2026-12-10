@@ -1,0 +1,29 @@
+name: Check remaining State Acts against official attachment fingerprints
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/state-mirror-copies.yml'
+      - 'scripts/state_mirror_copies.py'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF text utilities
+        run: if ! command -v pdftotext; then sudo apt-get -q update && sudo apt-get -q install -y poppler-utils; fi
+      - name: Verify copies against the pinned DSpace register
+        run: python3 scripts/state_mirror_copies.py "$RUNNER_TEMP/state-matched-copies"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: state-matched-copies
+          path: ${{ runner.temp }}/state-matched-copies/
+          retention-days: 90
+          compression-level: 0

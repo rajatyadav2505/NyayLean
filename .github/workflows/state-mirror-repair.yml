@@ -1,0 +1,117 @@
+name: Repair missing originals in the latest State and UT selection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/state-mirror-repair.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: state-mirror-repair-48511682377-1
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      collect: ${{ steps.trigger.outputs.collect }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start on first installation or explicit manual dispatch
+        id: trigger
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          collect=true
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            if git cat-file -e "$BEFORE:.github/workflows/state-mirror-repair.yml" 2>/dev/null; then
+              collect=false
+            fi
+          fi
+          echo "collect=$collect" >> "$GITHUB_OUTPUT"
+
+  repair:
+    needs: launch
+    if: needs.launch.outputs.collect == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      PRIOR: state-act-texts/runs/48511682377-1
+      REPAIRS: state-act-texts/repairs/48511682377-1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/source-snapshots
+          path: receipt-snapshot
+          sparse-checkout: |
+            state-act-texts/runs/48511682377-1
+            state-act-texts/repairs/48511682377-1
+      - name: Wait for the audited State and UT baseline
+        working-directory: receipt-snapshot
+        run: |
+          deadline=$((SECONDS + 1800))
+          until [[ -f "$PRIOR/coverage.json" && -f "$PRIOR/outcomes.jsonl" ]]; do
+            if (( SECONDS >= deadline )); then
+              echo "No audited baseline found for source run 48511682377 attempt 1 after 30 minutes." >&2
+              exit 1
+            fi
+            sleep 30
+            git fetch --no-tags --filter=blob:none --depth=1 origin refs/heads/source-snapshots
+            git switch --detach -f FETCH_HEAD
+          done
+      - name: Install native PDF text extraction
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y poppler-utils
+          fi
+      - name: Recover eligible misses from the audited selection
+        id: repair
+        run: |
+          python3 scripts/state_mirror_repair.py --prior "$GITHUB_WORKSPACE/receipt-snapshot/$PRIOR" --output "$RUNNER_TEMP/state-repair"
+      - name: Retain recovered PDFs, extracted text and receipts for 90 days
+        if: always() && (steps.repair.outcome == 'success' || steps.repair.outcome == 'failure')
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-mirror-repair-48511682377-1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/state-repair/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Publish the compact recovery receipts
+        if: always() && (steps.repair.outcome == 'success' || steps.repair.outcome == 'failure')
+        working-directory: receipt-snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$REPAIRS/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          files=(coverage.json joined.jsonl original-receipts.jsonl)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for retry in 1 2 3 4 5; do
+            git fetch --no-tags --filter=blob:none --depth=1 origin refs/heads/source-snapshots
+            git switch --detach -f FETCH_HEAD
+            if [[ -d "$dest" ]]; then
+              for file in "${files[@]}"; do cmp "$RUNNER_TEMP/state-repair/$file" "$dest/$file"; done
+              break
+            fi
+            mkdir -p "$dest"
+            for file in "${files[@]}"; do
+              cp "$RUNNER_TEMP/state-repair/$file" "$dest/$file"
+              git add -- "$dest/$file"
+            done
+            git commit -m "Record State and UT original recovery $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            if git push origin HEAD:refs/heads/source-snapshots; then break; fi
+            if [[ "$retry" == 5 ]]; then exit 1; fi
+            sleep $((3 * retry))
+          done
+          echo "[Recovery coverage and per-item receipts](https://github.com/$GITHUB_REPOSITORY/tree/source-snapshots/$dest)" >> "$GITHUB_STEP_SUMMARY"

@@ -42,8 +42,16 @@ def retrieve(row, destination, official_fetch, mirror_fetch, *, current=None):
             or asset["bytes"] != row["bytes"]):
         raise ValueError("Government source length or checksum differs from the pinned edition")
     path = PurePosixPath(row["mirror_path"])
-    if (path.is_absolute() or ".." in path.parts or path.parts[:1] != ("central",)
-            or path.name.casefold() != asset["filename"].casefold()):
+    jurisdiction = row.get("jurisdiction")
+    if jurisdiction:
+        prefix = jurisdiction.replace(" ", "_")
+        scoped = (len(path.parts) >= 4 and path.parts[0] == "state"
+                  and path.parts[1] in {"english", "hindi"} and path.parts[2] == prefix)
+        # State copies may have a renamed basename. The government size and MD5
+        # plus the pinned mirror object's hash independently determine the bytes.
+    else:
+        scoped = path.parts[:1] == ("central",) and path.name.casefold() == asset["filename"].casefold()
+    if path.is_absolute() or ".." in path.parts or not scoped:
         raise ValueError("The mirror's path, filename, or pinned object identifier is invalid")
     object_keys = row.keys() & {"lfs_sha256", "git_blob_sha1"}
     if len(object_keys) != 1:

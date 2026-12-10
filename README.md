@@ -14,6 +14,23 @@ Explore Indian law through reproducible source registers, conditional legal mode
 - **Read legal maxims.** Browse Broom’s 1874 American edition, its chapter discussions and alphabetical register. Four Indian Supreme Court applications connect historical maxims with current questions about hearing, causation, statutory context and adverse inference.
 - **Compare other countries.** The International view explains how Catala models French benefits and selected US tax provisions, and how New Zealand’s Better Rules team worked with policymakers to express legislation in code. It identifies the method used in each example.
 
+## Use NyayLean with an AI agent
+
+Claude, Codex, Grok and other agents can use the same versioned JSON interface through a local shell. MCP clients can launch `python3 /absolute/path/to/NyayLean/scripts/mcp_server.py` and call `nyaylean_discover` and `nyaylean_query`. The engine processes case details on the machine running it.
+
+For a shell-enabled agent, use this prompt.
+
+> Open https://github.com/rajatyadav2505/NyayLean/blob/main/docs/agent-interface.md and follow the guide. Discover the modeled topic and ask me for the court, stage, relief, relevant events, the other side’s account and the evidence for each disputed fact. Leave unresolved facts unknown. Run the evaluation and name the engine used. Explain each supported argument with its authority and counterargument, list missing facts, and identify assumptions behind each proposed combination. If you lack a shell or MCP connection, give me the JSON and command to run locally.
+
+From the repository root, try the fictional case with Python alone. To rerun it through Lean, build the pinned toolchain with `lake build` and substitute `--engine live`.
+
+```sh
+echo '{"schemaVersion":"1.0","operation":"discover"}' | python3 scripts/agent_protocol.py -
+python3 scripts/agent_protocol.py --engine snapshot examples/agent-intake.json
+```
+
+An intake supplies registered fact IDs with `true`, `false` or `null` and optional evidence references. The worked case records each side’s account of an earlier maintenance award. The model supports requesting disclosure. Adjustment depends on the missing order and what it covers. Keep case files and identity keys in a private directory outside this repository. [Agent guide](docs/agent-interface.md) · [Fictional intake](examples/agent-intake.json) · [Request schema](schemas/agent-request.schema.json) · [Response schema](schemas/agent-response.schema.json)
+
 ## Coverage
 
 | Collection | What is included |

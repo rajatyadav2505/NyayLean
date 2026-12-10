@@ -1,0 +1,783 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NyayLean agent request v1.0",
+  "description": "Run discover against the same checkout for its topic and fact identifiers. Each evaluation addresses one registered topic under the supplied fact assumptions. Omitted or null-valued facts are unknown.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/discover"
+    },
+    {
+      "$ref": "#/$defs/evaluate"
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "maxLength": 512
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference",
+            "maxLength": 512
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "discover": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "operation"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "operation": {
+          "const": "discover"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluate": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "operation",
+        "topic",
+        "facts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "operation": {
+          "const": "evaluate"
+        },
+        "caseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "topic": {
+          "type": "string",
+          "enum": [
+            "maintenance",
+            "transition",
+            "remission",
+            "corporate",
+            "hearing",
+            "ownWrong",
+            "mining",
+            "document"
+          ]
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "case": {
+          "$ref": "#/$defs/case"
+        },
+        "caseContext": {
+          "$ref": "#/$defs/caseContext"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "maintenance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/maintenanceFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "prior",
+                            "later",
+                            "award",
+                            "vary",
+                            "dispute",
+                            "material",
+                            "changed",
+                            "newInfo"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "transition"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/transitionFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "pending",
+                            "named",
+                            "proceeding",
+                            "noOffence",
+                            "higherPenalty"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "remission"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/remissionFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "crpc",
+                            "stateLimb",
+                            "sentencedElsewhere",
+                            "custodyElsewhere"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "corporate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/corporateFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "direct",
+                            "acting",
+                            "offence",
+                            "mind",
+                            "unnamed",
+                            "unjoined"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "hearing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/hearingFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "breach",
+                            "ordinary",
+                            "nonfutile",
+                            "actual",
+                            "likely"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "ownWrong"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/ownWrongFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "aware",
+                            "omittedReport",
+                            "caused",
+                            "benefit"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "mining"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/miningFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "entry",
+                            "mine",
+                            "adjoining",
+                            "asMined",
+                            "noNew"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "topic": {
+                "const": "document"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "facts": {
+                "propertyNames": {
+                  "$ref": "#/$defs/documentFact"
+                }
+              },
+              "case": {
+                "properties": {
+                  "assertions": {
+                    "items": {
+                      "properties": {
+                        "fact": {
+                          "enum": [
+                            "oldEvidence",
+                            "relevant",
+                            "possession",
+                            "unexplained",
+                            "diligence",
+                            "support"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/reference"
+        },
+        "role": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "role"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/reference"
+        },
+        "label": {
+          "$ref": "#/$defs/reference"
+        },
+        "locator": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "locator"
+      ]
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "$ref": "#/$defs/reference"
+        },
+        "statement": {
+          "$ref": "#/$defs/reference"
+        },
+        "status": {
+          "enum": [
+            "evidenced",
+            "alleged",
+            "denied",
+            "disputed",
+            "unknown"
+          ]
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true
+        },
+        "partyId": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "fact",
+        "statement",
+        "status",
+        "sourceIds"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "evidenced"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceIds": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "posture": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "relief": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "parties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "locator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "evidenced",
+                  "alleged",
+                  "denied",
+                  "disputed",
+                  "unknown"
+                ]
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "uniqueItems": true
+              },
+              "partyId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "fact",
+              "statement",
+              "status",
+              "sourceIds"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "evidenced"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "sourceIds": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "The evaluator additionally checks that party and source IDs are unique in their lists and that every reference resolves to a declared ID."
+    },
+    "maintenanceFact": {
+      "enum": [
+        "prior",
+        "later",
+        "award",
+        "vary",
+        "dispute",
+        "material",
+        "changed",
+        "newInfo"
+      ]
+    },
+    "transitionFact": {
+      "enum": [
+        "pending",
+        "named",
+        "proceeding",
+        "noOffence",
+        "higherPenalty"
+      ]
+    },
+    "remissionFact": {
+      "enum": [
+        "crpc",
+        "stateLimb",
+        "sentencedElsewhere",
+        "custodyElsewhere"
+      ]
+    },
+    "corporateFact": {
+      "enum": [
+        "direct",
+        "acting",
+        "offence",
+        "mind",
+        "unnamed",
+        "unjoined"
+      ]
+    },
+    "hearingFact": {
+      "enum": [
+        "breach",
+        "ordinary",
+        "nonfutile",
+        "actual",
+        "likely"
+      ]
+    },
+    "ownWrongFact": {
+      "enum": [
+        "aware",
+        "omittedReport",
+        "caused",
+        "benefit"
+      ]
+    },
+    "miningFact": {
+      "enum": [
+        "entry",
+        "mine",
+        "adjoining",
+        "asMined",
+        "noNew"
+      ]
+    },
+    "documentFact": {
+      "enum": [
+        "oldEvidence",
+        "relevant",
+        "possession",
+        "unexplained",
+        "diligence",
+        "support"
+      ]
+    },
+    "caseContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "court": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "reliefSought": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "opposingPosition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "relevantDates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event",
+              "date"
+            ],
+            "properties": {
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Case assertions record attributed statements separately from supplied fact values. The CLI checks duplicate JSON keys, unique party and source IDs, resolved party and source references, and calendar dates. Enable date format checking when validating with an external schema implementation."
+}

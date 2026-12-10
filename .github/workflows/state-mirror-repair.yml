@@ -21,7 +21,7 @@ concurrency:
 jobs:
   repair:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
       contents: write
@@ -57,9 +57,10 @@ jobs:
       - name: Install native PDF text extraction
         run: |
           if ! command -v pdftotext >/dev/null; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y poppler-utils
+            sudo apt-get -o Acquire::Retries=3 -qq update
+            sudo apt-get -o Acquire::Retries=3 -qq install -y poppler-utils
           fi
+          pdftotext -v
       - name: Retry only listing errors from the pinned first repair
         id: repair
         run: |

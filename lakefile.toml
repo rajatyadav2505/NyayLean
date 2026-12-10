@@ -1,0 +1,6 @@
+name = "NyayLean"
+version = "0.1.0"
+defaultTargets = ["NyayLean"]
+
+[[lean_lib]]
+name = "NyayLean"

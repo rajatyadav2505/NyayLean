@@ -1,0 +1,1159 @@
+{
+  "schemaVersion": "1.0",
+  "topic": "maintenance",
+  "title": "Maintenance proceedings",
+  "facts": {
+    "prior": "There is an earlier maintenance proceeding under another statute involving the same parties and claim.",
+    "later": "There is a subsequent maintenance proceeding.",
+    "award": "The earlier court made a maintenance award relevant to the later claim.",
+    "vary": "A party seeks variation of the earlier maintenance order.",
+    "dispute": "A specific statement in a financial disclosure affidavit is disputed.",
+    "material": "Identifiable documents held by the opposite party bear on the disputed declaration.",
+    "changed": "There has been a material change in a party’s financial status during the proceeding.",
+    "newInfo": "New relevant information has emerged during the proceeding."
+  },
+  "rules": {
+    "disclose": {
+      "title": "Seek disclosure of the earlier proceeding and its orders",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:prior",
+          "f:later",
+          "r:disclose"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B VI(a)(ii), p 55",
+      "counterargument": "The earlier matter or its orders may already have been fully disclosed.",
+      "evidenceNeeded": "Identify the earlier case number, parties and orders. A pending proceeding may have no award."
+    },
+    "adjust": {
+      "title": "Ask the later court to consider adjustment of the prior award",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:prior",
+          "f:later",
+          "r:disclose",
+          "f:award",
+          "r:adjust"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B VI(a)(i)–(ii), p 55",
+      "counterargument": "Different beneficiaries, periods or heads of relief can change the adjustment.",
+      "evidenceNeeded": "Compare both orders by beneficiary, period and amount. Distinguish sums awarded from payments actually made."
+    },
+    "variation": {
+      "title": "Take the request to vary the earlier order to the earlier proceeding",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:prior",
+          "f:later",
+          "r:disclose",
+          "f:vary",
+          "r:variation"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B VI(a)(iii), p 55",
+      "counterargument": "A later court may be assessing a distinct or additional claim.",
+      "evidenceNeeded": "Identify the specific clause of the earlier order whose variation is sought."
+    },
+    "production": {
+      "title": "Seek leave for targeted production concerning the disputed declaration",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:dispute",
+          "f:material",
+          "r:production"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B II(f), p 36",
+      "counterargument": "The opposing party may challenge relevance, scope or whether the documents are in its control.",
+      "evidenceNeeded": "Set out the exact affidavit item, the document, and why it can resolve the dispute."
+    },
+    "supplement": {
+      "title": "Tender a supplementary financial affidavit",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:changed",
+          "r:supplement"
+        ],
+        [
+          "f:newInfo",
+          "r:supplement"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B II(g), p 36",
+      "counterargument": "The change may be immaterial or the information may already appear in the record.",
+      "evidenceNeeded": "Date the change or identify the new information and attach the supporting record."
+    },
+    "twoDirections": {
+      "title": "Seek both consideration of adjustment and leave for targeted production",
+      "kind": "Combined submission",
+      "paths": [
+        [
+          "f:prior",
+          "f:later",
+          "r:disclose",
+          "f:award",
+          "r:adjust",
+          "f:dispute",
+          "f:material",
+          "r:production",
+          "r:twoDirections"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B VI(a) and II(f)",
+      "counterargument": "Each request has independent conditions. A prior award alone does not make every financial record relevant.",
+      "evidenceNeeded": "Frame the two prayers separately and identify the disputed financial declaration."
+    },
+    "supplementAdjustment": {
+      "title": "Put updated evidence before the court considering the prior award",
+      "kind": "Combined submission",
+      "paths": [
+        [
+          "f:prior",
+          "f:later",
+          "r:disclose",
+          "f:award",
+          "r:adjust",
+          "f:changed",
+          "r:supplement",
+          "r:supplementAdjustment"
+        ],
+        [
+          "f:prior",
+          "f:later",
+          "r:disclose",
+          "f:award",
+          "r:adjust",
+          "f:newInfo",
+          "r:supplement",
+          "r:supplementAdjustment"
+        ]
+      ],
+      "sourceId": "rajnesh",
+      "pinpoint": "Part B VI(a) and II(g)",
+      "counterargument": "The new material may make no difference to the prior award or the later claim.",
+      "evidenceNeeded": "Explain the dates and the limited inference the new material supports."
+    }
+  },
+  "sources": {
+    "rajnesh": {
+      "title": "Rajnesh v Neha, Criminal Appeal 730/2020",
+      "url": "https://api.sci.gov.in/supremecourt/2018/37875/37875_2018_39_1501_24602_Judgement_04-Nov-2020.pdf"
+    }
+  },
+  "jointArguments": [
+    {
+      "grounds": [
+        "disclose",
+        "adjust"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "variation"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "variation"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "variation",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "variation",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "variation"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "variation",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "variation",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "variation",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "variation",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "variation",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "variation",
+        "production"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "variation",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "variation",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "adjust",
+        "variation",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "disclose",
+        "adjust",
+        "variation",
+        "production",
+        "supplement"
+      ],
+      "routes": [
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:changed",
+            "r:supplement"
+          ]
+        ],
+        [
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:award",
+            "r:adjust"
+          ],
+          [
+            "f:prior",
+            "f:later",
+            "r:disclose",
+            "f:vary",
+            "r:variation"
+          ],
+          [
+            "f:dispute",
+            "f:material",
+            "r:production"
+          ],
+          [
+            "f:newInfo",
+            "r:supplement"
+          ]
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "evaluationGuide": {
+    "premises": "Read the complete fact statement. Mark it true, false, or unknown in your private working record. A disputed assertion or missing document alone leaves it unknown.",
+    "tokens": "An f: token is a required fact. An r: token points to the rule that supplies the interpretive step and its source. Use that rule’s pinpoint.",
+    "path": "A path is contradicted when any required fact is false. It is supported when every required fact is true. Otherwise it is conditional.",
+    "rule": "An individual rule is supported if any path is supported, conditional if at least one path is conditional and none is supported, and contradicted when every path is contradicted.",
+    "joint": "Each joint route contains one path per ground. Apply the same fact test to all its paths together, then compare alternative joint routes. Check separately whether the remedies can be joined.",
+    "report": "Label your assessment a manual reading of published paths. Identify the route, decisive fact assumptions, missing evidence, contrary argument and authority. Keep those assumptions out of public URLs."
+  }
+}

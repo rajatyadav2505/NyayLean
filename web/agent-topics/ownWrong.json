@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "topic": "ownWrong",
+  "title": "Abatement & reporting a death",
+  "facts": {
+    "aware": "The pleader came to know of the client's death while the suit was pending.",
+    "omittedReport": "The pleader failed to inform the court as required by Order XXII Rule 10A.",
+    "caused": "The reporting failure caused the abatement relied upon.",
+    "benefit": "The party now seeks the benefit of that abatement."
+  },
+  "rules": {
+    "ownWrongGround": {
+      "title": "Object to obtaining an advantage from the causative reporting failure",
+      "kind": "Indian application of Nullus commodum capere potest de injuria sua propria",
+      "paths": [
+        [
+          "f:aware",
+          "f:omittedReport",
+          "f:caused",
+          "f:benefit",
+          "r:ownWrongGround"
+        ]
+      ],
+      "sourceId": "ownWrong",
+      "pinpoint": "Paras 49–52, especially para 51",
+      "counterargument": "The causal finding matters. This rule addresses an objection founded on the reporting failure. A separate ground of abatement or the ultimate substitution decision requires its own analysis.",
+      "evidenceNeeded": "When a pleader fails to report the known death of the client under Order XXII Rule 10A CPC, the party relying on that failure cannot claim an abatement caused by it as an advantage."
+    }
+  },
+  "sources": {
+    "ownWrong": {
+      "title": "Binod Pathak v. Shankar Choudhary, 2025 INSC 842",
+      "url": "https://api.sci.gov.in/supremecourt/2014/42007/42007_2014_9_1501_62294_Judgement_14-Jul-2025.pdf#page=26"
+    }
+  },
+  "jointArguments": [],
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "evaluationGuide": {
+    "premises": "Read the complete fact statement. Mark it true, false, or unknown in your private working record. A disputed assertion or missing document alone leaves it unknown.",
+    "tokens": "An f: token is a required fact. An r: token points to the rule that supplies the interpretive step and its source. Use that rule’s pinpoint.",
+    "path": "A path is contradicted when any required fact is false. It is supported when every required fact is true. Otherwise it is conditional.",
+    "rule": "An individual rule is supported if any path is supported, conditional if at least one path is conditional and none is supported, and contradicted when every path is contradicted.",
+    "joint": "Each joint route contains one path per ground. Apply the same fact test to all its paths together, then compare alternative joint routes. Check separately whether the remedies can be joined.",
+    "report": "Label your assessment a manual reading of published paths. Identify the route, decisive fact assumptions, missing evidence, contrary argument and authority. Keep those assumptions out of public URLs."
+  }
+}

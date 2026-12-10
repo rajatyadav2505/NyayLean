@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0",
+  "topic": "corporate",
+  "title": "Corporate criminal liability",
+  "facts": {
+    "direct": "The case concerns direct corporate liability for a mens rea offence at the CrPC s 482 threshold.",
+    "acting": "The allegations plausibly indicate a person acted for the company.",
+    "offence": "The alleged act is referable to the charged offence.",
+    "mind": "The allegations plausibly indicate the requisite mental state in context.",
+    "unnamed": "The individual has not been identified by name.",
+    "unjoined": "The individual has not been arraigned."
+  },
+  "rules": {
+    "pleadings": {
+      "title": "Argue that the three pleading elements are present",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:direct",
+          "f:acting",
+          "f:offence",
+          "f:mind",
+          "r:pleadings"
+        ]
+      ],
+      "sourceId": "sanofi",
+      "pinpoint": "¶¶194–198",
+      "counterargument": "Each allegation may still be tested for plausibility in its specific statutory and factual context.",
+      "evidenceNeeded": "Map each allegation to the person’s role, the act, and the mental-state element."
+    },
+    "identity": {
+      "title": "Answer a naming or joinder objection at this threshold",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:direct",
+          "f:acting",
+          "f:offence",
+          "f:mind",
+          "r:pleadings",
+          "f:unnamed",
+          "r:identity"
+        ],
+        [
+          "f:direct",
+          "f:acting",
+          "f:offence",
+          "f:mind",
+          "r:pleadings",
+          "f:unjoined",
+          "r:identity"
+        ]
+      ],
+      "sourceId": "sanofi",
+      "pinpoint": "¶¶194–198",
+      "counterargument": "Specific statutory requirements and other grounds for quashing remain open.",
+      "evidenceNeeded": "Identify the actual objection and confine the answer to this direct-liability screening question."
+    }
+  },
+  "sources": {
+    "sanofi": {
+      "title": "Sanofi India Ltd v CBI, 2026 INSC 957",
+      "url": "https://www.sci.gov.in/view-pdf/?diary_no=133492019&from=latest_judgements_order&order_date=2026-09-07&type=j"
+    }
+  },
+  "jointArguments": [
+    {
+      "grounds": [
+        "pleadings",
+        "identity"
+      ],
+      "routes": [
+        [
+          [
+            "f:direct",
+            "f:acting",
+            "f:offence",
+            "f:mind",
+            "r:pleadings"
+          ],
+          [
+            "f:direct",
+            "f:acting",
+            "f:offence",
+            "f:mind",
+            "r:pleadings",
+            "f:unnamed",
+            "r:identity"
+          ]
+        ],
+        [
+          [
+            "f:direct",
+            "f:acting",
+            "f:offence",
+            "f:mind",
+            "r:pleadings"
+          ],
+          [
+            "f:direct",
+            "f:acting",
+            "f:offence",
+            "f:mind",
+            "r:pleadings",
+            "f:unjoined",
+            "r:identity"
+          ]
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "evaluationGuide": {
+    "premises": "Read the complete fact statement. Mark it true, false, or unknown in your private working record. A disputed assertion or missing document alone leaves it unknown.",
+    "tokens": "An f: token is a required fact. An r: token points to the rule that supplies the interpretive step and its source. Use that rule’s pinpoint.",
+    "path": "A path is contradicted when any required fact is false. It is supported when every required fact is true. Otherwise it is conditional.",
+    "rule": "An individual rule is supported if any path is supported, conditional if at least one path is conditional and none is supported, and contradicted when every path is contradicted.",
+    "joint": "Each joint route contains one path per ground. Apply the same fact test to all its paths together, then compare alternative joint routes. Check separately whether the remedies can be joined.",
+    "report": "Label your assessment a manual reading of published paths. Identify the route, decisive fact assumptions, missing evidence, contrary argument and authority. Keep those assumptions out of public URLs."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "topic": "mining",
+  "title": "Interpretation of a mining tariff",
+  "facts": {
+    "entry": "The disputed provision is the specific Madhya Pradesh electricity-duty mining explanation considered in Manganese Ore India.",
+    "mine": "The work is carried out in the mine.",
+    "adjoining": "The work is carried out at an adjoining site.",
+    "asMined": "The work is linked to the marketability, sale or transport of the mineral as mined.",
+    "noNew": "The process does not create a distinct commercial article."
+  },
+  "rules": {
+    "miningGround": {
+      "title": "Read processing in its mining context",
+      "kind": "Indian application of Noscitur a sociis",
+      "paths": [
+        [
+          "f:entry",
+          "f:mine",
+          "f:asMined",
+          "f:noNew",
+          "r:miningGround"
+        ],
+        [
+          "f:entry",
+          "f:adjoining",
+          "f:asMined",
+          "f:noNew",
+          "r:miningGround"
+        ]
+      ],
+      "sourceId": "mining",
+      "pinpoint": "Paras 17–20, especially para 20",
+      "counterargument": "Scope is the particular mining explanation in the judgment and its processing limb. Other tariffs and other statutes may use the term differently.",
+      "evidenceNeeded": "Within the Madhya Pradesh electricity-duty mining entry examined here, the surrounding words narrow processing to mine-linked work on minerals as mined. Making a distinct commercial product falls outside that sense."
+    }
+  },
+  "sources": {
+    "mining": {
+      "title": "Manganese Ore India Ltd. v. State of M.P. (2016)",
+      "url": "https://api.sci.gov.in/supremecourt/2012/7560/7560_2012_Judgement_10-Nov-2016.pdf#page=20"
+    }
+  },
+  "jointArguments": [],
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "evaluationGuide": {
+    "premises": "Read the complete fact statement. Mark it true, false, or unknown in your private working record. A disputed assertion or missing document alone leaves it unknown.",
+    "tokens": "An f: token is a required fact. An r: token points to the rule that supplies the interpretive step and its source. Use that rule’s pinpoint.",
+    "path": "A path is contradicted when any required fact is false. It is supported when every required fact is true. Otherwise it is conditional.",
+    "rule": "An individual rule is supported if any path is supported, conditional if at least one path is conditional and none is supported, and contradicted when every path is contradicted.",
+    "joint": "Each joint route contains one path per ground. Apply the same fact test to all its paths together, then compare alternative joint routes. Check separately whether the remedies can be joined.",
+    "report": "Label your assessment a manual reading of published paths. Identify the route, decisive fact assumptions, missing evidence, contrary argument and authority. Keep those assumptions out of public URLs."
+  }
+}

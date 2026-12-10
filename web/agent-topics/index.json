@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "topics": {
+    "maintenance": {
+      "title": "Maintenance proceedings",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/maintenance.json",
+      "ruleCount": 7,
+      "jointCount": 26
+    },
+    "transition": {
+      "title": "Criminal-law transition",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/transition.json",
+      "ruleCount": 6,
+      "jointCount": 26
+    },
+    "remission": {
+      "title": "Remission jurisdiction",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/remission.json",
+      "ruleCount": 2,
+      "jointCount": 1
+    },
+    "corporate": {
+      "title": "Corporate criminal liability",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/corporate.json",
+      "ruleCount": 2,
+      "jointCount": 1
+    },
+    "hearing": {
+      "title": "Hearing & natural justice",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/hearing.json",
+      "ruleCount": 1,
+      "jointCount": 0
+    },
+    "ownWrong": {
+      "title": "Abatement & reporting a death",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/ownWrong.json",
+      "ruleCount": 1,
+      "jointCount": 0
+    },
+    "mining": {
+      "title": "Interpretation of a mining tariff",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/mining.json",
+      "ruleCount": 1,
+      "jointCount": 0
+    },
+    "document": {
+      "title": "Withheld documents & inference",
+      "url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/web/agent-topics/document.json",
+      "ruleCount": 1,
+      "jointCount": 0
+    }
+  }
+}

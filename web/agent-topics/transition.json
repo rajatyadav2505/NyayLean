@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": "1.0",
+  "topic": "transition",
+  "title": "Criminal-law transition",
+  "facts": {
+    "pending": "The same matter was pending immediately before 1 July 2024.",
+    "named": "It was an appeal, application, trial, inquiry or investigation under the predecessor regime.",
+    "proceeding": "It was a proceeding within BSA s 170(2) to which the Indian Evidence Act applied.",
+    "noOffence": "The charged conduct violated no applicable offence-creating law in force when it occurred.",
+    "higherPenalty": "The proposed penalty exceeds the then-permissible maximum for the same offence, measured on a comparable basis."
+  },
+  "rules": {
+    "procedure": {
+      "title": "Invoke the CrPC saving for that pending matter",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:pending",
+          "f:named",
+          "r:procedure"
+        ]
+      ],
+      "sourceId": "bnss",
+      "pinpoint": "s 531(2)(a)",
+      "counterargument": "A later, distinct application or proceeding can require a different transition analysis.",
+      "evidenceNeeded": "Produce the filing or institution record, type of matter and the order sheet showing pendency."
+    },
+    "evidence": {
+      "title": "Invoke the Evidence Act saving for that pending matter",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:pending",
+          "f:proceeding",
+          "r:evidence"
+        ]
+      ],
+      "sourceId": "bsa",
+      "pinpoint": "s 170(2)",
+      "counterargument": "An event date by itself does not establish pendency or applicability to the proceeding.",
+      "evidenceNeeded": "Identify the specific pending proceeding and the evidentiary issue."
+    },
+    "bothSavings": {
+      "title": "Request separate findings on the applicable procedural and evidence regimes",
+      "kind": "Combined submission",
+      "paths": [
+        [
+          "f:pending",
+          "f:named",
+          "r:procedure",
+          "f:pending",
+          "f:proceeding",
+          "r:evidence",
+          "r:bothSavings"
+        ]
+      ],
+      "sourceId": "bsa",
+      "pinpoint": "s 170(2), read alongside BNSS s 531(2)(a)",
+      "counterargument": "A finding about one statute does not establish the predicates of the other.",
+      "evidenceNeeded": "Tie each saving to the same docket, relevant date and proceeding."
+    },
+    "retrospectiveConviction": {
+      "title": "Object to conviction for conduct that was lawful when done",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:noOffence",
+          "r:retrospectiveConviction"
+        ]
+      ],
+      "sourceId": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counterargument": "The opposing party may identify an earlier operative offence covering that conduct. The later provision’s number alone does not resolve this.",
+      "evidenceNeeded": "Compare the dated conduct, territorial scope, operative law and offence elements."
+    },
+    "retrospectivePenalty": {
+      "title": "Object to the increase in the proposed penalty",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:higherPenalty",
+          "r:retrospectivePenalty"
+        ]
+      ],
+      "sourceId": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counterargument": "The penalties might not be comparable, or the earlier regime may already have permitted the proposed penalty.",
+      "evidenceNeeded": "Produce both penalty texts and the legally relevant dates."
+    },
+    "timingObjection": {
+      "title": "Raise the Article 20(1) temporal protection on an established ground",
+      "kind": "Direct application",
+      "paths": [
+        [
+          "f:noOffence",
+          "r:retrospectiveConviction",
+          "r:timingObjection"
+        ],
+        [
+          "f:higherPenalty",
+          "r:retrospectivePenalty",
+          "r:timingObjection"
+        ]
+      ],
+      "sourceId": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counterargument": "A change in procedure, without either constitutional predicate, does not support this particular objection.",
+      "evidenceNeeded": "Specify which limb is engaged, and whether the issue concerns conviction or sentence."
+    }
+  },
+  "sources": {
+    "bnss": {
+      "title": "BNSS, 2023, s 531(2)(a)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20099/1/eng.pdf"
+    },
+    "bsa": {
+      "title": "Bharatiya Sakshya Adhiniyam, 2023, s 170(2)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf"
+    },
+    "constitution": {
+      "title": "Constitution of India",
+      "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    }
+  },
+  "jointArguments": [
+    {
+      "grounds": [
+        "procedure",
+        "evidence"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "retrospectiveConviction"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "retrospectiveConviction"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "retrospectiveConviction",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "retrospectiveConviction",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "retrospectiveConviction"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "retrospectiveConviction",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "retrospectiveConviction",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "retrospectiveConviction",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "retrospectiveConviction",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "retrospectiveConviction",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "retrospectiveConviction",
+        "retrospectivePenalty"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "retrospectiveConviction",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "retrospectiveConviction",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "evidence",
+        "retrospectiveConviction",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    },
+    {
+      "grounds": [
+        "procedure",
+        "evidence",
+        "retrospectiveConviction",
+        "retrospectivePenalty",
+        "timingObjection"
+      ],
+      "routes": [
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction",
+            "r:timingObjection"
+          ]
+        ],
+        [
+          [
+            "f:pending",
+            "f:named",
+            "r:procedure"
+          ],
+          [
+            "f:pending",
+            "f:proceeding",
+            "r:evidence"
+          ],
+          [
+            "f:noOffence",
+            "r:retrospectiveConviction"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty"
+          ],
+          [
+            "f:higherPenalty",
+            "r:retrospectivePenalty",
+            "r:timingObjection"
+          ]
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "evaluationGuide": {
+    "premises": "Read the complete fact statement. Mark it true, false, or unknown in your private working record. A disputed assertion or missing document alone leaves it unknown.",
+    "tokens": "An f: token is a required fact. An r: token points to the rule that supplies the interpretive step and its source. Use that rule’s pinpoint.",
+    "path": "A path is contradicted when any required fact is false. It is supported when every required fact is true. Otherwise it is conditional.",
+    "rule": "An individual rule is supported if any path is supported, conditional if at least one path is conditional and none is supported, and contradicted when every path is contradicted.",
+    "joint": "Each joint route contains one path per ground. Apply the same fact test to all its paths together, then compare alternative joint routes. Check separately whether the remedies can be joined.",
+    "report": "Label your assessment a manual reading of published paths. Identify the route, decisive fact assumptions, missing evidence, contrary argument and authority. Keep those assumptions out of public URLs."
+  }
+}

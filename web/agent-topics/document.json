@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "topic": "document",
+  "title": "Withheld documents & inference",
+  "facts": {
+    "oldEvidence": "The Evidence Act and CPC procedural setting in Ibrahim Uddin apply.",
+    "relevant": "The withheld document is material to a pleaded issue.",
+    "possession": "Possession by the party against whom inference is sought is shown.",
+    "unexplained": "The document was withheld without adequate explanation.",
+    "diligence": "Applicable steps for disclosure, notice and diligence have been satisfied.",
+    "support": "Supporting evidence for the underlying claim is available."
+  },
+  "rules": {
+    "documentGround": {
+      "title": "Invite the court to consider a discretionary adverse inference",
+      "kind": "Indian application of Omnia praesumuntur contra spoliatorem",
+      "paths": [
+        [
+          "f:oldEvidence",
+          "f:relevant",
+          "f:possession",
+          "f:unexplained",
+          "f:diligence",
+          "f:support",
+          "r:documentGround"
+        ]
+      ],
+      "sourceId": "document",
+      "pinpoint": "Paras 6, 9, 14–16",
+      "counterargument": "This is a contextual application of the principle underlying Broom’s heading. It does not require proof of intentional destruction. The old Evidence Act and the CPC procedure in the judgment identify the scope. A separate factual burden or remedy still requires proof.",
+      "evidenceNeeded": "For a withheld document, the court weighs its relevance to the pleadings, possession, the explanation, procedural diligence and the available evidence before considering a discretionary adverse inference."
+    }
+  },
+  "sources": {
+    "document": {
+      "title": "Union of India v. Ibrahim Uddin (2012) 8 SCC 148",
+      "url": "https://api.sci.gov.in/jonew/judis/39412.pdf#page=13"
+    }
+  },
+  "jointArguments": [],
+  "provenance": {
+    "mode": "published-paths",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "individualTheorem": "NyayLean.Arguments.supported_iff_enumerated",
+    "jointTheorem": "NyayLean.Combinations.all_hold_iff_joint_route",
+    "snapshotSha256": "562bccb7ef3df63899df4e685c44a1378fc2e80c6a48ae0f7cd1db547d38512c",
+    "scope": "These are registered alternatives for a finite rulebook. Release CI compares the enumeration with Lean. The files contain no case-specific evaluation."
+  },
+  "evaluationGuide": {
+    "premises": "Read the complete fact statement. Mark it true, false, or unknown in your private working record. A disputed assertion or missing document alone leaves it unknown.",
+    "tokens": "An f: token is a required fact. An r: token points to the rule that supplies the interpretive step and its source. Use that rule’s pinpoint.",
+    "path": "A path is contradicted when any required fact is false. It is supported when every required fact is true. Otherwise it is conditional.",
+    "rule": "An individual rule is supported if any path is supported, conditional if at least one path is conditional and none is supported, and contradicted when every path is contradicted.",
+    "joint": "Each joint route contains one path per ground. Apply the same fact test to all its paths together, then compare alternative joint routes. Check separately whether the remedies can be joined.",
+    "report": "Label your assessment a manual reading of published paths. Identify the route, decisive fact assumptions, missing evidence, contrary argument and authority. Keep those assumptions out of public URLs."
+  }
+}

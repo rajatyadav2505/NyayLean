@@ -1,0 +1,96 @@
+name: Publish verified Supreme Court phrase index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sci-phrase-index.yml'
+      - 'scripts/index_sci_pages.py'
+      - 'data/sci/receipts/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Poppler
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Restore the verified originals
+        id: restore
+        run: |
+          id=$(jq -er .artifact_id data/sci/receipts/coverage.json)
+          checksum=$(jq -er .artifact_sha256 data/sci/receipts/coverage.json)
+          [[ "$id" =~ ^[0-9]+$ && "$checksum" =~ ^[0-9a-f]{64}$ ]]
+          if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/sci.zip"; then
+            echo "$checksum  $RUNNER_TEMP/sci.zip" | sha256sum -c
+            echo "archive=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/sci.py download --source data/sci --out "$RUNNER_TEMP/official-pdfs" --collection all
+          fi
+      - name: Extract and index verified physical pages
+        env:
+          HAS_ARCHIVE: ${{ steps.restore.outputs.archive }}
+        run: |
+          fingerprint=$(jq -er .public_manifest_sha256 data/sci/receipts/coverage.json)
+          [[ "$fingerprint" =~ ^[0-9a-f]{64}$ ]]
+          dest="public/sci/search/v1/$fingerprint"
+          source=(--pdf-dir "$RUNNER_TEMP/official-pdfs")
+          if [[ "$HAS_ARCHIVE" == true ]]; then source=(--archive "$RUNNER_TEMP/sci.zip"); fi
+          python3 scripts/index_sci_pages.py --source data/sci --out "$dest" "${source[@]}"
+          jq -e '.documents_with_text > 0 and .pages_with_text > 0' "$dest/coverage.json" > /dev/null
+          jq '{documents_total,documents_with_text,pages_total,pages_with_text,tokens_total}' "$dest/coverage.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sci-physical-page-phrase-index
+          path: public
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: index
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nyaylean-national-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sci-physical-page-phrase-index
+          path: public
+      - name: Preserve the immutable index for an existing publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(public/sci/search/v1/*/coverage.json)
+          [[ ${#files[@]} == 1 ]]
+          target=${files[0]#public/}
+          listing=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/source-snapshots" --jq .object.sha)
+          response=$(curl --retry 3 --silent --show-error -o "$RUNNER_TEMP/previous-coverage.json" -w '%{http_code}' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$listing/$target")
+          if [[ "$response" == 200 ]]; then
+            cmp "${files[0]}" "$RUNNER_TEMP/previous-coverage.json" || { echo "::error::Published index differs; use a new version path."; exit 1; }
+          elif [[ "$response" != 404 ]]; then
+            echo "::error::Cannot establish existing publication status ($response)."
+            exit 1
+          fi
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: source-snapshots
+          publish_dir: public
+          keep_files: true
+          enable_jekyll: false

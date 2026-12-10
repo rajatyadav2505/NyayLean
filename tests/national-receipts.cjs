@@ -12,22 +12,30 @@ const all = jsonl("data/india_code/state_acts.jsonl");
 const observed = all.map(row => actReceipt(row, {state}));
 assert.equal(observed.filter(item => item.status !== "not_selected").length, state.summary.selected);
 assert.equal(observed.filter(item => item.pdfs?.length).length, state.summary.with_pdf);
-assert.equal(state.summary.with_pdf, 29);
-assert.equal(observed.filter(item => filter(item, "has_pdf")).length, 29);
+assert.equal(state.summary.with_pdf, 34);
+assert.equal(observed.filter(item => filter(item, "has_pdf")).length, 34);
 assert.equal(observed.filter(item => filter(item, "partial")).length, 1);
-assert.equal(observed.filter(item => filter(item, "no_pdf")).length, 20);
+assert.equal(observed.filter(item => filter(item, "no_pdf")).length, 15);
+assert.equal(observed.filter(item => item.status === "listing_error").length, 0);
 assert.equal(label({basis:"listed",verified:true,status:"none"}), "Verified PDF captured · No current listed attachment matched");
-for (const status of ["complete", "partial", "none", "empty_source_listing", "listing_error", "not_selected"]) {
+for (const status of ["complete", "partial", "none", "empty_source_listing", "not_selected"]) {
   assert(observed.some(item => item.status === status), status);
 }
 const selected = all.find(row => state.records.has(row.id));
 assert.equal(actReceipt({...selected, jurisdiction: "different jurisdiction"}, {state}).status, "not_selected");
 assert.equal(actReceipt({...selected, id: "same title, other ID"}, {state}).status, "not_selected");
 assert.equal(actReceipt(selected, {}).status, "unavailable");
+const artifacts = new Map();
 for (const row of state.records.values()) for (const pdf of row.pdfs) {
   assert.match(pdf.url, /^https:\/\/indiacode\.gov\.in\//);
   assert.match(pdf.sha256, /^[a-f0-9]{64}$/);
+  const match = pdf.artifact_url.match(/\/actions\/runs\/(\d+)\/artifacts\/(\d+)$/);
+  assert(match && pdf.receipt_url.includes("/" + match[1] + "-"));
+  assert.match(pdf.receipt_url, /\/(outcomes|original-receipts)\.jsonl#L[1-9]\d*$/);
+  artifacts.set(match[2], (artifacts.get(match[2]) || 0) + 1);
 }
+assert.deepEqual(Object.fromEntries(artifacts), {"16385782726":8, "16387092086":8, "16387088430":16, "16387983344":5});
+assert.equal(state.summary.pdf_objects, [...artifacts.values()].reduce((a,b) => a+b, 0));
 const id = "000de0a3-39ce-4e18-85f0-0c51b4bdab5d", row = {jurisdiction: "Central", id};
 const doc = {url:"https://indiacode.gov.in/one.pdf", sha256:"a".repeat(64), verification:"publisher_checksum"};
 const direct = {records:new Map([[id,{runs:{baseline:{outcome:"partial", attachments:[doc]},

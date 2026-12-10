@@ -149,13 +149,16 @@ async function startNational() {
     }
     if (receipts.state) {
       const s = receipts.state.summary;
-      const summary = number(s.with_pdf) + " of " + s.selected + " selected Acts across " + s.jurisdictions +
-        " jurisdictions have a verified PDF. The initial capture covered " + s.direct_with_pdf +
-        " Acts. Recovery added " + (s.with_pdf - s.direct_with_pdf) + ".";
+      const summary = number(s.with_pdf) + " of " + s.selected + " selected Acts have a verified PDF, covering " +
+        s.jurisdictions_with_pdf + " of " + s.jurisdictions + " jurisdictions. The initial capture covered " +
+        s.direct_with_pdf + " Acts. The first recovery brought that total to " + s.prior_repair_with_pdf +
+        ", and the follow-up added " + (s.with_pdf - s.prior_repair_with_pdf) + ".";
+      const base = "https://github.com/rajatyadav2505/NyayLean/tree/source-snapshots/state-act-texts/";
       acquisitionCard("state-coverage", [summary, s.pdf_objects + " distinct PDF files, " +
-        s.text_objects + " with derived text. Catalogue observation " + s.observed + "."],
-        [["State/UT recovery receipts", receipts.state.url],
-         ["Initial capture", "https://github.com/rajatyadav2505/NyayLean/tree/source-snapshots/state-act-texts/runs/" + s.direct_run]]);
+        s.text_objects + " with derived text. " + (s.selected - s.with_pdf) + " selected Acts still lack a verified PDF. " +
+        s.listing_errors + " listing errors. Catalogue observation " + s.observed + "."],
+        [["Final State/UT receipts", receipts.state.url], ["First recovery", base + "repairs/" + s.direct_run + "/" + s.prior_repair_run],
+         ["Initial capture", base + "runs/" + s.direct_run]]);
     } else if (completed.has("state")) {
       acquisitionCard("state-coverage", ["State and union territory acquisition receipts are unavailable."], []);
     }
@@ -183,6 +186,8 @@ async function startNational() {
         const p = element("p");
         if (safeURL(file.url)) p.append(link("Official PDF ↗", safeURL(file.url)), " · ");
         if (safeURL(file.mirror)) p.append(link("Verified mirror copy ↗", safeURL(file.mirror)), " · ");
+        if (safeURL(file.receipt_url)) p.append(link("File verification receipt ↗", safeURL(file.receipt_url)), " · ");
+        if (safeURL(file.artifact_url)) p.append(link("Source run artifact ↗", safeURL(file.artifact_url)), " · ");
         p.append(file.verification.replaceAll("_", " ") + (file.text ? " · derived text recorded" : ""), element("br"),
           element("code", "SHA-256 " + file.sha256));
         details.append(p);

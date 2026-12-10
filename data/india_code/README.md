@@ -2,6 +2,8 @@
 
 The source is the Legislative Department’s current India Code portal at <https://indiacode.gov.in/>. The Central and State/UT directories use its public DSpace API. Each item’s UUID identifies its portal record. Its handle is retained as reported. Several dates and titles on the portal differ from the corresponding Gazette. For example, the Central entry for the Carriage of Goods by Sea Act, 2025 records 15 February as its enactment date while the preamble attached to the same entry gives 8 August. Dates in these files preserve the portal metadata for later reconciliation with the enacted text.
 
+On 10 December 2026 the portal’s 37 *Acts* collections contained 848 Central and 10,615 State/UT records. The checked-in snapshot includes all 11,463 item UUIDs. Each of the 36 State/UT counts reconciles with its collection receipt, and the Central file is identical to the published aggregate. Collection observation times range from 08:36 to 08:41 UTC. [Capture report](https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48506179783-1/coverage.json) · [Per-collection receipts](https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48506179783-1/collections.jsonl)
+
 | File | Contents |
 | --- | --- |
 | `jurisdictions.jsonl` | All top-level communities discovered via the official API, including the Central community |
@@ -20,7 +22,7 @@ From the project root, run:
 python3 scripts/india_code.py --scope all --checkpoint /tmp/nyaylean-india-cache --output /tmp/nyaylean-india-snapshot
 ```
 
-The output path must be new. Complete per-jurisdiction checkpoints can be reused after an interruption. The collector checks each cached collection’s reported count and retains the original retrieval timestamp. To observe changes where an authority edited a record without changing the count, start with a fresh checkpoint directory. Use `--scope central` for the Central collection or `--scope all --state-sample-size 3` to repeat the checked-in State/UT sample selection. The new snapshot is published after every requested collection has passed pagination and unique-item checks. Source changes during enumeration may require a fresh run.
+The output path must be new. Complete per-jurisdiction checkpoints can be reused after an interruption. The collector checks each cached collection’s reported count and retains the original retrieval timestamp. To observe changes where an authority edited a record without changing the count, start with a fresh checkpoint directory. Use `--scope central` for the Central collection. The new snapshot is published after every requested collection has passed pagination and unique-item checks. Source changes during enumeration may require a fresh run.
 
 Browse the [jurisdiction API](https://indiacode.gov.in/server/api/core/communities/search/top?size=100) and [Central Acts collection](https://indiacode.gov.in/collections/69a0c1fb-7b22-4481-b16a-1dc59b5d02e6).
 

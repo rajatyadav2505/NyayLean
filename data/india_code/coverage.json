@@ -8,15 +8,28 @@
   "jurisdictions": 37,
   "state_ut_act_collections": 36,
   "state_ut_reported_membership": 10615,
-  "state_ut_act_records": 108,
+  "state_ut_act_records": 10615,
   "central_coverage": "All 848 unique items in the portal's Central Acts collection at retrieval.",
-  "state_ut_coverage": "The first three items per State/UT Acts collection in descending portal-issued-date order (108 records across 36 collections), including the entire three-item Lakshadweep collection. The remaining 10,507 records are outside the checked-in capture.",
-  "selection": "Acquired Central item metadata by DSpace title browse and State/UT samples by DSpace discover. Ascending title pagination for Central was completed against the source's reported count. Duplicate portal UUIDs were checked across the respective datasets.",
+  "state_ut_coverage": "All 10,615 membership records across the 36 State and Union territory Acts collections at retrieval. Every record in this snapshot has a distinct portal item UUID.",
+  "selection": "Enumerated each jurisdiction’s Acts collection by paginated DSpace title browse. The Central and State/UT aggregate files match the published capture byte for byte. Per-collection counts reconcile with the portal scope counts.",
   "currency": "Source accessed 10 December 2026. Completeness is relative to the portal collection only. Legislative changes through that date are not independently certified.",
   "legal_status": "unassessed",
   "limitations": [
     "Metadata only. Use the relevant Gazette, commencement notifications, later amendments, savings and binding judicial decisions for legal applicability.",
     "Scope is exclusively collections named Acts. Other India Code collections, including Act Amendments, Acts Not Enforced, Repeal Acts and Notifications, require separate research. The four central 2026 items in this scope cannot stand for every Act Parliament enacted in 2026.",
     "Do not add the Legislative Department chronological list or the repeal directory to the India Code totals as though they are disjoint Acts."
-  ]
+  ],
+  "state_ut_records": 10615,
+  "state_ut_unique_item_ids": 10615,
+  "capture": {
+    "run": "48506179783-1",
+    "workflow_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179783",
+    "coverage_url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48506179783-1/coverage.json",
+    "collections_url": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48506179783-1/collections.jsonl",
+    "first_collection_observed_utc": "2026-12-10T08:36:32.924937+00:00",
+    "last_collection_observed_utc": "2026-12-10T08:41:02.945363+00:00",
+    "state_ut_blob_sha1": "b1d7d8200949dfd82357b40dc7a69661de9b325c",
+    "state_ut_sha256": "fd5737be667a157ed2cfac694a9ea8d0886e9306514a38669fb9ac578a4a4228",
+    "central_blob_sha1": "2a82da35258831dbda5f89cb468cb48415973620"
+  }
 }

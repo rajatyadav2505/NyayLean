@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="Inspect arguments from Indian judgments, the evidence assumed by each scenario and the result of its Lean check.">
+  <title>Judgment argument audit · NyayLean</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./review.css">
+  <link rel="stylesheet" href="./judgments.css">
+  <script src="./judgments.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html#explorer" aria-label="NyayLean home"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html#explorer">Explorer</a><a href="./status.html">Legal status</a>
+      <a href="./review.html" aria-current="location">Judgment review</a><a href="./index.html#arguments">Arguments</a>
+      <a href="./constitution.html">Constitution &amp; conflicts</a><a href="./maxims.html">Maxims</a>
+    </nav>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation">
+      <a href="./index.html#explorer">Explorer</a><a href="./status.html">Legal status</a>
+      <a href="./review.html" aria-current="location">Judgment review</a><a href="./index.html#arguments">Arguments</a>
+      <a href="./constitution.html">Constitution &amp; conflicts</a><a href="./maxims.html">Maxims</a>
+    </nav></details>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-title">
+      <h1>Judgment argument audit<span>.</span></h1>
+      <p>Trace a proposition to the person or court that advanced it. Examine the facts that support it, defeat it or leave it unresolved.</p>
+      <a href="./review.html">Back to judgment review</a>
+    </header>
+    <div class="review-selector"><label for="audit-case">Choose a judgment</label>
+      <select id="audit-case" disabled><option>Loading judgments…</option></select>
+    </div>
+    <p id="audit-notice" role="status">Loading the case register…</p>
+    <section id="audit-workspace" hidden aria-labelledby="audit-case-title">
+      <header class="case-title">
+        <p id="audit-citation"></p><h2 id="audit-case-title"></h2>
+        <p id="audit-summary"></p><div id="audit-source"></div>
+      </header>
+      <div class="audit-layout">
+        <nav id="audit-findings" aria-label="Arguments in this judgment"></nav>
+        <article id="audit-finding" tabindex="-1" aria-labelledby="audit-finding-title"></article>
+      </div>
+      <details id="audit-book"><summary>Browse all interpretive principles and examples</summary>
+        <p id="audit-edition"></p><div id="audit-principles"></div>
+      </details>
+    </section>
+    <noscript>Enable JavaScript to load the case register and explore the findings.</noscript>
+  </main>
+  <footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer>
+</body>
+</html>

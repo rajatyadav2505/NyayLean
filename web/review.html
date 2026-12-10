@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="Examine selected Supreme Court decisions, compare interpretations and trace a counterexample to its legal source and Lean model.">
+  <title>Judgment review · NyayLean</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./review.css">
+  <script src="./review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html#explorer" aria-label="NyayLean home"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html#explorer">Explorer</a><a href="./status.html">Legal status</a>
+      <a href="./review.html" aria-current="page">Judgment review</a><a href="./index.html#arguments">Arguments</a>
+      <a href="./constitution.html">Constitution &amp; conflicts</a><a href="./maxims.html">Maxims</a>
+    </nav>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation">
+      <a href="./index.html#explorer">Explorer</a><a href="./status.html">Legal status</a>
+      <a href="./review.html" aria-current="page">Judgment review</a><a href="./index.html#arguments">Arguments</a>
+      <a href="./constitution.html">Constitution &amp; conflicts</a><a href="./maxims.html">Maxims</a>
+    </nav></details>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-title">
+      <h1>Judgment review<span>.</span></h1>
+      <p>Compare a court’s interpretation with alternative readings and see which assumptions change the result.</p>
+      <a href="./judgments.html">Audit an argument from a judgment</a> · <a href="./logic.html">Test your own reasoning</a>
+    </header>
+    <div class="review-selector"><label for="review-case">Choose a judgment</label>
+      <select id="review-case" disabled><option>Loading judgments…</option></select>
+    </div>
+    <p id="review-notice" role="status"></p>
+    <article id="review-casefile" hidden>
+      <header class="case-title">
+        <p id="review-citation"></p><h2 id="review-title"></h2><div id="review-primary"></div>
+      </header>
+      <div class="review-layout">
+        <div>
+          <section aria-labelledby="reading-title"><h3 id="reading-title">Interpretation</h3><div id="review-reading"></div></section>
+          <section aria-labelledby="merits-title"><h3 id="merits-title">Merits of the reasoning</h3><div id="review-merits"></div></section>
+          <section aria-labelledby="errors-title"><h3 id="errors-title">Identified errors</h3><div id="review-errors"></div></section>
+          <section aria-labelledby="limits-title"><h3 id="limits-title">Limits and open issues</h3><div id="review-limits"></div><div id="review-open"></div></section>
+          <section aria-labelledby="counter-title"><h3 id="counter-title">Counterexample</h3><div id="review-counter"></div></section>
+        </div>
+        <div>
+          <section class="review-test" aria-labelledby="scenario-title">
+            <h3 id="scenario-title">Test an interpretation</h3>
+            <label for="review-scenario">Reading or factual assumptions</label><select id="review-scenario"></select>
+            <div id="review-outcome" aria-live="polite" aria-atomic="true"></div>
+            <div id="review-theorem"></div>
+          </section>
+          <section aria-labelledby="authorities-title"><h3 id="authorities-title">Authorities and pinpoints</h3><ul id="review-sources"></ul></section>
+        </div>
+      </div>
+      <section class="review-canons" aria-labelledby="canons-title">
+        <h3 id="canons-title">Maxwell on interpretation</h3>
+        <p id="maxwell-edition"></p><div id="review-canons"></div>
+        <details id="canon-register"><summary>Browse the Maxwell sources</summary><div id="all-canons"></div></details>
+      </section>
+    </article>
+    <article id="audit-casefile" hidden>
+      <header class="case-title"><p id="audit-citation"></p><h2 id="audit-title"></h2><p id="audit-summary"></p><div id="audit-source"></div></header>
+      <div class="review-selector"><label for="audit-finding">Reasoning to examine</label><select id="audit-finding"></select></div>
+      <div id="audit-analysis" aria-live="polite"></div>
+    </article>
+    <noscript><p>Enable JavaScript to select a judgment and compare the modeled readings.</p></noscript>
+  </main>
+  <footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer>
+</body>
+</html>

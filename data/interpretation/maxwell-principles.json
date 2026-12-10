@@ -1,0 +1,249 @@
+{
+  "source": {
+    "title": "On the Interpretation of Statutes",
+    "author": "Sir Peter Benson Maxwell",
+    "edition": "Sixth edition",
+    "editor": "W. Wyatt-Paine",
+    "year": 1920,
+    "publishers": [
+      "Sweet and Maxwell, Ltd., London",
+      "The Carswell Co., Ltd., Toronto"
+    ],
+    "archiveItem": "cu31924021652189",
+    "archiveUrl": "https://archive.org/details/cu31924021652189",
+    "pdfUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf",
+    "sha256": "0d1713d4f19935482c8a73c412f85e0f51f3b30f3779e107459af7611ca8d8c1",
+    "bytes": 33374489,
+    "pdfPageCount": 970,
+    "titlePage": 5,
+    "contentsPdfPages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "pageConvention": "PDF pages are counted from the first scan, starting at 1. Printed pages are the numbers on the original leaves. Each principle lists the individual pages consulted, in matching order.",
+    "scope": "Historical British treatise. The chapter guide covers the contents of this edition. The selected principles describe methods of reading legislation. Application in India requires the Indian provision and the relevant Indian decisions.",
+    "chapters": [
+      {
+        "chapter": 1,
+        "topic": "Text, context, related Acts and parts of an Act",
+        "firstPrintedPage": 1,
+        "firstPdfPage": 177
+      },
+      {
+        "chapter": 2,
+        "topic": "General words and the subject matter",
+        "firstPrintedPage": 95,
+        "firstPdfPage": 271
+      },
+      {
+        "chapter": 3,
+        "topic": "Limits set by the specific object of the Act",
+        "firstPrintedPage": 148,
+        "firstPdfPage": 324
+      },
+      {
+        "chapter": 4,
+        "topic": "Preventing evasion and abuse of powers",
+        "firstPrintedPage": 206,
+        "firstPdfPage": 382
+      },
+      {
+        "chapter": 5,
+        "topic": "Presumptions about jurisdiction and the Crown",
+        "firstPrintedPage": 235,
+        "firstPdfPage": 411
+      },
+      {
+        "chapter": 6,
+        "topic": "Territorial reach, international law and foreigners",
+        "firstPrintedPage": 255,
+        "firstPdfPage": 431
+      },
+      {
+        "chapter": 7,
+        "topic": "Reconciling enactments and implied repeal",
+        "firstPrintedPage": 280,
+        "firstPdfPage": 456
+      },
+      {
+        "chapter": 8,
+        "topic": "Justice, reason and retrospective operation",
+        "firstPrintedPage": 339,
+        "firstPdfPage": 515
+      },
+      {
+        "chapter": 9,
+        "topic": "Exceptional and equitable construction",
+        "firstPrintedPage": 406,
+        "firstPdfPage": 582
+      },
+      {
+        "chapter": 10,
+        "topic": "Penal laws, rights and burdens",
+        "firstPrintedPage": 462,
+        "firstPdfPage": 638
+      },
+      {
+        "chapter": 11,
+        "topic": "Usage, associated words and general expressions",
+        "firstPrintedPage": 531,
+        "firstPdfPage": 707
+      },
+      {
+        "chapter": 12,
+        "topic": "Implications, powers and imperative or directory terms",
+        "firstPrintedPage": 615,
+        "firstPdfPage": 791
+      },
+      {
+        "chapter": 13,
+        "topic": "Illegal contracts, remedies, repeal and commencement",
+        "firstPrintedPage": 688,
+        "firstPdfPage": 864
+      }
+    ]
+  },
+  "principles": [
+    {
+      "id": "ordinary-meaning",
+      "title": "Read words in their ordinary or established technical sense",
+      "printedPages": [
+        3,
+        4,
+        5,
+        7,
+        11
+      ],
+      "pdfPages": [
+        179,
+        180,
+        181,
+        183,
+        187
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=179",
+      "test": "Read the sentence grammatically. Check whether a term had a settled technical sense in its field. Compare the proposed reading with the rest of the enactment.",
+      "boundary": "A narrower or wider reading needs support in the text, context or an identifiable inconsistency. A preference for a different policy gives no licence to insert missing words."
+    },
+    {
+      "id": "whole-act",
+      "title": "Read the disputed clause within the whole Act",
+      "printedPages": [
+        38,
+        39,
+        40
+      ],
+      "pdfPages": [
+        214,
+        215,
+        216
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=214",
+      "test": "Identify the work the clause performs in the statutory scheme. Compare its words with the other clauses on the same subject and explain how the proposed reading fits them together.",
+      "boundary": "Name the provisions that supply the context. A broad description of the Act’s object does not by itself settle the meaning of the particular words."
+    },
+    {
+      "id": "mischief",
+      "title": "Identify the defect and the remedy the legislature chose",
+      "printedPages": [
+        39,
+        40,
+        148,
+        149,
+        150
+      ],
+      "pdfPages": [
+        215,
+        216,
+        324,
+        325,
+        326
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=215",
+      "test": "Describe the earlier law, the concrete problem it left, the statutory change and how that change addresses the problem. Test competing readings against that history.",
+      "boundary": "The change may be narrower than the underlying social problem. Extending it to another subject needs support in the remedy the legislature actually enacted."
+    },
+    {
+      "id": "harmonisation",
+      "title": "Give overlapping provisions an effective field of operation",
+      "printedPages": [
+        280,
+        281,
+        296,
+        297
+      ],
+      "pdfPages": [
+        456,
+        457,
+        472,
+        473
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=456",
+      "test": "State what each provision governs. Ask whether differences in their objects or legal effects allow both to operate even when their wording overlaps.",
+      "boundary": "An express alteration or an unavoidable contradiction may defeat reconciliation. Identify exactly where concurrent operation becomes impossible before inferring repeal."
+    },
+    {
+      "id": "specific-over-general",
+      "title": "Test whether an earlier special rule survives a later general one",
+      "printedPages": [
+        313,
+        314,
+        315
+      ],
+      "pdfPages": [
+        489,
+        490,
+        491
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=489",
+      "test": "Identify the class covered by the earlier special provision. Check whether the later rule can govern other cases while preserving the tailored treatment for that class.",
+      "boundary": "The later legislature may expressly reach the special class. Its scheme may also show an intention to cover that class despite the earlier provision."
+    },
+    {
+      "id": "retrospectivity",
+      "title": "Identify the event and legal effect before applying the presumption against retrospectivity",
+      "printedPages": [
+        381,
+        382,
+        391,
+        392,
+        399,
+        400,
+        404
+      ],
+      "pdfPages": [
+        557,
+        558,
+        567,
+        568,
+        575,
+        576,
+        580
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=557",
+      "test": "Date the event that triggers the new rule. Ask whether applying it would change a right or obligation already established. Test the wording for express or necessarily implied retrospective operation and identify its extent.",
+      "boundary": "A past fact can be a condition of a future consequence. A change confined to procedure may apply to existing matters, but its effect on established rights still requires examination."
+    },
+    {
+      "id": "ejusdem-generis",
+      "title": "Test whether a list narrows the general words that follow it",
+      "printedPages": [
+        583,
+        584,
+        593,
+        596
+      ],
+      "pdfPages": [
+        759,
+        760,
+        769,
+        772
+      ],
+      "sourceUrl": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=759",
+      "test": "Identify the common class of the specific items. Test whether the following general term sensibly picks up unlisted members of that class.",
+      "boundary": "Different kinds of listed items may supply no common class. The wider wording and object of the provision may also call for the general term’s full reach."
+    }
+  ]
+}

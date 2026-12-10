@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/sci-phrase-index.yml'
       - 'scripts/index_sci_pages.py'
       - 'data/sci/receipts/**'
 permissions:
@@ -71,26 +70,34 @@ jobs:
         with:
           name: sci-physical-page-phrase-index
           path: public
-      - name: Preserve the immutable index for an existing publication
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          ref: source-snapshots
+          path: snapshots
+      - name: Publish on top of the latest snapshot without replacing concurrent updates
+        shell: bash
         run: |
           shopt -s nullglob
           files=(public/sci/search/v1/*/coverage.json)
           [[ ${#files[@]} == 1 ]]
-          target=${files[0]#public/}
-          listing=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/source-snapshots" --jq .object.sha)
-          response=$(curl --retry 3 --silent --show-error -o "$RUNNER_TEMP/previous-coverage.json" -w '%{http_code}' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$listing/$target")
-          if [[ "$response" == 200 ]]; then
-            cmp "${files[0]}" "$RUNNER_TEMP/previous-coverage.json" || { echo "::error::Published index differs; use a new version path."; exit 1; }
-          elif [[ "$response" != 404 ]]; then
-            echo "::error::Cannot establish existing publication status ($response)."
-            exit 1
-          fi
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: source-snapshots
-          publish_dir: public
-          keep_files: true
-          enable_jekyll: false
+          from=$(dirname "${files[0]}")
+          target=${from#public/}
+          [[ "$target" =~ ^sci/search/v1/[0-9a-f]{64}$ ]]
+          git -C snapshots config user.name github-actions
+          git -C snapshots config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for delay in 1 2 4 8 16; do
+            git -C snapshots fetch --depth=1 origin refs/heads/source-snapshots
+            git -C snapshots checkout --detach --force FETCH_HEAD
+            if [[ -e "snapshots/$target" ]]; then
+              diff -qr "$from" "snapshots/$target" || { echo "::error::Published immutable index differs."; exit 1; }
+              exit 0
+            fi
+            mkdir -p "snapshots/$(dirname "$target")"
+            cp -R "$from" "snapshots/$target"
+            git -C snapshots add -- "$target"
+            git -C snapshots commit -m "Publish Supreme Court phrase index ${GITHUB_RUN_ID}"
+            if git -C snapshots push origin HEAD:refs/heads/source-snapshots; then exit 0; fi
+            sleep "$delay"
+          done
+          echo "::error::Could not fast-forward the snapshot branch after five attempts."
+          exit 1

@@ -27,6 +27,7 @@ def mirror_index(fetch):
     url = TREE + "?recursive=true&limit=1000"
     index = defaultdict(list)
     seen, paths = set(), set()
+    ordinary_blobs = 0
     while url:
         if url in seen or urlsplit(url).scheme != "https" or urlsplit(url).netloc != "huggingface.co" or url.split("?")[0] != TREE:
             raise ValueError("The paginated mirror tree returned an unexpected URL")
@@ -40,17 +41,24 @@ def mirror_index(fetch):
             if entry.get("type") != "file" or not entry["path"].lower().endswith(".pdf"):
                 continue
             path = PurePosixPath(entry["path"])
-            lfs = entry["lfs"]
-            if (path.parts[0] != "central" or ".." in path.parts or path in paths
-                    or not re.fullmatch("[a-f0-9]{64}", lfs["oid"]) or lfs["size"] != entry["size"]):
+            if path.parts[0] != "central" or ".." in path.parts or path in paths:
                 raise ValueError("The mirror tree returned an unexpected or duplicate file")
             paths.add(path)
-            index[path.name.casefold(), lfs["size"]].append((str(path), lfs["oid"]))
+            lfs = entry.get("lfs")
+            if not lfs:
+                if not re.fullmatch("[a-f0-9]{40}", entry["oid"]):
+                    raise ValueError("The mirror returned invalid ordinary Git metadata")
+                ordinary_blobs += 1
+                index[path.name.casefold(), entry["size"]].append((str(path), "git_blob_sha1", entry["oid"]))
+                continue
+            if not re.fullmatch("[a-f0-9]{64}", lfs["oid"]) or lfs["size"] != entry["size"]:
+                raise ValueError("The mirror returned invalid LFS metadata")
+            index[path.name.casefold(), lfs["size"]].append((str(path), "lfs_sha256", lfs["oid"]))
         next_link = re.search(r'<([^>]+)>;\s*rel="?next"?', link)
         url = next_link[1] if next_link else None
-    if not paths:
+    if not index:
         raise ValueError("No candidate PDF in the pinned mirror tree")
-    return index
+    return index, ordinary_blobs
 
 
 def check_act(row, dest, index, official, mirror, text_executable):
@@ -75,15 +83,16 @@ def check_act(row, dest, index, official, mirror, text_executable):
             document["status"] = "no_mirror_candidate"
             continue
         errors = []
-        for path, sha in sorted(candidates):
+        for path, object_type, object_id in sorted(candidates):
             selection = dict(title=row["title"], item=item, bitstream=stream, bytes=asset["bytes"],
-                             publisher_md5=document["publisher_md5"], mirror_path=path, lfs_sha256=sha)
+                             publisher_md5=document["publisher_md5"], mirror_path=path, **{object_type: object_id})
             try:
                 receipt = retrieve(selection, dest, official, mirror, current=assets)
             except ERRORS as error:
                 errors.append(str(error))
                 continue
-            document.update(status="publisher_original_verified", sha256=receipt["observed_sha256"], mirror_path=path)
+            document.update(status="publisher_original_verified", sha256=receipt["observed_sha256"], mirror_path=path,
+                            mirror_object=receipt["mirror_object"])
             if text_executable:
                 try:
                     extract_pdf_text(dest, document["sha256"], text_executable)
@@ -120,7 +129,7 @@ def main():
                     sleep(2 ** (retry+1))
         return fetch
     official, mirror = fetcher(open_official, .4), fetcher(open_mirror, .05)
-    index = mirror_index(mirror)
+    index, ordinary_blobs = mirror_index(mirror)
     part, parts = args.central_shard
     root = args.destination
     root.mkdir(parents=True, exist_ok=True)
@@ -150,6 +159,7 @@ def main():
     texts = list((root / "text").glob("*.txt"))
     summary = {"part": f"{part}/{parts}", "inventory_sha256": file_hash(source), "mirror_repo": MIRROR_REPO,
                "mirror_revision": MIRROR_REVISION, "pinned_mirror_pdf_paths": sum(map(len, index.values())),
+               "ordinary_git_blob_pdf_paths": ordinary_blobs,
                "attempted_acts": len(acts), "all_originals_verified": complete, "some_originals_verified": partial,
                "no_original_verified": without, "source_errors": unavailable, "attachment_outcomes": dict(statuses),
                "distinct_pdfs_in_shard": len(pdfs), "pdf_bytes_in_shard": sum(path.stat().st_size for path in pdfs),

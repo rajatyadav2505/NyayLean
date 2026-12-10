@@ -22,8 +22,12 @@ class CorpusOriginals(unittest.TestCase):
         doc = {"path": path, "type": "file", "size": 100, "lfs": {"size": 100, "oid": "b"*64}}
         second = corpus.TREE + "?recursive=true&cursor=abc"
         def fetch(url):
-            return Page([doc]) if url == second else Page([{"type": "directory", "path": "central/hindi"}], second)
-        self.assertEqual(corpus.mirror_index(fetch)[("h1882-05.pdf", 100)], [(path, "b"*64)])
+            regular = {"type": "file", "path": "central/english/small.pdf", "size": 500, "oid": "a"*40}
+            return Page([doc, regular]) if url == second else Page([{"type": "directory", "path": "central/hindi"}], second)
+        index, skipped = corpus.mirror_index(fetch)
+        self.assertEqual(index[("h1882-05.pdf", 100)], [(path, "lfs_sha256", "b"*64)])
+        self.assertEqual(index[("small.pdf", 500)][0][1], "git_blob_sha1")
+        self.assertEqual(skipped, 1)
         with self.assertRaisesRegex(ValueError, "unexpected URL"):
             corpus.mirror_index(lambda u: Page([], "https://example.com/unrelated"))
 

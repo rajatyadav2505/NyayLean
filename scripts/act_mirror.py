@@ -42,26 +42,32 @@ def retrieve(row, destination, official_fetch, mirror_fetch, *, current=None):
             or asset["bytes"] != row["bytes"]):
         raise ValueError("Government source length or checksum differs from the pinned edition")
     path = PurePosixPath(row["mirror_path"])
+    lfs, git = row.get("lfs_sha256"), row.get("git_blob_sha1")
     if (path.is_absolute() or ".." in path.parts or path.parts[:1] != ("central",)
             or path.name.casefold() != asset["filename"].casefold()
-            or not re.fullmatch(r"[0-9a-f]{64}", row["lfs_sha256"])):
-        raise ValueError("The mirror's path, filename, or object SHA-256 is invalid")
+            or bool(lfs) == bool(git)
+            or lfs and not re.fullmatch(r"[0-9a-f]{64}", lfs)
+            or git and not re.fullmatch(r"[0-9a-f]{40}", git)):
+        raise ValueError("The mirror's path, filename, or pinned object identifier is invalid")
     origin = f"https://huggingface.co/datasets/{MIRROR_REPO}/resolve/{MIRROR_REVISION}/{quote(str(path))}"
     objects = destination / "pdf"
     objects.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=objects) as staging:
         pending = Path(staging) / "candidate.pdf"
         sha, md5 = hashlib.sha256(), hashlib.md5()
+        git_hash = hashlib.sha1(f"blob {asset['bytes']}\0".encode()) if git else None
         with mirror_fetch(origin) as stream, pending.open("wb") as out:
             for chunk in iter(lambda: stream.read(512 * 1024), b""):
                 if out.tell() + len(chunk) > asset["bytes"]:
                     raise ValueError("Mirror file exceeds the government-published size")
                 sha.update(chunk)
                 md5.update(chunk)
+                if git_hash:
+                    git_hash.update(chunk)
                 out.write(chunk)
         if (pending.stat().st_size != asset["bytes"] or md5.hexdigest() != published["value"].lower()
-                or sha.hexdigest() != row["lfs_sha256"]):
-            raise ValueError("Mirror bytes fail the government size/MD5 or pinned mirror SHA-256")
+                or lfs and sha.hexdigest() != lfs or git and git_hash.hexdigest() != git):
+            raise ValueError("Mirror bytes fail the government size/MD5 or pinned mirror object check")
         with pending.open("rb") as binary:
             if binary.read(5) != b"%PDF-":
                 raise ValueError("Invalid PDF header")
@@ -70,7 +76,10 @@ def retrieve(row, destination, official_fetch, mirror_fetch, *, current=None):
                 raise ValueError("Missing PDF end marker")
         pending.replace(objects / (sha.hexdigest() + ".pdf"))
     receipt = {"title_as_catalogued": row["title"], "canonical_act": page, "canonical_attachment": primary,
-               "official_filename": asset["filename"], "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+               "official_filename": asset["filename"],
+               "verification": ("official_original_size_md5_and_pinned_mirror_sha256" if lfs
+                                else "official_original_size_md5_and_pinned_git_blob"),
+               "mirror_object": {"lfs_sha256": lfs} if lfs else {"git_blob_sha1": git},
                "bytes": asset["bytes"], "official_checksum": published, "observed_sha256": sha.hexdigest(),
                "mirror": origin, "mirror_commit": MIRROR_REVISION, "retrieved_at": timestamp()}
     save_json(destination / "receipts" / (row["bitstream"] + ".json"), receipt)

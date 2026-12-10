@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "run_id": 48509563181,
+  "run_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181",
+  "commit": "5439f6d7af7d5c81294089c96d61d7b7696cd9c4",
+  "scope": "Central Acts at the pinned India Code inventory SHA-256. Selected editions are counted separately.",
+  "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+  "coverage": {
+    "central_inventory_records": 848,
+    "reported_shards": 3,
+    "expected_shards": 12,
+    "attempted_acts": 213,
+    "acts_with_verified_pdf": 204,
+    "acts_reported_complete": 39,
+    "acts_partially_acquired": 165,
+    "acts_without_verified_pdf": 9,
+    "acts_without_reported_outcome": 635,
+    "summed_shard_counts": {
+      "attempted_records": 213,
+      "downloaded_records": 39,
+      "cached_records": 0,
+      "partially_downloaded_records": 165,
+      "pdf_failures": 9,
+      "text_failures": 0,
+      "unique_pdfs_in_cache": 210,
+      "texts_in_cache": 210,
+      "pdf_bytes_in_cache": 126147747,
+      "text_bytes_in_cache": 19010435,
+      "records_with_empty_source_listing": 0,
+      "review_only_pdf_objects": 180,
+      "review_only_pdf_bytes": 259674529
+    }
+  },
+  "interpretation": "A verified PDF is a source acquisition. A complete Act record may use a reviewed alternative Gazette edition. Shard object counts are summed and may include the same hash in different shards. Review-only PDFs are outside verified counts. Temporary ZIP downloads may expire.",
+  "selected_documents": {
+    "job_id": 149024139653,
+    "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139653",
+    "job_conclusion": "success",
+    "summary": {
+      "attempted_records": 3,
+      "downloaded_records": 3,
+      "cached_records": 0,
+      "partially_downloaded_records": 0,
+      "pdf_failures": 0,
+      "text_failures": 0,
+      "unique_pdfs_in_cache": 3,
+      "texts_in_cache": 3,
+      "pdf_bytes_in_cache": 3836295,
+      "text_bytes_in_cache": 1227225,
+      "records_with_empty_source_listing": 0,
+      "review_only_pdf_objects": 0,
+      "review_only_pdf_bytes": 0,
+      "attachment_checks": {
+        "official_rendition_title_checked": 3
+      },
+      "inventory_sha256": "28fc97e9b8b3c6e30a796270b7839be7b51e9239ff365cbabf8ab25a0cfeefb6"
+    },
+    "artifact": {
+      "id": 16384914005,
+      "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/artifacts/16384914005",
+      "name": "official-source-receipts",
+      "zip_bytes": 2647363,
+      "zip_sha256": "45f4701c4db94e87eaa313e88ba9ea64f838bc0ee1e1a72a6750846fb2e37e56",
+      "created_at": "2026-12-10T08:57:49Z",
+      "expires_at": "2026-12-15T08:57:49Z"
+    }
+  },
+  "central_shards": [
+    {
+      "job_id": 149024139932,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139932",
+      "job_conclusion": "failure",
+      "summary": {
+        "attempted_records": 71,
+        "downloaded_records": 13,
+        "cached_records": 0,
+        "partially_downloaded_records": 55,
+        "pdf_failures": 3,
+        "text_failures": 0,
+        "unique_pdfs_in_cache": 71,
+        "texts_in_cache": 71,
+        "pdf_bytes_in_cache": 31080635,
+        "text_bytes_in_cache": 5099636,
+        "records_with_empty_source_listing": 0,
+        "review_only_pdf_objects": 60,
+        "review_only_pdf_bytes": 49407371,
+        "attachment_checks": {
+          "official_rendition_title_checked": 71
+        },
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af"
+      },
+      "shard": 1,
+      "zero_verified_pdf_item_ids": [
+        "959aa480-f7b1-4335-91b1-37d81993adb1",
+        "b1dc6e21-00a5-4ddc-a8c1-42b4022f2a19",
+        "cbb70fd6-1658-4734-aa3d-fb6607df3ac1"
+      ],
+      "artifact": {
+        "id": 16386958817,
+        "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/artifacts/16386958817",
+        "name": "official-central-acts-1-of-12",
+        "zip_bytes": 63916978,
+        "zip_sha256": "9fbe22c0d70b51b8b253d34aaf801e2f537704ec7c1a592ef4b2b905831aaf0e",
+        "created_at": "2026-12-10T09:28:46Z",
+        "expires_at": "2026-12-15T09:28:42Z"
+      }
+    },
+    {
+      "job_id": 149024139955,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139955",
+      "job_conclusion": "failure",
+      "summary": {
+        "attempted_records": 71,
+        "downloaded_records": 11,
+        "cached_records": 0,
+        "partially_downloaded_records": 57,
+        "pdf_failures": 3,
+        "text_failures": 0,
+        "unique_pdfs_in_cache": 69,
+        "texts_in_cache": 69,
+        "pdf_bytes_in_cache": 29743413,
+        "text_bytes_in_cache": 5589783,
+        "records_with_empty_source_listing": 0,
+        "review_only_pdf_objects": 62,
+        "review_only_pdf_bytes": 90580196,
+        "attachment_checks": {
+          "official_rendition_title_checked": 69
+        },
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af"
+      },
+      "shard": 2,
+      "zero_verified_pdf_item_ids": [
+        "21e43cea-7b93-4017-b18b-6c467a5dbff0",
+        "3f827aa5-f5e5-40da-9771-3e9d8067e422",
+        "a0e67f19-8e2e-4ba2-bde4-6354e5ff7dee"
+      ],
+      "artifact": {
+        "id": 16388095827,
+        "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/artifacts/16388095827",
+        "name": "official-central-acts-2-of-12",
+        "zip_bytes": 100030868,
+        "zip_sha256": "926d3424dc4945b8bc3674805cf235cf75d0ba8e84f662ea1a5cff3596ca0d89",
+        "created_at": "2026-12-10T09:23:22Z",
+        "expires_at": "2026-12-15T09:23:18Z"
+      }
+    },
+    {
+      "job_id": 149024139999,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139999",
+      "job_conclusion": "failure",
+      "summary": {
+        "attempted_records": 71,
+        "downloaded_records": 15,
+        "cached_records": 0,
+        "partially_downloaded_records": 53,
+        "pdf_failures": 3,
+        "text_failures": 0,
+        "unique_pdfs_in_cache": 70,
+        "texts_in_cache": 70,
+        "pdf_bytes_in_cache": 65323699,
+        "text_bytes_in_cache": 8321016,
+        "records_with_empty_source_listing": 0,
+        "review_only_pdf_objects": 58,
+        "review_only_pdf_bytes": 119686962,
+        "attachment_checks": {
+          "official_rendition_title_checked": 70
+        },
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af"
+      },
+      "shard": 3,
+      "zero_verified_pdf_item_ids": [
+        "113903dd-a72b-4a68-90f6-11c9cd0133f2",
+        "2db03509-67eb-4ab3-9fe2-a942b925ea14",
+        "4274767d-b48a-43ab-ab31-65d87e70defc"
+      ],
+      "artifact": {
+        "id": 16387229035,
+        "url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/artifacts/16387229035",
+        "name": "official-central-acts-3-of-12",
+        "zip_bytes": 144932935,
+        "zip_sha256": "3661017367bc7d57568556502834951319c99429032d6757b4a2d98fc94099aa",
+        "created_at": "2026-12-10T09:27:42Z",
+        "expires_at": "2026-12-15T09:27:35Z"
+      }
+    },
+    {
+      "job_id": 149024139973,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139973",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 4
+    },
+    {
+      "job_id": 149024139946,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139946",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 5
+    },
+    {
+      "job_id": 149024139942,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139942",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 6
+    },
+    {
+      "job_id": 149024140139,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024140139",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 7
+    },
+    {
+      "job_id": 149024139941,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024139941",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 8
+    },
+    {
+      "job_id": 149024140069,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024140069",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 9
+    },
+    {
+      "job_id": 149024140099,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024140099",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 10
+    },
+    {
+      "job_id": 149024140006,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024140006",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 11
+    },
+    {
+      "job_id": 149024140112,
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48509563181/job/149024140112",
+      "job_conclusion": null,
+      "summary": null,
+      "shard": 12
+    }
+  ]
+}

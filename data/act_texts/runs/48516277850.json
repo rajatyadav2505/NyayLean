@@ -1,0 +1,62 @@
+{
+  "run_id": 48516277850,
+  "source_run": 48509563181,
+  "source_commit": "5439f6d7af7d5c81294089c96d61d7b7696cd9c4",
+  "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+  "items": [
+    {
+      "item": "3f827aa5-f5e5-40da-9771-3e9d8067e422",
+      "artifact_id": 16388095827,
+      "source_archive_sha256": "926d3424dc4945b8bc3674805cf235cf75d0ba8e84f662ea1a5cff3596ca0d89",
+      "title_as_catalogued": "The All-India Institutes of Medical Science Act, 1956",
+      "bitstream": "5b02f3b8-eb02-4156-80e2-0d11d8cb7ee3",
+      "original_url": "https://indiacode.gov.in/server/api/core/bitstreams/5b02f3b8-eb02-4156-80e2-0d11d8cb7ee3/content",
+      "verified_page_url": "https://indiacode.gov.in/server/api/core/bitstreams/5b02f3b8-eb02-4156-80e2-0d11d8cb7ee3/content#page=5",
+      "physical_pdf_page": 5,
+      "printed_heading": "the all india institutes of medical sciences act 1956",
+      "printed_identifier": "act no 25 of 1956",
+      "enactment_date": "1956-06-02",
+      "independent_official_heading_page": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_12_13_00016_195625_1517807324129&filename=a1956-25.pdf&type=actfile#page=2",
+      "observed_sha256": "d63b6dba36f026d2f62da1d8876592d208828a242b813f6363f8234df28c7b17",
+      "bytes": 333437,
+      "observed_md5": "f3d064ed9b418edb6cdc7f0154217fbb",
+      "publisher_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "bf8102c8eaf8712e498a968bbb645ead"
+      },
+      "publisher_bytes": 326759,
+      "text_sha256": "024a0b8df2146e2fa9075207c9f42f6f4f959331e73b7ae379c403784890db01",
+      "text_bytes": 53222,
+      "original_retrieved_at": "2026-12-10T09:04:07+00:00",
+      "verified_at": "2026-12-10T09:36:44+00:00",
+      "verification": "offline_official_rendition_heading_identifier_enactment_date"
+    },
+    {
+      "item": "959aa480-f7b1-4335-91b1-37d81993adb1",
+      "artifact_id": 16386958817,
+      "source_archive_sha256": "9fbe22c0d70b51b8b253d34aaf801e2f537704ec7c1a592ef4b2b905831aaf0e",
+      "title_as_catalogued": "The National Commission for Minority Educational Institutes Act, 2004",
+      "bitstream": "cbcc0aa9-14af-4c37-b650-8fc33b33aee4",
+      "original_url": "https://indiacode.gov.in/server/api/core/bitstreams/cbcc0aa9-14af-4c37-b650-8fc33b33aee4/content",
+      "verified_page_url": "https://indiacode.gov.in/server/api/core/bitstreams/cbcc0aa9-14af-4c37-b650-8fc33b33aee4/content#page=5",
+      "physical_pdf_page": 5,
+      "printed_heading": "the national commission for minority educational institutions act 2004",
+      "printed_identifier": "act no 2 of 2005",
+      "enactment_date": "2005-01-06",
+      "independent_official_heading_page": "https://www.indiacode.nic.in/bitstream/123456789/1897/1/A2005-2.pdf#page=3",
+      "observed_sha256": "827c798a26314ef10248903533ba0d5539449d5de620ae7e7598f4488367f0a5",
+      "bytes": 380582,
+      "observed_md5": "e96a020e29b2dccba780101eee5237b8",
+      "publisher_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "d83d8d84e106489c2d1511d1accaa853"
+      },
+      "publisher_bytes": 339359,
+      "text_sha256": "4827464cf216ed9019bc3eea12c150adfc7c5b13a2a9cf5e9bfe010344d21001",
+      "text_bytes": 43051,
+      "original_retrieved_at": "2026-12-10T09:19:08+00:00",
+      "verified_at": "2026-12-10T09:36:46+00:00",
+      "verification": "offline_official_rendition_heading_identifier_enactment_date"
+    }
+  ]
+}

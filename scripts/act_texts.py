@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HANDLE = re.compile(r"(?:^|/)handle/(\d+/\d+)(?:/|$)")
 BITSTREAM = re.compile(r"(?:^|/)bitstream/(?:handle/)?(\d+/\d+)/.+\.pdf$", re.I)
 HOSTS = {"indiacode.nic.in", "www.indiacode.nic.in", "indiacode.gov.in", "www.indiacode.gov.in"}
-GAZETTE_HOSTS = {"egazette.gov.in", "www.egazette.gov.in", "www.mha.gov.in", "bprd.mha.gov.in",
+GAZETTE_HOSTS = {"egazette.gov.in", "www.egazette.gov.in", "mha.gov.in", "www.mha.gov.in", "bprd.mha.gov.in",
                  "www.cdtihyd.gov.in", "nsb.dgma.gov.in", "www.dgshipping.gov.in"}
 AGENT = "NyayLean/0.1 (public Act research; https://github.com/rajatyadav2505/NyayLean)"
 

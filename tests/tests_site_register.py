@@ -13,27 +13,33 @@ spec.loader.exec_module(explorer)
 
 
 class SourceRegisterTests(unittest.TestCase):
-    def test_bihar_gazette_citations_link_only_the_reviewed_inventory_items(self):
+    def test_state_gazette_citations_link_only_the_reviewed_inventory_items(self):
         from status_register import status_register
         expected = {
-            "329f31d3-f0a5-49f1-8d59-8f34c94c06d2": ("259", "12", 10),
-            "7433fe6a-3091-4c24-b77c-8480deb6c6ff": ("29", "04", 5),
-            "75de09aa-f0e4-45ea-9849-295b8c50a8df": ("1989", "06", 3),
+            "329f31d3-f0a5-49f1-8d59-8f34c94c06d2": ("Bihar", "259", "2024", "12", "2024", 10),
+            "7433fe6a-3091-4c24-b77c-8480deb6c6ff": ("Bihar", "29", "2024", "04", "2024", 5),
+            "75de09aa-f0e4-45ea-9849-295b8c50a8df": ("Bihar", "1989", "2024", "06", "2024", 3),
+            "8d6b76bb-7d1c-4c87-be9c-94fb6c8592cc": ("Rajasthan", "4", "2025", "4", "2026", 28),
         }
         inventory = {item["id"]: item for item in explorer.read_jsonl("data/india_code/state_acts.jsonl")
-                     if item["jurisdiction"] == "Bihar" and item["id"] in expected}
+                     if item["id"] in expected}
         findings = [entry for entry in status_register([])["entries"] if entry.get("sourceRecordId") in expected]
         self.assertEqual({entry["sourceRecordId"] for entry in findings}, set(expected))
         links = {}
         for entry in findings:
             item = inventory[entry["sourceRecordId"]]
-            listed, printed, page = expected[item["id"]]
-            self.assertEqual((item["act_year"], item["act_number"], entry["jurisdiction"]), ("2024", listed, "Bihar"))
+            state, listed, listed_year, printed, printed_year, page = expected[item["id"]]
+            self.assertEqual((item["jurisdiction"], item["act_year"], item["act_number"], entry["jurisdiction"]),
+                             (state, listed_year, listed, state))
             self.assertEqual((entry["category"], entry["kind"]), ("conflict", "Conflicting source citations"))
-            self.assertIn(f"field reads {listed}.", entry["summary"])
-            self.assertIn(f"Bihar Act {printed} of 2024", entry["summary"])
+            self.assertIn(f"fields identify Act {listed} of {listed_year}.", entry["summary"])
+            self.assertIn(f"{state} Act {printed} of {printed_year}", entry["summary"])
             self.assertEqual(entry["sources"][0]["url"], item["url"])
             self.assertTrue(entry["sources"][1]["url"].endswith(f"#page={page}"))
+            if state == "Rajasthan":
+                self.assertIn("24 March 2026", entry["summary"])
+                self.assertIn("7 January 2026", entry["summary"])
+                self.assertIn("608387a4-9a2f-412a-84be-dd456eb537af/content#page=1", entry["sources"][2]["url"])
             links[item["url"]] = [[entry["id"], entry["kind"], entry["provision"]]]
         rows = explorer.register(status_entries=findings)["records"]
         self.assertEqual({row[3]: row[6] for row in rows if len(row) > 6 and row[6]}, links)

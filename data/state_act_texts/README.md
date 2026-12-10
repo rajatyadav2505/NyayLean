@@ -26,3 +26,11 @@ python3 scripts/state_act_selection.py --audit /tmp/nyaylean-state-latest --inve
 ```
 
 For the complete Assam collection, use `/tmp/nyaylean-assam-selection/selection.jsonl` as the collector and auditor inventory and choose a separate cache directory. The workflow works in batches of up to 30 source items, with at most two State/UT acquisition workers running concurrently.
+
+## Official alternate editions
+
+Two catalogued items have separately identified official editions. For Chandigarh, the Ministry of Home Affairs issued S.O. 6090(E) on 6 November 2026. Pages 32–33 extend Punjab Act 9 of 2026 subject to modifications. The appended Punjab text begins on page 34. For Chhattisgarh, a legacy India Code copy reproduces State Act 14 of 2023, including the English enacting text on printed Gazette page 496(24). [Chandigarh extension](https://mha.gov.in/files/notice_document/NotificationPujabPrisonsUT_12112026.pdf#page=32) · [Chhattisgarh State Gazette](https://www.indiacode.nic.in/bitstream/123456789/20130/1/chhattisgarh_protection_of_media_persons_act%2C_2023.pdf)
+
+Run `python3 scripts/state_official_editions.py /tmp/nyaylean-official-editions` to verify each PDF against the item UUID, jurisdiction and printed identifiers in the register. The verifier uses Poppler and, for scanned text, English Tesseract. Each successful receipt records the issuer, edition, exact PDF page and SHA-256 of the downloaded bytes. These receipts form a separate series from the selected DSpace ORIGINAL attachments. [Edition register](official_editions.json) · [Verification workflow](../../.github/workflows/state-official-editions.yml)
+
+Lakshadweep's selection lists the Waqf Act, 1995. An older official Central edition identifies Parliamentary Act 43 of 1995 on page 5. The version intended by the territory's empty attachment listing remains unresolved. [Central Act for comparison](https://www.indiacode.nic.in/bitstream/123456789/8877/1/a1995-43.pdf#page=5)

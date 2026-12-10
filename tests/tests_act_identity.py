@@ -7,6 +7,25 @@ from act_identity import match_pages
 
 
 class EnactmentIdentity(unittest.TestCase):
+    def test_up_gazette_abbreviation_and_rajasthan_catalogue_year(self):
+        # English ORIGINAL dd002fd7-c1ed-4ad7-b5ba-0621c0af2738, page 1.
+        up = {"title": "The Uttar Pradesh Forestry and Horticulture University Act, 2026",
+              "jurisdiction": "Uttar Pradesh", "act_number": "25", "year": "2026"}
+        opening = up["title"].upper() + "\n(U.P. ACT NO. 25 OF 2026)\n[As passed by the Uttar Pradesh Legislature]"
+        self.assertEqual(match_pages(opening, up)["evidence"]["printed_identifier"], "u p act no 25 of 2026")
+        self.assertEqual(match_pages(opening.replace("\n", " "), up)["matched_page"], 1)
+        for wrong in ({**up, "jurisdiction": "Uttarakhand"}, {**up, "act_number": "24"},
+                      {**up, "year": "2025"}, {**up, "title": up["title"].replace(" and Horticulture", "")}):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                match_pages(opening, wrong)
+        # English ORIGINAL 608387a4-9a2f-412a-84be-dd456eb537af, page 1.
+        rajasthan = {"title": "The Rajasthan Jan Vishwas (Amendment of Provisions) Act, 2026",
+                     "jurisdiction": "Rajasthan", "act_number": "4", "year": "2025"}
+        printed = rajasthan["title"].upper() + "\n(Act No. 4 of 2026)"
+        with self.assertRaises(ValueError):
+            match_pages(printed, rajasthan)
+        self.assertEqual(match_pages(printed, {**rajasthan, "year": "2026"})["matched_page"], 1)
+
     def test_state_gazette_headings_preserve_jurisdiction_and_amendments(self):
         # Opening sheets of these India Code ORIGINAL bitstreams, retrieved 2026-12-10.
         cases = [

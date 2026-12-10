@@ -14,33 +14,37 @@ SCHEDULE = "https://www.indiacode.nic.in/bitstream/123456789/19719/1/A202337.pdf
 DIRECTORY = "https://www.legislative.gov.in/static/uploads/2026/03/91680c7f82e4613a3ff0426aaab15d9b.pdf"
 
 
-def bihar_citation_conflicts():
+def state_citation_conflicts():
     reviews = json.loads((ROOT / "data/status/state_citation_conflicts.json").read_text(encoding="utf-8"))
-    ids = {review["item_id"] for review in reviews}
+    keys = {(review["jurisdiction"], review["item_id"]) for review in reviews}
     with (ROOT / "data/india_code/state_acts.jsonl").open(encoding="utf-8") as stream:
-        catalogue = {row["id"]: row for row in map(json.loads, stream)
-                     if row["jurisdiction"] == "Bihar" and row["id"] in ids}
+        catalogue = {(row["jurisdiction"], row["id"]): row for row in map(json.loads, stream)
+                     if (row["jurisdiction"], row["id"]) in keys}
     entries = []
     for review in reviews:
-        item = catalogue.get(review["item_id"])
-        if (not item or item["act_year"] != "2024" or item["act_number"] != review["catalogue_number"]
-                or int(item["act_number"]) == int(review["gazette_number"])):
-            raise ValueError(f"Review the changed Bihar Act citation for {review['item_id']}")
+        state = review["jurisdiction"]
+        item = catalogue.get((state, review["item_id"]))
+        if (not item or item["act_year"] != review["catalogue_year"] or item["act_number"] != review["catalogue_number"]
+                or (int(item["act_number"]), item["act_year"]) == (int(review["gazette_number"]), review["gazette_year"])):
+            raise ValueError(f"Review the changed {state} Act citation for {review['item_id']}")
         page = review["gazette_page"]
-        summary = (f"The India Code Act Number field reads {item['act_number']}. The English enactment heading "
-                   f"in the Bihar Gazette prints Bihar Act {review['gazette_number']} of 2024.")
+        summary = (f"The India Code Act Number and Act Year fields identify Act {item['act_number']} of "
+                   f"{item['act_year']}. The English Gazette heading identifies {state} Act "
+                   f"{review['gazette_number']} of {review['gazette_year']}.")
         if review.get("context"):
             summary += " " + review["context"]
+        sources = [source(f"India Code, {state} record, Act Number and Act Year fields", item["url"]),
+                   source(f"{review['gazette_citation']}, English heading, PDF page {page}",
+                          f"{review['gazette_url']}#page={page}")]
+        if review.get("official_text_url"):
+            sources.append(source("India Code, English Act, heading and section 1(2), PDF page 1", review["official_text_url"]))
         entries.append({
             "id": review["id"], "category": "conflict", "kind": "Conflicting source citations",
             "title": review["title"], "jurisdiction": item["jurisdiction"], "sourceRecordId": item["id"],
-            "provision": "Bihar · Act number in the India Code record and the enacted Gazette heading",
+            "provision": f"{state} · Citation in the India Code record and the enacted Gazette heading",
             "summary": summary,
             "limits": "This finding compares Act identifiers. Validity, commencement and subsequent amendments require separate legal evidence.",
-            "sources": [
-                source("India Code, Bihar Act record, Act Number field", item["url"]),
-                source(f"Bihar Gazette Extraordinary, 14 March 2024, issue {review['gazette_issue']}, "
-                       f"English heading, PDF page {page}", f"{review['gazette_url']}#page={page}")],
+            "sources": sources,
         })
     return entries
 
@@ -73,7 +77,7 @@ def status_register(findings, observations=None):
                         {"title": "Legislative Department repeal directory", "url": DIRECTORY}],
             "related": "./status.html#entry/" + prior["id"],
         })
-    entries = enrich(historical + grey + conflicts + bihar_citation_conflicts())
+    entries = enrich(historical + grey + conflicts + state_citation_conflicts())
     ids = set()
     for row in entries:
         if not all(isinstance(row.get(key), str) and row[key].strip()

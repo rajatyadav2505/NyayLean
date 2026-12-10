@@ -121,14 +121,21 @@ def state_gazette_identity(pages, raw_title, jurisdiction, number, year):
     name = rf"(?:the )?{re.escape(title)}"
     roman_number = roman(int(number))
     numeral = rf"(?:0*{number}|{roman_number})" if roman_number else rf"0*{number}"
-    identifier = rf"(?:the )?{state} act (?:no ?)?{numeral} of {year}"
+    issuer = state
+    after_identifier = ""
+    # The notified English heading prints "U.P. ACT NO." alongside the full
+    # State name in the short title. Its abbreviation is specific to that State.
+    if jurisdiction == "Uttar Pradesh" and title.startswith("uttar pradesh "):
+        issuer = rf"(?:{state}|u p)"
+        after_identifier = rf"(?: as passed by the {state} legislature)?"
+    identifier = rf"(?:the )?{issuer} act (?:no ?)?{numeral} of {year}"
     printed_date = (r"(?:the )?\d{1,2} ?(?:st|nd|rd|th)? (?:of )?(?:january|february|march|april|may|"
                     r"june|july|august|september|october|november|december) \d{4}")
     assent = (rf"(?:as passed by the {state} legislative assembly )?"
               rf"received the assent of the (?:hon ble )?governor(?: of {state})? on {printed_date}"
               rf"(?: published in the gazette of {state} extra ?ordinary issue dated {printed_date})?")
     headings = [
-        re.compile(rf"(?P<title>{name}) (?P<identifier>{identifier})"),
+        re.compile(rf"(?P<title>{name}) (?P<identifier>{identifier}){after_identifier}"),
         re.compile(rf"(?P<identifier>{identifier})(?: {assent})? (?P<title>{name})"),
     ]
     for index, page in enumerate(pages[:6]):

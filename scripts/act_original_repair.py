@@ -7,24 +7,52 @@ import json
 from pathlib import Path
 import re
 import shutil
-import subprocess
+import tempfile
 from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 
-from act_original_receipt import REPO, assemble, normalized_job
+from act_original_receipt import REPO, assemble
 from act_mirror import MirrorRedirect
 from act_mirror_corpus import check_act, mirror_index
 from act_texts import AGENT, ROOT, OfficialRedirect, save_json
+from state_act_receipts import api, materialize
 
 TRANSIENT = re.compile(r"timed? ?out|timeout|temporar|reset by peer|remote end closed|connection refused|"
                        r"HTTP Error (?:408|429|500|502|503|504)\b", re.I)
 
 
+def archived_shards(run, jobs, artifacts):
+    by_name = {}
+    for artifact in artifacts:
+        name = artifact["name"]
+        origin = artifact["workflow_run"]
+        if origin["id"] != run["id"] or origin["head_sha"] != run["head_sha"] or name in by_name:
+            raise ValueError("Shard artifact origin or name is ambiguous")
+        by_name[name] = artifact
+    shards = []
+    for job in jobs:
+        match = re.fullmatch(r"Verify shard ([1-9]|1[0-2]) of 12", job["name"])
+        if not match or job["conclusion"] == "skipped":
+            continue
+        part = match[1]
+        name = f"verified-originals-shard-{part}"
+        if job["status"] != "completed" or name not in by_name:
+            raise ValueError(f"Missing completed shard or original receipt archive: {part}/12")
+        with tempfile.TemporaryDirectory() as workdir:
+            folder = Path(workdir)
+            materialize(REPO, by_name[name], folder)
+            summary = json.loads((folder / "summary.json").read_bytes())
+            ledger = (folder / "originals.jsonl").read_bytes()
+        if summary["part"] != f"{part}/12" or hashlib.sha256(ledger).hexdigest() != summary["ledger_sha256"]:
+            raise ValueError(f"Shard {part}/12 receipt or ledger SHA-256 mismatch")
+        shards.append({**job, "summary": summary, "rows": [json.loads(line) for line in ledger.splitlines()]})
+    return shards
+
+
 def source_receipts(run, inventory):
-    def api(path):
-        return subprocess.run(["gh", "api", f"repos/{REPO}/actions/" + path], check=True, capture_output=True).stdout.decode()
-    info = json.loads(api(f"runs/{run}"))
+    path = f"repos/{REPO}/actions/runs/{run}"
+    info = api(path)
     if (info["id"] != run or info["head_repository"]["full_name"] != REPO or info["head_branch"] != "main"
             or info["path"] != ".github/workflows/verify-original-corpus.yml" or info["status"] != "completed"):
         raise ValueError("Expected a completed official original-corpus run on main")
@@ -40,9 +68,9 @@ def source_receipts(run, inventory):
                 or [row["item"] for row in rows] != current_ids or summary["coverage"]["unreported_acts"]):
             raise ValueError("Published evidence differs from the completed source run or inventory")
         return summary, rows
-    jobs = json.loads(api(f"runs/{run}/jobs?per_page=100"))["jobs"]
-    artifacts = json.loads(api(f"runs/{run}/artifacts?per_page=100"))["artifacts"]
-    parsed = [normalized_job(job, api(f"jobs/{job['id']}/logs")) for job in jobs if job["conclusion"] != "skipped"]
+    jobs = api(path + "/jobs?per_page=100")["jobs"]
+    artifacts = api(path + "/artifacts?per_page=100")["artifacts"]
+    parsed = archived_shards(info, jobs, artifacts)
     summary, ledger = assemble(run, parsed, artifacts, inventory)
     if summary["coverage"]["unreported_acts"]:
         raise ValueError("The source run does not cover all current inventory items")

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "editions": [
+    {
+      "item": "f01b36cd-8bcf-47fa-b469-45dba4fce629",
+      "jurisdiction": "Chandigarh",
+      "selectedTitle": "The Punjab Prisons and Correctional Services Act, 2026 (Punjab Act No. 9 of 2026) as extended to Chandigarh.",
+      "kind": "extension_notification_with_appendix",
+      "scope": "The Central Government extends Punjab Act 9 of 2026 to Chandigarh subject to modifications. Read the notification’s modifications with the appended Punjab text.",
+      "issuer": "Ministry of Home Affairs, Government of India",
+      "identifier": "S.O. 6090(E), 6 November 2026, Gazette of India, Extraordinary, Part II, Section 3(ii)",
+      "url": "https://mha.gov.in/files/notice_document/NotificationPujabPrisonsUT_12112026.pdf",
+      "indexUrl": "https://www.mha.gov.in/notifications/?page=0",
+      "pinpoint": "PDF pp. 32–33, extension and modifications; p. 34, appended Punjab Act.",
+      "pages": [
+        {
+          "page": 32,
+          "markers": [
+            "S.O. 6090(E)",
+            "territory of Chandigarh",
+            "Punjab Act No. 9 of 2026",
+            "following modifications"
+          ]
+        },
+        {
+          "page": 34,
+          "markers": [
+            "GOVERNMENT OF PUNJAB",
+            "PUNJAB PRISONS AND CORRECTIONAL SERVICES",
+            "Punjab Act No.9 of 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "310d991b-6788-4c3a-9987-4fd5c909eb30",
+      "jurisdiction": "Chhattisgarh",
+      "selectedTitle": "THE CHHATTISGARH PROTECTION OF MEDIA PERSONS ACT, 2023",
+      "kind": "legacy_state_gazette",
+      "scope": "English text of the State Act in the Chhattisgarh Gazette of 2 June 2023, hosted by India Code. The legacy PDF has a different locator from the selected DSpace item.",
+      "issuer": "Government of Chhattisgarh, Gazette published by authority",
+      "identifier": "Chhattisgarh Act No. 14 of 2023",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20130/1/chhattisgarh_protection_of_media_persons_act%2C_2023.pdf",
+      "indexUrl": "https://www.indiacode.nic.in/handle/123456789/21484?locale=en",
+      "pinpoint": "Printed Gazette p. 496(24), English enacting text, short title and extent.",
+      "pages": [
+        {
+          "page": 24,
+          "throughPage": 26,
+          "markers": [
+            "No. 14 of 2023",
+            "CHHATTISGARH PROTECTION OF MEDIA PERSONS",
+            "An Act to provide for the prevention of violence"
+          ]
+        }
+      ]
+    }
+  ]
+}

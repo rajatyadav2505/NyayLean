@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - 'data/act_texts/runs/48513121614.originals.jsonl'
+      - 'scripts/act_original_repair.py'
+      - '.github/workflows/repair-original-source.yml'
   workflow_run:
     workflows: ["Verify Central Act originals by shard"]
     types: [completed]

@@ -1,0 +1,249 @@
+{
+  "source_run": 48511682377,
+  "source_attempt": 1,
+  "selection_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
+  "retry_base": {
+    "snapshot": "48513986735-1",
+    "joined_sha256": "fd23c531da6eee0ff62da8a0baa69dce057441bed6ee962d0404a8d219e505dc",
+    "original_receipts_sha256": "2eff11b3983b4684a4af12ed0284f49ff7c7fdc5c78ad150319be4e50c644164"
+  },
+  "retry_items": 8,
+  "source_outcomes_sha256": "a7658f1b9d4632639a4af1483064750986ae1a3c86351cf7b4f0fbfed7c03b43",
+  "mirror_repo": "judicialmind/india-acts",
+  "mirror_commit": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+  "joined_sha256": "009728233780f1a46b937374d95a52228eda39acbd33300769942be6c155aa3d",
+  "original_receipts_sha256": "0933c25c508ecc8afe63eff2453d354a531447799d95b73791c8e3ab7831b95e",
+  "source_listing_errors": 0,
+  "selected_records": 49,
+  "prior_acts_with_pdf": 16,
+  "acts_with_any_verified_pdf": 34,
+  "previously_uncovered_acts_recovered": 18,
+  "acts_still_without_verified_pdf": 15,
+  "member_outcomes": {
+    "publisher_original_verified": 21,
+    "no_pinned_candidate_of_published_size": 17
+  },
+  "unique_previous_pdf_objects": 16,
+  "unique_exact_original_objects_recovered": 21,
+  "exact_original_objects_already_in_direct_capture": 0,
+  "distinct_verified_pdf_objects": 37,
+  "pdf_objects_with_derived_text": 37,
+  "jurisdictions": {
+    "Andaman and Nicobar Islands": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Andhra Pradesh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Arunachal Pradesh": {
+      "selected": 3,
+      "prior_acts_with_pdf": 3,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 3
+    },
+    "Assam": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Bihar": {
+      "selected": 3,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 3,
+      "acts_with_any_verified_pdf": 3
+    },
+    "Chandigarh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Chhattisgarh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Dadra and Nagar Haveli and Daman and Diu": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Delhi": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Goa": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Gujarat": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Haryana": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Himachal Pradesh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Jammu and Kashmir": {
+      "selected": 2,
+      "prior_acts_with_pdf": 2,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 2
+    },
+    "Jharkhand": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Karnataka": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Kerala": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Ladakh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Lakshadweep": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Madhya Pradesh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Maharashtra": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Manipur": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Meghalaya": {
+      "selected": 2,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Mizoram": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Nagaland": {
+      "selected": 2,
+      "prior_acts_with_pdf": 2,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 2
+    },
+    "Odisha": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 1,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Puducherry": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Punjab": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Rajasthan": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Sikkim": {
+      "selected": 2,
+      "prior_acts_with_pdf": 2,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 2
+    },
+    "Tamil Nadu": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Telangana": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 1
+    },
+    "Tripura": {
+      "selected": 2,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Uttar Pradesh": {
+      "selected": 1,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 0
+    },
+    "Uttarakhand": {
+      "selected": 1,
+      "prior_acts_with_pdf": 1,
+      "acts_with_newly_checked_publisher_original": 0,
+      "acts_with_any_verified_pdf": 1
+    },
+    "West Bengal": {
+      "selected": 5,
+      "prior_acts_with_pdf": 0,
+      "acts_with_newly_checked_publisher_original": 5,
+      "acts_with_any_verified_pdf": 5
+    }
+  }
+}

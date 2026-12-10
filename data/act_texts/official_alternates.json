@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "acts": [
+    {
+      "item": "36ef073c-9520-42af-8142-96c3920ee2ba",
+      "inventory_title": "The Indian Telegraph Act, 1885",
+      "printed_title": "The Indian Telegraph Act, 1885",
+      "act_number": "13",
+      "enactment_year": "1885",
+      "date": "1885-07-22",
+      "editions": [
+        {
+          "url": "https://ntiprit.gov.in/pdf/legalframework/indiantelegraphact_1885.pdf",
+          "publisher": "National Telecommunications Institute for Policy Research, Innovation and Training, Department of Telecommunications",
+          "scope": "Departmental English bare Act reproduction. Operative status or text as of a later date requires independent notification and amendment checks.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4fe3bfa-48e9-436b-8921-cea2e3ba9395/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "number_markers": [
+        "13 of 1885",
+        "XIII of 1885"
+      ],
+      "date_markers": [
+        "22nd July 1885",
+        "22 July 1885"
+      ],
+      "clauses": [
+        "law relating to telegraphs in India"
+      ]
+    },
+    {
+      "item": "5f44aaa7-1726-49cd-85fb-da27b78eb27c",
+      "inventory_title": "The Indian Wireless Telegraphy Act, 1933",
+      "printed_title": "The Indian Wireless Telegraphy Act, 1933",
+      "act_number": "17",
+      "enactment_year": "1933",
+      "date": "1933-09-11",
+      "editions": [
+        {
+          "url": "https://eservices.dot.gov.in/sites/default/files/2024-11/The_Indian_Wireless_Act%2C_1933.pdf",
+          "publisher": "Department of Telecommunications, Government of India",
+          "scope": "Departmental English bare Act reproduction. Later notifications and savings require independent examination.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/44bf0ec5-5465-4f16-9f64-7dea565e5aff/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "number_markers": [
+        "17 of 1933",
+        "XVII of 1933"
+      ],
+      "date_markers": [
+        "11th September 1933",
+        "11 September 1933"
+      ],
+      "clauses": [
+        "wireless telegraphy apparatus"
+      ]
+    },
+    {
+      "item": "9289bf6f-2360-4bdf-b359-0574ebe08ae2",
+      "inventory_title": "The Prisoners Act, 1900",
+      "printed_title": "The Prisoners Act, 1900",
+      "act_number": "3",
+      "enactment_year": "1900",
+      "date": "1900-02-02",
+      "editions": [
+        {
+          "url": "https://sclsc.gov.in/theme/front/pdf/ACTS%20FINAL/THE-PRISONERS-ACT-1900.pdf",
+          "publisher": "Supreme Court Legal Services Committee",
+          "scope": "English reproduction with notes. The printed title and operative section identify this edition; territorial amendments require separate verification.",
+          "pages": [
+            9,
+            8,
+            10
+          ]
+        },
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/15404/1/the_prisoners_act%2C_1900.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy India Code English edition associated with a different item handle.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/15404/1/the_prisoners_act%2C_1900.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy India Code English edition associated with a different item handle.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/view-casepdf?id=AC_CEN_5_40_00018_190003_1523339448591&type=act",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy Central Act PDF bearing its own printed text and footnotes.",
+          "pages": [
+            4,
+            3,
+            5
+          ]
+        },
+        {
+          "url": "https://prisons.assam.gov.in/sites/default/files/swf_utility_folder/departments/dirprisons_webcomindia_org_oid_7/menu/document/The%20Prisoners%20Act_%201900.pdf",
+          "publisher": "Assam Prison Headquarters",
+          "scope": "Departmental reproduction of Central Act III of 1900 with edition-specific notes.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/cfb571ac-6b55-4ce5-b840-e59a959e0990/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "number_markers": [
+        "3 of 1900",
+        "III of 1900"
+      ],
+      "date_markers": [
+        "2nd February 1900",
+        "2 February 1900"
+      ],
+      "clauses": [
+        "order of a Court"
+      ]
+    },
+    {
+      "item": "895b5271-7e4c-43c9-ad18-55950e30234f",
+      "inventory_title": "The Indian Institute of Management Act, 2017",
+      "printed_title": "The Indian Institutes of Management Act, 2017",
+      "act_number": "33",
+      "enactment_year": "2017",
+      "date": "2017-12-31",
+      "editions": [
+        {
+          "url": "https://www.iima.ac.in/hindi/sites/default/files/2022-11/Indian%20Institutes%20of%20Management%20Act%2C%202017.pdf",
+          "publisher": "Gazette of India, Legislative Department, hosted by the Indian Institute of Management Ahmedabad",
+          "scope": "Gazette as enacted on 31 December 2017. Subsequent amendments are outside this edition.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://iimv.ac.in/uploads/Indian_Institutes_of_Management_Act%2C_2017.pdf",
+          "publisher": "Gazette of India, Legislative Department, hosted by the Indian Institute of Management Visakhapatnam",
+          "scope": "Gazette as enacted on 31 December 2017.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/2248/1/AA2017-33.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "English India Code edition. Check its cover for the stated consolidation date.",
+          "pages": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/2248/1/AA2017-33.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "English India Code edition. Check its cover for the stated consolidation date.",
+          "pages": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/02b36e31-70e9-4b0f-bf0c-8ce380c7ef23/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "number_markers": [
+        "33 of 2017",
+        "XXXIII of 2017"
+      ],
+      "date_markers": [
+        "31st December 2017",
+        "31 December 2017"
+      ],
+      "clauses": [
+        "national importance"
+      ]
+    },
+    {
+      "item": "35506757-6282-47a9-89c5-f1015c77ced8",
+      "inventory_title": "The Repealing and Amending Act (Second) Act, 2017",
+      "printed_title": "The Repealing and Amending (Second) Act, 2017",
+      "act_number": "4",
+      "enactment_year": "2018",
+      "date": "2018-01-05",
+      "editions": [
+        {
+          "url": "https://www.legislative.gov.in/static/uploads/2025/06/c009e4e62d4cdb3622ebef66d01acd05.pdf",
+          "publisher": "Legislative Department, Ministry of Law and Justice",
+          "scope": "English text including sections 1–4 and both schedules. Its short title uses 2017 and the publication number is Act 4 of 2018.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/2434/3/A2018-04.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy India Code English bare Act edition.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/2434/3/A2018-04.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy India Code English bare Act edition.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/view-casepdf?id=AC_CEN_3_20_00068_201804_1523879885682&type=act",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy Central Act display PDF.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc35e71f-19e9-4c97-8b14-aa9b501a66a7/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "number_markers": [
+        "4 of 2018",
+        "IV of 2018"
+      ],
+      "date_markers": [
+        "5th January 2018",
+        "5 January 2018"
+      ],
+      "clauses": [
+        "enactments specified in the First Schedule"
+      ]
+    },
+    {
+      "item": "03094b8d-27d1-49d4-8b85-523ae9376656",
+      "inventory_title": "The Revenue Commissioners, Bombay Act, 1842",
+      "printed_title": "Revenue Commissioners, Bombay Act, 1842",
+      "act_number": "17",
+      "enactment_year": "1842",
+      "date": "1842-12-16",
+      "editions": [
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/18946/1/a1842-17.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy English India Code reproduction of the historical enactment.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/18946/1/a1842-17.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy English India Code reproduction of the historical enactment.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/cb82e0df-d073-4f2d-8166-c60df92ea6a3/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "date_description": "date of passage printed on the enactment",
+      "number_markers": [
+        "17 of 1842",
+        "XVII of 1842"
+      ],
+      "date_markers": [
+        "16th of December 1842",
+        "16th December 1842",
+        "16 December 1842"
+      ],
+      "clauses": [
+        "number and powers of the Revenue Commissioner"
+      ]
+    },
+    {
+      "item": "212a5aa9-32dc-43ee-8400-8b45bee98c2d",
+      "inventory_title": "The Delhi (Urban Areas) Tenant's Relief Act, 1961",
+      "printed_title": "The Delhi (Urban Areas) Tenants’ Relief Act, 1961",
+      "act_number": "30",
+      "enactment_year": "1961",
+      "date": "1961-08-28",
+      "editions": [
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/1695/2/A1961-30.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy English India Code reproduction of the four-section Act.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/1695/2/A1961-30.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy English India Code reproduction of the four-section Act.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/c58a874a-5509-4dc0-916e-04fc6518f73d/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "number_markers": [
+        "30 of 1961",
+        "XXX of 1961"
+      ],
+      "date_markers": [
+        "28th August 1961",
+        "28 August 1961"
+      ],
+      "clauses": [
+        "Short title extent and commencement"
+      ]
+    },
+    {
+      "item": "fa0a5278-f3c2-4a8a-ad2a-162a825125c5",
+      "inventory_title": "The City of Bombay Municipal (Supplementary) Act, 1888",
+      "printed_title": "The City of Bombay Municipal (Supplementary) Act, 1888",
+      "act_number": "12",
+      "enactment_year": "1888",
+      "date": "1888-10-12",
+      "editions": [
+        {
+          "url": "https://bombayhighcourt.gov.in/bhc/libweb/legislation/acts/1888.12.pdf",
+          "publisher": "Government of Maharashtra, Law and Judiciary Department, hosted by the Bombay High Court",
+          "scope": "Maharashtra reprint as modified up to 30 April 2013, with local amendment notes. The printed Act is identified on page 3.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "url": "https://lj.maharashtra.gov.in/site/upload/acts/18-The%20City%20of%20Bombay%20Municipal%20Suppi.%20Act-1888.pdf",
+          "publisher": "Government of Maharashtra, Law and Judiciary Department",
+          "scope": "Government reprint as modified up to 30 April 2013, with local amendment notes.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/19546/1/a1888-12.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "India Code English edition. Its amendment annotations may differ from the Maharashtra reprint.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/19546/1/a1888-12.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "India Code English edition. Its amendment annotations may differ from the Maharashtra reprint.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/7a828c7d-5776-4d36-a711-9bd30a73dab4/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "number_markers": [
+        "XII of 1888",
+        "12 of 1888"
+      ],
+      "date_markers": [
+        "12th October 1888",
+        "12 October 1888"
+      ],
+      "clauses": [
+        "Appellate Benches of Municipal"
+      ]
+    },
+    {
+      "item": "c0f13927-0af8-46f3-a87a-0a942e8f7af9",
+      "inventory_title": "The Bengal Indigo Contracts Act, 1836",
+      "printed_title": "Bengal Indigo Contracts Act, 1836",
+      "act_number": "10",
+      "enactment_year": "1836",
+      "date": "1836-04-11",
+      "editions": [
+        {
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/18935/1/a1836-10.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy English India Code reproduction of the historic Act.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://upload.indiacode.nic.in/bitstream/123456789/18935/1/a1836-10.pdf",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Legacy English India Code reproduction of the historic Act.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/44f183f3-ccce-439a-b6cb-74e44b47fc14/content",
+          "publisher": "India Code, Legislative Department",
+          "scope": "Government-hosted rendition identified from its printed Act text. The portal's independently listed checksum is not established by this alternate-edition check.",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "date_description": "date of passage printed on the enactment",
+      "number_markers": [
+        "X of 1836",
+        "10 of 1836"
+      ],
+      "date_markers": [
+        "11th of April 1836",
+        "11th April 1836",
+        "11 April 1836"
+      ],
+      "clauses": [
+        "right to Indigo Plant may be contested"
+      ]
+    }
+  ]
+}

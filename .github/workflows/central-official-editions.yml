@@ -1,0 +1,82 @@
+name: Verify alternate official Central Act editions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/act_texts/official_alternates.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: central-official-editions
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare text extraction and English OCR
+        shell: bash
+        run: |
+          have_ocr() { command -v tesseract >/dev/null && tesseract --list-langs | grep -Fxq eng; }
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null || ! have_ocr; then
+            for attempt in 1 2; do
+              if timeout 120s sudo apt-get -o Acquire::Retries=2 update &&
+                 timeout 120s sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-eng; then break; fi
+              if [[ "$attempt" == 1 ]]; then sudo apt-get clean || true; fi
+            done
+          fi
+          if ! command -v pdftotext >/dev/null; then
+            if timeout 120s python3 -m pip install --disable-pip-version-check --retries 2 --timeout 20 \
+                --require-hashes --only-binary=:all: --target "$RUNNER_TEMP/edition-python" -r scripts/state_pdf_fallback.txt; then
+              echo "PYTHONPATH=$RUNNER_TEMP/edition-python" >> "$GITHUB_ENV"
+            else
+              echo "::warning::Embedded-text extraction could not be installed. The verifier will record unavailable evidence."
+            fi
+          fi
+          if ! command -v pdftoppm >/dev/null || ! have_ocr; then
+            echo "::warning::English scan extraction is unavailable. Check each edition receipt for missing text."
+          fi
+      - name: Check the enumerated alternate official editions
+        id: collect
+        run: python3 scripts/central_official_editions.py "$RUNNER_TEMP/central-editions"
+      - name: Retain the official editions and verification receipts
+        if: always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure')
+        uses: actions/upload-artifact@v4
+        with:
+          name: central-official-editions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/central-editions/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Publish the durable edition ledger
+        if: always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure')
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="central-act-texts/official-editions/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          compact=(coverage.json editions.jsonl)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for retry in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin refs/heads/source-snapshots
+            git switch --detach -f FETCH_HEAD
+            if [[ -d "$dest" ]]; then
+              for file in "${compact[@]}"; do cmp "$RUNNER_TEMP/central-editions/$file" "$dest/$file"; done
+              break
+            fi
+            mkdir -p "$dest"
+            for file in "${compact[@]}"; do
+              cp "$RUNNER_TEMP/central-editions/$file" "$dest/$file"
+              git add -- "$dest/$file"
+            done
+            git commit -m "Record alternate official Central Act editions $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            if git push origin HEAD:refs/heads/source-snapshots; then break; fi
+            if [[ "$retry" == 5 ]]; then exit 1; fi
+            sleep $((3 * retry))
+          done
+          echo "[Edition outcomes for this run](https://github.com/$GITHUB_REPOSITORY/tree/source-snapshots/$dest)" >> "$GITHUB_STEP_SUMMARY"

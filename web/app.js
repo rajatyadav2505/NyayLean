@@ -216,10 +216,11 @@ function badge(value) {
   return element("span", value[0].toUpperCase() + value.slice(1), "badge " + value);
 }
 function chooseTopic(id) {
+  const changed = state.topic !== id;
   state.topic = id;
   $("topic-select").value = id;
   renderFacts();
-  renderArguments();
+  renderArguments(changed);
 }
 function renderFacts() {
   const topic = state.ruleset.topics[state.topic];
@@ -272,9 +273,9 @@ function renderMissingFacts(paths, topic) {
   }
   return section;
 }
-function renderArguments() {
+function renderArguments(changedTopic = false) {
   if (!state.paths) return;
-  const oldOpen = new Set(Array.from($("argument-list").querySelectorAll("details[open]"), node => node.id));
+  const oldOpen = changedTopic ? new Set() : new Set(Array.from($("argument-list").querySelectorAll("details[open]"), node => node.id));
   const topic = state.ruleset.topics[state.topic];
   const applicable = Object.entries(state.ruleset.rules).filter(([,rule]) => rule.topic === state.topic);
   let supported = 0;

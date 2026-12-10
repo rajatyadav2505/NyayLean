@@ -15,7 +15,9 @@ import time
 from collections import Counter
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
@@ -51,13 +53,23 @@ def sci_url(value):
 def read_url(url, limit):
     if not sci_url(url):
         raise ValueError("Unrecognized document host: " + url)
-    with urlopen(Request(url, headers={"User-Agent": "NyayLean/1.0"}), timeout=45) as response:
-        if not sci_url(response.url):
-            raise ValueError("Redirect outside official hosts")
-        data = response.read(limit + 1)
-        if len(data) > limit:
-            raise ValueError("Response exceeds size limit")
-        return response.url, data
+    req = Request(url, headers={"User-Agent": "NyayLean/1.0"})
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=45) as response:
+                if not sci_url(response.url):
+                    raise ValueError("Redirect outside official hosts")
+                data = response.read(limit + 1)
+                if len(data) > limit:
+                    raise ValueError("Response exceeds size limit")
+                return response.url, data
+        except HTTPError as error:
+            if error.code not in {408, 429, 500, 502, 503, 504} or attempt == 2:
+                raise
+        except (TimeoutError, URLError, IncompleteRead, ConnectionError) as error:
+            if attempt == 2:
+                raise OSError(f"Unable to read {url}: {error}") from error
+        time.sleep(2 ** attempt)
 
 
 class Listing(HTMLParser):
@@ -313,6 +325,35 @@ def browser_pdf(viewer, browser):
         page.close()
 
 
+def document_pdf(row, overrides, year_indexes, browser):
+    viewer = row["url"]
+    direct = overrides.get(row["id"]) or row.get("direct_pdf_url")
+    index_only = row.get("document_url_status") == "index_only"
+    if direct and direct != viewer:
+        try:
+            final, data = static_pdf(direct, viewer)
+            return viewer, final, data
+        except (OSError, ValueError):
+            pass  # The official viewer can still provide the same original.
+    if index_only:
+        index_url = row["source_url"]
+        if index_url not in year_indexes:
+            year = int(row["date"][:4])
+            page = parse_page(read_url(index_url, 64_000_000)[1])
+            year_indexes[index_url] = {entry_key(r): r for r in landmark_rows(page, index_url, year)}
+        located = year_indexes[index_url].get(entry_key(row))
+        if located is None or located.get("document_url_status") == "index_only":
+            raise ValueError("Original judgment link unresolved in dated SCI year listing")
+        viewer = located["url"]
+    try:
+        final, data = static_pdf(viewer, viewer)
+    except (OSError, ValueError):
+        if browser is None:
+            raise
+        final, data = browser_pdf(viewer, browser)
+    return viewer, final, data
+
+
 def download(source, out, overrides, browser=None, collection="landmark"):
     out.mkdir(parents=True, exist_ok=True)
     kinds = list(NAMES) if collection == "all" else [collection]
@@ -326,24 +367,8 @@ def download(source, out, overrides, browser=None, collection="landmark"):
         for row in rows:
             outcome = {"id": row["id"], "viewer_url": row["url"]}
             try:
-                viewer = row["url"]
-                if row.get("document_url_status") == "index_only" and row["id"] not in overrides:
-                    index_url = row["source_url"]
-                    if index_url not in year_indexes:
-                        year = int(row["date"][:4])
-                        page = parse_page(read_url(index_url, 64_000_000)[1])
-                        year_indexes[index_url] = {entry_key(r): r for r in landmark_rows(page, index_url, year)}
-                    located = year_indexes[index_url].get(entry_key(row))
-                    if located is None or located.get("document_url_status") == "index_only":
-                        raise ValueError("Original judgment link unresolved in dated SCI year listing")
-                    viewer = outcome["viewer_url"] = located["url"]
-                direct = overrides.get(row["id"], row.get("direct_pdf_url") or viewer)
-                try:
-                    url, data = static_pdf(direct, viewer)
-                except Exception:
-                    if browser is None:
-                        raise
-                    url, data = browser_pdf(viewer, browser)
+                viewer, url, data = document_pdf(row, overrides, year_indexes, browser)
+                outcome["viewer_url"] = viewer
                 digest = hashlib.sha256(data).hexdigest()
                 path = out / (digest + ".pdf")
                 if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -354,6 +379,7 @@ def download(source, out, overrides, browser=None, collection="landmark"):
             except Exception as exc:
                 outcome.update(status="unresolved", reason=str(exc))
                 failures += 1
+                print(f"{row['id']}: {exc}", file=sys.stderr, flush=True)
             log.write(json.dumps(outcome, ensure_ascii=False) + "\n")
             log.flush()
             time.sleep(0.25)

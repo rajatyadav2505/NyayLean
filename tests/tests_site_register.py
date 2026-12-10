@@ -13,6 +13,16 @@ spec.loader.exec_module(explorer)
 
 
 class SourceRegisterTests(unittest.TestCase):
+    def test_same_finding_on_exact_central_act_records(self):
+        entries = [{"id": "repeal-119", "kind": "Partial repeal", "provision": "CGST section 174"}]
+        rows = explorer.register(status_entries=entries)["records"]
+        tagged = [row for row in rows if len(row) > 6 and row[6]]
+        self.assertGreaterEqual(len(tagged), 3)
+        self.assertTrue(all("central excise act" in row[1].lower() for row in tagged))
+        self.assertTrue(all(row[6] == [["repeal-119", "Partial repeal", "CGST section 174"]] for row in tagged))
+        self.assertTrue(any("india code central acts" in row[2] for row in tagged))
+        self.assertTrue(any("central directory" in row[2] for row in tagged))
+
     def test_index_scopes_and_act_records(self):
         rows = explorer.register()["records"]
         acts = [row for row in rows if row[0] == "Act"]

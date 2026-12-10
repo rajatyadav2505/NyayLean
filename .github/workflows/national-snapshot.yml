@@ -16,12 +16,32 @@ jobs:
   acts:
     runs-on: ubuntu-latest
     timeout-minutes: 65
+    permissions:
+      actions: read
+      contents: read
     concurrency:
       group: nyaylean-national-inventory
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: Promote the inaugural completed capture when available
+        id: inaugural
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/contents/india-code/latest-complete.json?ref=source-snapshots" >/dev/null 2>&1; then
+            exit 0
+          fi
+          archive="$RUNNER_TEMP/india-code-inaugural.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16382186947/zip" > "$archive"
+          echo "9f806742c821b3a1a8559f05766a764ef89ef3232533b18c4096689ac972f678  $archive" | sha256sum --check
+          unzip -q "$archive" -d "$RUNNER_TEMP/india-code-inaugural"
+          python3 scripts/national_snapshot.py restore "$RUNNER_TEMP/india-code-inaugural" restored --source-run 48503662839
+          mv restored capture
+          echo "restored=true" >> "$GITHUB_OUTPUT"
       - name: Collect each Central and State or Union Territory Acts collection
+        if: steps.inaugural.outputs.restored != 'true'
         timeout-minutes: 50
         run: python3 scripts/national_snapshot.py collect capture
       - name: Prepare completed collections, links and coverage

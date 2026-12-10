@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import UUID
@@ -48,6 +49,53 @@ def collect(work):
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(one, jurisdictions))
     return 0 if all(results) else 1
+
+
+def restore(archive, work, source_run):
+    """Import a completed India Code capture produced by scripts/india_code.py."""
+    if work.exists():
+        raise ValueError("Choose a fresh import directory")
+    source = archive / "india-code"
+    report = json.loads((source / "coverage.json").read_text())
+    if report["scope"] != "all" or report["state_sample_size"] != 0:
+        raise ValueError("Source is not a complete national enumeration")
+    def load(name):
+        return [json.loads(l) for l in (source / name).read_text().splitlines()]
+    communities = load("jurisdictions.jsonl")
+    collections = {row["community_id"]: row for row in load("collections.jsonl")}
+    if (len(communities) != report["jurisdictions"] or len(communities) != report["enumerated_collections"]
+            or {c["id"] for c in communities} != set(collections)):
+        raise ValueError("Artifact roster and coverage disagree")
+    state_records = load("state_acts.jsonl")
+    central_records = load("central_acts.jsonl")
+    if (len(state_records) != report["state_ut_act_records"] or
+            len(state_records) != report["state_ut_reported_membership"] or
+            len(central_records) != report["central_records"]):
+        raise ValueError("Artifact aggregate record counts disagree")
+    by_jurisdiction = {}
+    for row in state_records + central_records:
+        by_jurisdiction.setdefault(row["jurisdiction"].casefold(), []).append(row)
+    for community in communities:
+        collection = collections[community["id"]]
+        cid = str(UUID(collection["id"]))
+        saved = archive / "collection-checkpoints" / (cid + ".json")
+        receipt = json.loads(saved.read_text())
+        records = receipt["records"]
+        digest = hashlib.sha256(json.dumps(records, ensure_ascii=False).encode()).hexdigest()
+        ordered = lambda rows: sorted(rows, key=lambda row: row["id"])
+        if (receipt["id"] != cid or receipt["records_sha256"] != digest or
+                len(records) != collection["reported_records"] or
+                ordered(records) != ordered(by_jurisdiction.pop(community["title"].casefold(), [])) or
+                len({row["id"] for row in records}) != len(records)):
+            raise ValueError("Artifact checkpoint disagrees with collection " + cid)
+        (work / "checkpoints").mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(saved, work / "checkpoints" / saved.name)
+        save(work / "results" / (community["id"] + ".json"),
+             dict(status="complete", collection_id=cid, count=len(records)))
+    if by_jurisdiction:
+        raise ValueError("Aggregate records outside the declared roster")
+    save(work / "provenance.json", dict(source_run=source_run, collected_utc=report["collected_utc"]))
+    save(work / "jurisdictions.json", communities)
 
 
 def publish(work, out, run, repository):
@@ -101,6 +149,8 @@ def publish(work, out, run, repository):
                   state_ut_unique_item_ids=len({r["id"] for r in state_rows}),
                   definition="A complete collection contains all unique items across its validated portal pages. Per-collection observation dates are in collections.jsonl. Legal status and consolidation require separate assessment.",
                   urls={name: base + name for name in ("state_acts.jsonl", "central_acts.jsonl", "collections.jsonl", "jurisdictions.jsonl", "coverage.json")})
+    if (work / "provenance.json").exists():
+        report["original_capture"] = json.loads((work / "provenance.json").read_text())
     save(directory / "coverage.json", report)
     save(out / "india-code" / "latest-attempt.json", report)
     if full:
@@ -113,6 +163,10 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     fetch = commands.add_parser("collect")
     fetch.add_argument("work", type=Path)
+    reuse = commands.add_parser("restore")
+    reuse.add_argument("archive", type=Path)
+    reuse.add_argument("work", type=Path)
+    reuse.add_argument("--source-run", required=True)
     pack = commands.add_parser("publish")
     pack.add_argument("work", type=Path)
     pack.add_argument("out", type=Path)
@@ -121,6 +175,9 @@ def main():
     args = parser.parse_args()
     if args.command == "collect":
         return collect(args.work)
+    if args.command == "restore":
+        restore(args.archive, args.work, args.source_run)
+        return 0
     report = publish(args.work, args.out, args.run, args.repository)
     print(json.dumps(report, indent=2))
     return 0

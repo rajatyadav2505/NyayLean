@@ -2,7 +2,9 @@ import tempfile
 import unittest
 import json
 from collections import defaultdict
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from scripts import sci
@@ -61,6 +63,39 @@ class SciTests(unittest.TestCase):
         self.assertFalse(sci.pdf_bytes(b"<html>%%EOF</html>"))
         self.assertFalse(sci.pdf_bytes(b"%PDF-1.6 partial"))
         self.assertTrue(sci.pdf_bytes(b"%PDF-1.6\n%%EOF\n"))
+
+    def test_embedded_original_precedes_rediscovery_of_index_only_row(self):
+        direct = "https://api.sci.gov.in/supremecourt/case.pdf"
+        row = dict(id="example", url=sci.LANDMARKS, document_url_status="index_only", direct_pdf_url=direct)
+        pdf = b"%PDF-1.7\n%%EOF"
+        with patch.object(sci, "read_url", return_value=(direct, pdf)) as read:
+            self.assertEqual(sci.document_pdf(row, {}, {}, None), (sci.LANDMARKS, direct, pdf))
+            read.assert_called_once_with(direct, sci.MAX_PDF)
+
+    def test_stale_direct_link_uses_same_case_viewer(self):
+        viewer = sci.HOME + "view-pdf/?diary_no=12025&type=j"
+        endpoint = viewer.replace("/view-pdf/", "/sci-get-pdf/")
+        stale = "https://api.sci.gov.in/unavailable.pdf"
+        pdf = b"%PDF-1.7\n%%EOF"
+        row = dict(id="case", url=viewer, direct_pdf_url=stale)
+        with patch.object(sci, "read_url", side_effect=[OSError("404"), (endpoint, pdf)]) as read:
+            self.assertEqual(sci.document_pdf(row, {}, {}, None), (viewer, endpoint, pdf))
+            self.assertEqual([call.args[0] for call in read.call_args_list], [stale, endpoint])
+
+    def test_transient_http_failure_retries_and_permanent_failure_propagates(self):
+        url = sci.HOME + "original.pdf"
+        data = b"%PDF-1.7\n%%EOF"
+        body = BytesIO(data)
+        body.url = url
+        temporary = HTTPError(url, 503, "busy", {}, None)
+        permanent = HTTPError(url, 404, "absent", {}, None)
+        with patch.object(sci.time, "sleep"), patch.object(sci, "urlopen", side_effect=[temporary, body]) as fetch:
+            self.assertEqual(sci.read_url(url, 100), (url, data))
+            self.assertEqual(fetch.call_count, 2)
+        with patch.object(sci, "urlopen", side_effect=permanent) as fetch:
+            with self.assertRaises(HTTPError):
+                sci.read_url(url, 100)
+            self.assertEqual(fetch.call_count, 1)
 
     def test_download_records_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -54,8 +54,15 @@ def main():
     if args.rule and args.rule not in rules:
         parser.error("Unknown argument rule: " + args.rule)
     found = search(data, args.rule, args.terms)
+    if not found["submissions"]:
+        status = "No attributed match in this sample"
+    elif args.rule and not any(r["position"] == "supports" for r in found["submissions"]):
+        status = "Only opposing submissions matched this candidate"
+    else:
+        status = "Attributed submissions found"
     print(json.dumps({"asOf": data["asOf"], "reviewedInstruments": len(data["cases"]),
-                      "reviewedPassages": len(data["records"]), **found},
+                      "reviewedPassages": len(data["records"]), "status": status,
+                      "coverage": "Historical use outside the reviewed passages is unknown.", **found},
                      ensure_ascii=False, indent=2))
 
 

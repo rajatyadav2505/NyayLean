@@ -51,8 +51,16 @@ def initial_records():
 
 def register(preview=False, status_entries=()):
     flags = {entry["id"]: [entry["kind"], entry["provision"]] for entry in status_entries}
+    # These identities are Central Act year and number. State Act numbers are
+    # issued independently and must never inherit a Central Act finding.
+    central_status = {
+        ("1860", "45"): "repeal-13", ("1872", "1"): "repeal-22",
+        ("1891", "18"): "bankers-books-evidence-1891", ("1898", "6"): "repeal-57",
+        ("1944", "1"): "repeal-119", ("1961", "43"): "repeal-398",
+        ("1974", "2"): "repeal-659", ("1985", "61"): "directory-519",
+    }
     def mark(row, *identifiers):
-        matches = [[key, *flags[key]] for key in identifiers if key in flags]
+        matches = [[key, *flags[key]] for key in dict.fromkeys(identifiers) if key in flags]
         if matches:
             row.append(matches)
         return row
@@ -90,8 +98,10 @@ def register(preview=False, status_entries=()):
                 detail = " · ".join(str(value) for value in details if value)
                 scope = inventory.scope + " This entry supplies a source locator. Its holdings or provisions require separate formalization."
                 row = [types[inventory.kind], rec["title"], detail, meta.get("direct_pdf_url") or rec["url"], scope, ""]
-                if inventory.kind == "centralDirectoryEntry":
-                    mark(row, "directory-" + rec["id"])
+                if inventory.kind in ("centralDirectoryEntry", "centralAct"):
+                    key = str(meta.get("act_year") or meta.get("year")), str(meta.get("act_number"))
+                    directory_id = "directory-" + rec["id"] if inventory.kind == "centralDirectoryEntry" else None
+                    mark(row, directory_id, central_status.get(key))
                 rows.append(row)
     partitions = {r["year"]: r["english_index_url"] for r in read_table("data/vanga/years.csv")}
     groups = {}
@@ -105,7 +115,7 @@ def register(preview=False, status_entries=()):
 def build(dest,preview=False,references=None):
     from status_register import status_register
     dest.mkdir(parents=True,exist_ok=True)
-    for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims"):
+    for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use"):
         if (ROOT/name).exists():
             shutil.copytree(ROOT/name,dest/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns("records.json"))
     findings = []

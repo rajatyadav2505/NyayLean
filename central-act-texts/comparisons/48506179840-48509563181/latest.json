@@ -1,5 +1,5 @@
 {
-  "receipt_sha256": "3c0a2cb21126be601f7e933aadf731cdad8d0556bd5b1f36af49a33cc9b5dc87",
-  "coverage": "3c0a2cb21126be601f7e933aadf731cdad8d0556bd5b1f36af49a33cc9b5dc87/coverage.json",
-  "outcomes": "3c0a2cb21126be601f7e933aadf731cdad8d0556bd5b1f36af49a33cc9b5dc87/outcomes.jsonl"
+  "receipt_sha256": "a591b90a64005adeef9ae84100ad49d245601ea6cfb42ccb207e7f89243d1b49",
+  "coverage": "a591b90a64005adeef9ae84100ad49d245601ea6cfb42ccb207e7f89243d1b49/coverage.json",
+  "outcomes": "a591b90a64005adeef9ae84100ad49d245601ea6cfb42ccb207e7f89243d1b49/outcomes.jsonl"
 }

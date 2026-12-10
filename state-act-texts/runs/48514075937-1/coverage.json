@@ -1,0 +1,193 @@
+{
+  "workflow": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514075937",
+  "run_id": 48514075937,
+  "attempt": 1,
+  "source_head": "76c44600b6aa11a0183d6391f10212b8eec4b874",
+  "source_conclusion": "failure",
+  "observation_date": "2026-12-10",
+  "selection_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
+  "selection_archive_digest": "sha256:f45f56a8414e147bb49af503f4887df8a37cd87cbc00c415fbf5a4f831cba9f5",
+  "selected_records": 49,
+  "jurisdiction_count": 36,
+  "outcomes": {
+    "retrieval_or_verification_failed": 12,
+    "downloaded_with_text": 31,
+    "empty_source_listing": 2,
+    "partial": 4
+  },
+  "records_with_verified_pdf": 35,
+  "unique_verified_pdfs": 35,
+  "unique_extracted_texts": 35,
+  "jurisdictions": {
+    "Andaman and Nicobar Islands": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Andhra Pradesh": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Arunachal Pradesh": {
+      "downloaded_with_text": 3
+    },
+    "Assam": {
+      "downloaded_with_text": 1
+    },
+    "Bihar": {
+      "retrieval_or_verification_failed": 3
+    },
+    "Chandigarh": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Chhattisgarh": {
+      "empty_source_listing": 1
+    },
+    "Dadra and Nagar Haveli and Daman and Diu": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Delhi": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Goa": {
+      "downloaded_with_text": 1
+    },
+    "Gujarat": {
+      "downloaded_with_text": 1
+    },
+    "Haryana": {
+      "partial": 1
+    },
+    "Himachal Pradesh": {
+      "downloaded_with_text": 1
+    },
+    "Jammu and Kashmir": {
+      "downloaded_with_text": 2
+    },
+    "Jharkhand": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Karnataka": {
+      "partial": 1
+    },
+    "Kerala": {
+      "partial": 1
+    },
+    "Ladakh": {
+      "downloaded_with_text": 1
+    },
+    "Lakshadweep": {
+      "empty_source_listing": 1
+    },
+    "Madhya Pradesh": {
+      "downloaded_with_text": 1
+    },
+    "Maharashtra": {
+      "downloaded_with_text": 1
+    },
+    "Manipur": {
+      "downloaded_with_text": 1
+    },
+    "Meghalaya": {
+      "downloaded_with_text": 2
+    },
+    "Mizoram": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Nagaland": {
+      "downloaded_with_text": 2
+    },
+    "Odisha": {
+      "partial": 1
+    },
+    "Puducherry": {
+      "downloaded_with_text": 1
+    },
+    "Punjab": {
+      "downloaded_with_text": 1
+    },
+    "Rajasthan": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Sikkim": {
+      "downloaded_with_text": 2
+    },
+    "Tamil Nadu": {
+      "downloaded_with_text": 1
+    },
+    "Telangana": {
+      "downloaded_with_text": 1
+    },
+    "Tripura": {
+      "downloaded_with_text": 2
+    },
+    "Uttar Pradesh": {
+      "retrieval_or_verification_failed": 1
+    },
+    "Uttarakhand": {
+      "downloaded_with_text": 1
+    },
+    "West Bengal": {
+      "downloaded_with_text": 5
+    }
+  },
+  "outcomes_sha256": "12d2430d854758f202199514f97492ef3a6f7f980e4f3ff0fd211741a7adafb0",
+  "batches": [
+    {
+      "part": "1/2",
+      "items_expected": 25,
+      "artifact_id": 16386989698,
+      "archive_digest": "sha256:c06513da9560fd091b646fe4995d42ada1195ad677ed81e21a134d44cac8edee",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514075937/artifacts/16386989698",
+      "document_summary": {
+        "part": "1/2",
+        "inventory_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
+        "attempted_records": 25,
+        "downloaded_records": 17,
+        "cached_records": 0,
+        "partially_downloaded_records": 2,
+        "pdf_failures": 6,
+        "text_failures": 0,
+        "records_with_empty_source_listing": 1,
+        "review_only_pdf_objects": 8,
+        "review_only_pdf_bytes": 167609473,
+        "attachment_checks": {
+          "official_rendition_title_checked": 19
+        },
+        "unique_pdfs_in_cache": 19,
+        "pdf_bytes_in_cache": 40158023,
+        "texts_in_cache": 19,
+        "text_bytes_in_cache": 894796,
+        "missing_selection": []
+      },
+      "outcomes_sha256": "95bf641e8cc4ea73d92051d58ee425617dca48fdb440683388068523bad131f1"
+    },
+    {
+      "part": "2/2",
+      "items_expected": 24,
+      "artifact_id": 16388007917,
+      "archive_digest": "sha256:193ca44b07a2705f6f72ff1959eeda6e3e27b4fa58d988edaa4abe9b6fd9f173",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514075937/artifacts/16388007917",
+      "document_summary": {
+        "part": "2/2",
+        "inventory_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
+        "attempted_records": 24,
+        "downloaded_records": 14,
+        "cached_records": 0,
+        "partially_downloaded_records": 2,
+        "pdf_failures": 8,
+        "text_failures": 0,
+        "records_with_empty_source_listing": 1,
+        "review_only_pdf_objects": 11,
+        "review_only_pdf_bytes": 28968117,
+        "attachment_checks": {
+          "official_rendition_title_checked": 16
+        },
+        "unique_pdfs_in_cache": 16,
+        "pdf_bytes_in_cache": 81809827,
+        "texts_in_cache": 16,
+        "text_bytes_in_cache": 1593307,
+        "missing_selection": []
+      },
+      "outcomes_sha256": "c2a956667863acd6dec5191f4937df1aecba58becfd965e57b779aafc7712740"
+    }
+  ],
+  "notes": "Per-item outcomes distinguish no published original, retrieval or identity verification failure, incomplete capture, partial renditions and incomplete text. The official source dates are catalogue metadata."
+}

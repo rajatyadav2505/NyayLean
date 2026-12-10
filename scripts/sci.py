@@ -79,12 +79,21 @@ class Listing(HTMLParser):
         self.row = self.cell = self.link = None
         self.option = None
         self.text = []
+        self.headings = []
+        self.heading = None
+        self.hidden_content = 0
         self.table_depth = 0
         self.row_depth = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "table":
+        if tag in {"script", "style", "template", "noscript"}:
+            self.hidden_content += 1
+        elif self.hidden_content:
+            return
+        elif tag == "h1":
+            self.heading = []
+        elif tag == "table":
             self.table_depth += 1
         elif tag == "tr" and self.row is None:
             self.row = []
@@ -101,7 +110,14 @@ class Listing(HTMLParser):
             self.embeds.append(attrs.get("src") or attrs.get("data") or "")
 
     def handle_endtag(self, tag):
-        if tag == "a" and self.link is not None:
+        if tag in {"script", "style", "template", "noscript"}:
+            self.hidden_content = max(0, self.hidden_content - 1)
+        elif self.hidden_content:
+            return
+        elif tag == "h1" and self.heading is not None:
+            self.headings.append(clean("".join(self.heading)))
+            self.heading = None
+        elif tag == "a" and self.link is not None:
             self.link["label"] = clean(" ".join(self.link.pop("parts")))
             self.links.append(self.link)
             if self.cell is not None:
@@ -124,7 +140,11 @@ class Listing(HTMLParser):
             self.option = None
 
     def handle_data(self, data):
+        if self.hidden_content:
+            return
         self.text.append(data.strip())
+        if self.heading is not None:
+            self.heading.append(data)
         if self.cell is not None:
             self.cell["parts"].append(data)
         if self.link is not None:
@@ -149,10 +169,10 @@ def record(kind, title, day, case_number, url, source_url):
             "date": day, "case_number": case_number, "url": url, "source_url": source_url}
 
 
-def latest(parser):
+def latest(parser, source=HOME):
     news = {"judgment": [], "order": []}
     for anchor in parser.links:
-        href = urljoin(HOME, anchor["href"])
+        href = urljoin(source, anchor["href"])
         match = UPLOAD.search(anchor["label"])
         if match is None:
             if "/view-pdf/" in href and "Diary Number" in anchor["label"]:
@@ -164,12 +184,51 @@ def latest(parser):
         day = datetime.strptime(date, "%d-%b-%Y").date().isoformat()
         if not sci_url(href) or params["diary_no"] != [diary + year] or params["order_date"] != [day]:
             raise ValueError("Viewer disagrees with listing: " + href)
-        row = record(kind, title, day, case_number, href, HOME)
+        row = record(kind, title, day, case_number, href, source)
         row["uploaded_on"] = uploaded.strip()
         news[kind].append(row)
-    if not all(news.values()):
-        raise ValueError("One or both latest panels are empty")
     return news
+
+
+def latest_sources(fetch=read_url):
+    """Refresh each panel independently, including SCI's explicit no-document result."""
+    feeds = {"judgment": HOME + "latest-judgements/", "order": HOME + "latest-orders/"}
+    try:
+        home_url, body = fetch(HOME, 16_000_000)
+    except OSError as error:
+        print(f"SCI homepage unavailable; checking dedicated latest listings ({error})", flush=True)
+        rows = {kind: [] for kind in feeds}
+        home_url = HOME
+    else:
+        rows = latest(parse_page(body), home_url)
+        print(f"SCI homepage: {len(rows['judgment'])} judgment links, {len(rows['order'])} order links", flush=True)
+    provenance = {}
+    for kind, fallback in feeds.items():
+        source, status = home_url, "records"
+        if not rows[kind]:
+            source, body = fetch(fallback, 16_000_000)
+            page = parse_page(body)
+            rows[kind] = latest(page, source)[kind]
+            if not rows[kind]:
+                heading = r"Latest\s+Judg(?:e)?ments?" if kind == "judgment" else r"Latest\s+Orders?"
+                on_listing = any(re.fullmatch(heading, title, re.I) for title in page.headings)
+                explicit_empty = any(re.fullmatch(r"No\s+(?:documents?|records?)\s+found[.!]?", fragment, re.I)
+                                     for fragment in page.text)
+                if not on_listing or not explicit_empty:
+                    raise ValueError(f"Unrecognized {kind} listing at {source}: {page.headings!r}, {len(page.links)} links")
+                status = "court_reported_no_documents"
+        documents = {}
+        for row in rows[kind]:
+            old = documents.setdefault(row["id"], row)
+            if old["url"] != row["url"]:
+                raise ValueError("Distinct official URLs for " + row["id"])
+            if old is not row and old["uploaded_on"] != row["uploaded_on"]:
+                old.setdefault("additional_upload_times", []).append(row["uploaded_on"])
+        provenance[kind] = dict(source_url=source, status=status, listing_rows=len(rows[kind]),
+                                document_links=len(documents))
+        print(f"SCI {kind}: {source} — {status}, {len(documents)} distinct document links", flush=True)
+        rows[kind] = list(documents.values())
+    return rows, provenance
 
 
 def landmark_rows(parser, page, year):
@@ -213,7 +272,7 @@ def index(out):
     initial = parse_page(read_url(LANDMARKS, 32_000_000)[1])
     if not initial.years:
         raise ValueError("Cannot determine the SCI year selector")
-    rows = latest(parse_page(read_url(HOME, 16_000_000)[1]))
+    rows, feed_sources = latest_sources()
     prior = {entry_key(r): r["id"] for r in (
         json.loads(line) for line in (DATA / "landmarks.jsonl").read_text().splitlines())}
     pdf_map = DATA / "pdf_sources.json"
@@ -261,7 +320,8 @@ def index(out):
                 json.dumps(row, ensure_ascii=False) + "\n" for row in entries), encoding="utf-8")
         coverage = {"retrieved_at": datetime.now(timezone.utc).isoformat(), "landmark_year_counts": counts,
                     "counts": {kind: len(entries) for kind, entries in rows.items()},
-                    "latest_scope": "Listings on the SCI homepage at retrieval"}
+                    "latest_scope": "Official latest listings at retrieval; see the per-feed URL and source status.",
+                    "latest_sources": feed_sources}
         (stage / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n", encoding="utf-8")
         stage.rename(out)
 

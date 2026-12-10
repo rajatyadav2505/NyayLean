@@ -57,7 +57,9 @@ def restore(archive, work, source_run):
         raise ValueError("Choose a fresh import directory")
     source = archive / "india-code"
     report = json.loads((source / "coverage.json").read_text())
-    if report["scope"] != "all" or report["state_sample_size"] != 0:
+    # The inaugural full-crawl schema predates the sampling option.
+    sample_size = report.get("state_sample_size", 0 if "state_ut_records" in report else None)
+    if report["scope"] != "all" or sample_size != 0:
         raise ValueError("Source is not a complete national enumeration")
     def load(name):
         return [json.loads(l) for l in (source / name).read_text().splitlines()]
@@ -68,8 +70,10 @@ def restore(archive, work, source_run):
         raise ValueError("Artifact roster and coverage disagree")
     state_records = load("state_acts.jsonl")
     central_records = load("central_acts.jsonl")
-    if (len(state_records) != report["state_ut_act_records"] or
-            len(state_records) != report["state_ut_reported_membership"] or
+    state_membership = sum(c["reported_records"] for c in collections.values() if c["title"].upper() != "CENTRAL")
+    state_count = report["state_ut_records"] if "state_ut_records" in report else report["state_ut_act_records"]
+    if (len(state_records) != state_count or len(state_records) != state_membership or
+            state_membership != report.get("state_ut_reported_membership", state_membership) or
             len(central_records) != report["central_records"]):
         raise ValueError("Artifact aggregate record counts disagree")
     by_jurisdiction = {}

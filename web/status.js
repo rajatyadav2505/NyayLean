@@ -42,6 +42,9 @@ function sourceLink(source) {
 function entryHash(id) {
   return "#entry/" + encodeURIComponent(id);
 }
+function modelDate(value) {
+  return String(value).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+}
 function readRoute() {
   const [path, query] = location.hash.slice(1).split("?");
   const params = new URLSearchParams(query);
@@ -87,6 +90,18 @@ function finding(entry, expand) {
       history.append(make("dt", when), make("dd", event));
     }
     body.append(make("h3", "Legal history"), history);
+  }
+  if (entry.evidenceChecks?.length) {
+    body.append(make("h3", "Lean evidence checks"));
+    const checks = make("dl", undefined, "status-timeline");
+    for (const check of entry.evidenceChecks) {
+      const detail = make("dd");
+      detail.append(make("strong", check.result), make("p",
+        check.input + " · Source observation " + modelDate(check.sourceDate)
+        + (check.effectDate ? " · Effective date " + modelDate(check.effectDate) : "")));
+      checks.append(make("dt", check.point + " · " + modelDate(check.asOf)), detail);
+    }
+    body.append(checks, localLink("Read the Lean classifier", "../NyayLean/Issues.lean"));
   }
   body.append(make("h3", "Sources"), sources);
   const links = make("div", undefined, "status-links");

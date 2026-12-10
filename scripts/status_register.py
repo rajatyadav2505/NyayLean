@@ -14,7 +14,7 @@ SCHEDULE = "https://www.indiacode.nic.in/bitstream/123456789/19719/1/A202337.pdf
 DIRECTORY = "https://www.legislative.gov.in/static/uploads/2026/03/91680c7f82e4613a3ff0426aaab15d9b.pdf"
 
 
-def status_register(findings):
+def status_register(findings, observations=None):
     historical = outdated_entries()
     by_id = {entry["id"]: entry for entry in historical}
     grey = json.loads((ROOT / "data/status/grey_areas.json").read_text(encoding="utf-8"))
@@ -54,5 +54,16 @@ def status_register(findings):
         if not row.get("sources") or any(not s.get("title") or urlsplit(s["url"]).scheme != "https"
                                          or not urlsplit(s["url"]).hostname for s in row["sources"]):
             raise ValueError(f"Missing authority in {row['id']}")
+    if observations is not None:
+        if not isinstance(observations, list) or not observations:
+            raise ValueError("Lean returned no issue observations")
+        lookup = {row["id"]: row for row in entries}
+        points = set()
+        for observation in observations:
+            key = observation["entryId"], observation["point"]
+            if key[0] not in lookup or key in points or not observation["result"]:
+                raise ValueError(f"Invalid Lean issue observation: {key}")
+            points.add(key)
+            lookup[key[0]].setdefault("evidenceChecks", []).append(observation)
     return {"coverage": {"asOf": REVIEWED_ON, "repealDirectoryRows": 1724,
                          "spentDirectoryRows": 14}, "entries": entries}

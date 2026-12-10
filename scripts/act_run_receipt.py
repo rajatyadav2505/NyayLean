@@ -12,6 +12,8 @@ FIELDS = ("attempted_records", "downloaded_records", "cached_records", "partiall
           "pdf_failures", "text_failures", "unique_pdfs_in_cache", "texts_in_cache", "pdf_bytes_in_cache",
           "text_bytes_in_cache", "records_with_empty_source_listing", "review_only_pdf_objects", "review_only_pdf_bytes")
 
+FAILED_ID = re.compile(r"^\S+\s+([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}): ")
+
 
 def checked_summary(summary):
     if not summary:
@@ -49,6 +51,12 @@ def manifest(observations, inventory):
                   "job_conclusion": job.get("conclusion"), "summary": summary}
         if index:
             record["shard"] = index
+            if summary:
+                expected_ids = {json.loads(line)["id"] for line in inventory.splitlines()[index-1::12]}
+                failed = set(job["zero_verified_pdf_item_ids"])
+                if not failed <= expected_ids or len(failed) != summary["pdf_failures"]:
+                    raise ValueError("Per-Act failures do not match the shard summary")
+                record["zero_verified_pdf_item_ids"] = sorted(failed)
         if a := by_name.get(name):
             ref = a["workflow_run"]
             if (ref["id"] != run or ref["head_branch"] != "main" or not re.fullmatch("[0-9a-f]{40}", ref["head_sha"])
@@ -95,6 +103,7 @@ def from_github(run):
         row = {k: job[k] for k in ("id", "name", "conclusion")}
         if job["conclusion"] != "skipped" and (job["name"].startswith("Central Acts") or job["name"] == "documents"):
             lines = api(f"jobs/{job['id']}/logs", raw=True).splitlines()
+            row["zero_verified_pdf_item_ids"] = sorted({match[1] for line in lines if (match := FAILED_ID.match(line))})
             for line in lines:
                 content = line.partition(" ")[2].strip()
                 if content.startswith('{"') and '"attempted_records"' in content:

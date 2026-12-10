@@ -15,7 +15,7 @@ The selection contains the English BNSS (Act 46 of 2023), BSA (Act 47 of 2023) a
 | Verification value | Meaning |
 | --- | --- |
 | `publisher_checksum` | The downloaded bytes matched the byte count and checksum published for the source bitstream. |
-| `official_rendition_title_checked` | The official PDF differs from portal size/checksum metadata. Its own opening pages supply identifying evidence. English editions use the title and numbered enactment. Historical printed variants also require the full enactment date. Hindi headings use the numbered enactment, full date and any available Hindi title. Receipts preserve the matched page and method. Pinned English consolidations also require their specified version date. |
+| `official_rendition_title_checked` | The official PDF differs from portal size/checksum metadata. Its own opening pages supply identifying evidence. English editions require a complete heading beside the numbered enactment. Reviewed Central spelling exceptions also require the full enactment date. Hindi editions require a complete independently supplied Hindi title, the numbered enactment, and the full date where catalogued. State and Union Territory records cannot reuse Central title exceptions. Receipts preserve the matched page and method. Pinned English consolidations also require their specified version date. |
 | `official_gazette_title_checked` | The alternative original enactment was read from an identified Gazette or ministry URL and its Act title, number and year were confirmed. The receipt carries the edition label and unsuccessful routes. |
 | `pdf_structure` | A PDF passed basic structure and transport checks at a source which supplied no checksum. |
 
@@ -34,3 +34,13 @@ To resume from a previous workflow artifact, unpack the shard to its own directo
 The GitHub **Acquire official source documents** workflow verifies the selected editions and can process the entire Central collection as twelve reproducible shards. Enable `full` when starting it manually. Each shard uploads its cache and summary as a separate artifact.
 
 The [retained run receipts](runs/) record the inventory denominator, Act-level outcomes, PDF and text totals, source commit, job links, artifact digests and expiry dates. They can be regenerated with `python3 scripts/act_run_receipt.py RUN_ID` using a GitHub CLI session that can read the workflow logs. A partial Act has at least one verified attachment and at least one unresolved attachment. The report keeps Acts without a verified PDF separate from Acts for which the job produced no summary.
+
+## Publisher-original files
+
+The [three-file pilot](runs/48511682334.json) recovered the Hindi India Code ORIGINAL editions of the Indian Easements Act, the Arms Act and the Bengal Bonded Warehouse Association Act. Each full file matched the current government byte count and MD5 and the pinned mirror file's SHA-256.
+
+The separate national original-file collector checks a fixed revision of a public mirror against the live ORIGINAL attachment list of each Central Act. It recomputes SHA-256 for each verified PDF. LFS files must match the mirror's pinned SHA-256. Ordinary Git files must match the pinned Git blob ID using the canonical blob header and exact payload. Both routes must match the official filename, byte count and MD5. Missing mirror candidates, checksum disagreements, government listing errors and text-extraction failures are recorded separately. The mirror's presence alone establishes neither the Act's legal status nor its current consolidated text.
+
+```sh
+python3 scripts/act_mirror_corpus.py ~/NyayLean-data/originals-part-01 --central-shard 1/12 --extract-text
+```

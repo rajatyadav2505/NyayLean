@@ -1,0 +1,84 @@
+name: Publish Central Act comparison receipts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/central-act-receipts.yml'
+      - 'scripts/central_act_receipts.py'
+  workflow_run:
+    workflows: [Acquire official source documents]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: central-act-receipts-48506179840-48509563181
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        (github.event.workflow_run.id == 48506179840 || github.event.workflow_run.id == 48509563181)))
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the available Central Act archives from both source runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/central_act_receipts.py --output "$RUNNER_TEMP/status"
+      - name: Publish the immutable comparison receipt and update its latest pointer
+        shell: bash
+        run: |
+          set -euo pipefail
+          audit="$RUNNER_TEMP/status"
+          digest=$(jq -er '.receipt_sha256 | select(test("^[0-9a-f]{64}$"))' "$audit/coverage.json")
+          ledger=$(jq -er '.outcomes_sha256 | select(test("^[0-9a-f]{64}$"))' "$audit/coverage.json")
+          (cd "$audit" && echo "$ledger  outcomes.jsonl" | sha256sum -c -)
+          base="central-act-texts/comparisons/48506179840-48509563181"
+          dest="$base/$digest"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for retry in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin refs/heads/source-snapshots
+            git switch --detach -f FETCH_HEAD
+            if [[ -d "$dest" ]]; then
+              cmp "$audit/coverage.json" "$dest/coverage.json"
+              cmp "$audit/outcomes.jsonl" "$dest/outcomes.jsonl"
+            else
+              mkdir -p "$dest"
+              cp "$audit/coverage.json" "$audit/outcomes.jsonl" "$dest/"
+            fi
+            promote=true
+            if [[ -f "$base/latest.json" ]]; then
+              previous=$(jq -er '.receipt_sha256 | select(test("^[0-9a-f]{64}$"))' "$base/latest.json")
+              # Require the previous artifact identities, even when the new count is equal.
+              # When the artifacts are identical, retain every previously observed completion.
+              promote=$(jq -ers '
+                def artifacts: [.runs[].shards[] | select(.status == "reconciled") | .artifact_id] | unique;
+                def completed: [.runs[] | select(.source_status == "completed") | .run] | unique;
+                (.[0] | artifacts) as $old | (.[1] | artifacts) as $new |
+                (($old - $new) == [] and
+                 ($new != $old or ((.[0] | completed) - (.[1] | completed)) == [])) | tostring
+              ' "$base/$previous/coverage.json" "$audit/coverage.json")
+            fi
+            if [[ "$promote" == true ]]; then
+              jq -n --arg digest "$digest" '{receipt_sha256:$digest,
+                coverage:($digest + "/coverage.json"), outcomes:($digest + "/outcomes.jsonl")}' > "$base/latest.json"
+            fi
+            git add -- "$dest/coverage.json" "$dest/outcomes.jsonl" "$base/latest.json"
+            if git diff --cached --quiet; then break; fi
+            git commit -m "Record audited Central Act comparison $digest"
+            if git push origin HEAD:refs/heads/source-snapshots; then break; fi
+            if [[ "$retry" == 5 ]]; then exit 1; fi
+            sleep $((3 * retry))
+          done
+          url="https://github.com/$GITHUB_REPOSITORY/tree/source-snapshots"
+          echo "[Audited receipt]($url/$dest) · [Latest comparison]($url/$base/latest.json)" >> "$GITHUB_STEP_SUMMARY"

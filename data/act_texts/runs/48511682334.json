@@ -1,0 +1,66 @@
+{
+  "run_id": 48511682334,
+  "run_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682334",
+  "commit": "df94eab39bc7369632dc1f9203e65498fc795a8c",
+  "mirror_commit": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+  "attempted": 3,
+  "verified": 3,
+  "pdf_bytes": 1313355,
+  "artifact": {
+    "name": "verified-original-hindi-acts",
+    "id": 16386626055,
+    "zip_sha256": "571ffb653133a9332f888611eab7392a334113ad07ca78767c630a5ae35cc5f2",
+    "zip_bytes": 1206550,
+    "expires_at": "2027-03-10T09:09:47Z"
+  },
+  "items": [
+    {
+      "title_as_catalogued": "The Indian Easements Act, 1882",
+      "canonical_act": "https://indiacode.gov.in/items/b020b170-1f08-440a-828f-8559cdc5f062",
+      "canonical_attachment": "https://indiacode.gov.in/server/api/core/bitstreams/d744a5c3-d15e-471f-9ba8-6ad9ebd427ef/content",
+      "official_filename": "H1882-05.pdf",
+      "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+      "bytes": 514275,
+      "official_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "b8495f15e7c35ff785c52b1b7c576567"
+      },
+      "observed_sha256": "ccddd2cfbd8390bccc42607ade03dafbd84d8e967fd49ba7b3de0429fe1efed4",
+      "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/central/hindi/1882/05_The_Indian_Easements_Act__1882/H1882-05.pdf",
+      "mirror_commit": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+      "retrieved_at": "2026-12-10T09:09:56+00:00"
+    },
+    {
+      "title_as_catalogued": "The Arms Act, 1959",
+      "canonical_act": "https://indiacode.gov.in/items/78a46eb4-21bf-49ee-bd08-6b8e8655631c",
+      "canonical_attachment": "https://indiacode.gov.in/server/api/core/bitstreams/22e8eff1-3118-4d19-a9ff-f0af98507979/content",
+      "official_filename": "H1959-54.pdf",
+      "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+      "bytes": 577085,
+      "official_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "52194cc02a3aaa1460b7297b76c8f11c"
+      },
+      "observed_sha256": "707a84b892c0c9a367a35619fd2c24d9cfd1d5fdb0c17b9620f5dfb592c624a5",
+      "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/central/hindi/1959/54_The_Arms_Act__1959/H1959-54.pdf",
+      "mirror_commit": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+      "retrieved_at": "2026-12-10T09:10:00+00:00"
+    },
+    {
+      "title_as_catalogued": "The Bengal Bonded Warehouse Association Act, 1854",
+      "canonical_act": "https://indiacode.gov.in/items/2db03509-67eb-4ab3-9fe2-a942b925ea14",
+      "canonical_attachment": "https://indiacode.gov.in/server/api/core/bitstreams/b4546ad2-fc43-4b16-902c-1eb78e14b0ef/content",
+      "official_filename": "H1854-05.pdf",
+      "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+      "bytes": 221995,
+      "official_checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "e4459ce8098b2e7c84d74d57c34ddb7d"
+      },
+      "observed_sha256": "53c8641a4b730a18856787eeeec1568ef2fa58aef6401725e8fd3de3fb478506",
+      "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/central/hindi/1854/05_The_Bengal_Bonded_Warehouse_Association_Act__1854/H1854-05.pdf",
+      "mirror_commit": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+      "retrieved_at": "2026-12-10T09:10:03+00:00"
+    }
+  ]
+}

@@ -15,7 +15,8 @@ class NationalOriginalReceipt(unittest.TestCase):
         uid = "00000000-0000-4000-8000-000000000001"
         source = json.dumps({"id": uid}).encode() + b"\n"
         doc = {"bitstream": uid, "status": "publisher_original_verified", "bytes": 40, "publisher_md5": "e"*32,
-               "sha256": "b"*64, "text_sha256": "a"*64, "mirror_path": "central/hindi/1901/file.pdf"}
+               "sha256": "b"*64, "text_sha256": "a"*64, "filename": "file.pdf",
+               "mirror_object": {"lfs_sha256": "b"*64}, "mirror_path": "central/hindi/1901/file.pdf"}
         ledger = (json.dumps({"item": uid, "source_error": None, "listed": [doc]}) + "\n").encode()
         summary = {"part": "1/12", "attempted_acts": 1, "inventory_sha256": hashlib.sha256(source).hexdigest(),
                    "ledger_sha256": hashlib.sha256(ledger).hexdigest(), "all_originals_verified": 1,

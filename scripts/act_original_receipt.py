@@ -5,7 +5,7 @@ from collections import Counter
 import gzip
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 from uuid import UUID
@@ -79,6 +79,12 @@ def assemble(run, jobs, artifacts, inventory_bytes):
                 if not (re.fullmatch("[0-9a-f]{64}", sha) and re.fullmatch("[0-9a-f]{32}", doc["publisher_md5"])
                         and doc["bytes"] > 0 and hashes.get(sha, doc["bytes"]) == doc["bytes"]):
                     raise ValueError("Invalid verified PDF digest or count")
+                obj, path = doc["mirror_object"], PurePosixPath(doc["mirror_path"])
+                if (path.parts[:1] != ("central",) or ".." in path.parts
+                        or path.name.casefold() != doc["filename"].casefold()
+                        or not (obj == {"lfs_sha256": sha} or
+                                set(obj) == {"git_blob_sha1"} and re.fullmatch("[0-9a-f]{40}", obj["git_blob_sha1"]))):
+                    raise ValueError("Invalid pinned mirror identity in a verified receipt")
                 hashes[sha] = doc["bytes"]
                 if "text_sha256" in doc:
                     if not re.fullmatch("[a-f0-9]{64}", doc["text_sha256"]):

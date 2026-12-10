@@ -2,6 +2,10 @@ name: Repair transient Central Act source listings
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/act_texts/runs/48513121614.originals.jsonl'
   workflow_run:
     workflows: ["Verify Central Act originals by shard"]
     types: [completed]
@@ -18,7 +22,7 @@ concurrency:
 jobs:
   repair:
     if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      ((github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.id == 48513121614 &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest

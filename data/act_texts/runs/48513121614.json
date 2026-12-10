@@ -1,0 +1,399 @@
+{
+  "run_id": 48513121614,
+  "run_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614",
+  "commit": "d4384f12080bc35b43d660b79a84af668da4ad59",
+  "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+  "coverage": {
+    "inventory_acts": 848,
+    "reported_acts": 848,
+    "unreported_acts": 0,
+    "all_originals_verified": 170,
+    "some_originals_verified": 379,
+    "no_original_verified": 298,
+    "source_errors": 1,
+    "acts_with_verified_original": 549,
+    "distinct_verified_pdfs": 667,
+    "distinct_verified_pdf_bytes": 458843975,
+    "distinct_pdfs_with_native_text": 667,
+    "attachment_outcomes": {
+      "publisher_original_verified": 673,
+      "no_mirror_candidate": 857
+    }
+  },
+  "ledger_sha256": "6bc0e058a3c1e23b2978f1a47820be22d0ae3cb05a8684f7a5f19fe325be443b",
+  "interpretation": "Original status means the downloaded bytes matched the government's ORIGINAL attachment size and MD5 and the pinned public mirror object's Git LFS SHA-256 or ordinary Git blob SHA-1. Each PDF also carries an independently computed SHA-256. Match receipts establish edition identity. Read the corresponding source and provisions to assess legal effect.",
+  "shards": [
+    {
+      "part": "1/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169864",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16386338001",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "a4f718353f29c88a96f14304efeb4d467d448a77647f658c635092f6fba80f98",
+      "summary": {
+        "all_originals_verified": 16,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 69,
+          "publisher_original_verified": 62
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 62,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "e5d814630126f6555f730df6824e6df6fb0adc0429e657b2f22e444825eca63e",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 21,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "1/12",
+        "pdf_bytes_in_shard": 39087013,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 34,
+        "source_errors": 0,
+        "text_bytes_in_shard": 5151971,
+        "text_errors": 0,
+        "texts_in_shard": 62
+      }
+    },
+    {
+      "part": "2/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169456",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16387806422",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "cb975cd157cb5c5c07307cc1f208e1f5bfa2495355e1414332bc912716ea368b",
+      "summary": {
+        "all_originals_verified": 9,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 78,
+          "publisher_original_verified": 53
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 53,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "253a250ae2459fb9219927b172d02f1dd46142fe9f2f27401b6f978c2f24ad9b",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 26,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "2/12",
+        "pdf_bytes_in_shard": 48325431,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 36,
+        "source_errors": 0,
+        "text_bytes_in_shard": 4531427,
+        "text_errors": 0,
+        "texts_in_shard": 53
+      }
+    },
+    {
+      "part": "3/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036170276",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16386808030",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "6e903058ecfa84d1fe06215a1728688c5f16fa04f7063a6f578b02f64c10439b",
+      "summary": {
+        "all_originals_verified": 13,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 72,
+          "publisher_original_verified": 56
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 56,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "3e21a64044136a6732b3a9f994471c18bae25dbc4e39ceb2b8ee6f3f005a668f",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 26,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "3/12",
+        "pdf_bytes_in_shard": 28581828,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 32,
+        "source_errors": 0,
+        "text_bytes_in_shard": 4152918,
+        "text_errors": 0,
+        "texts_in_shard": 56
+      }
+    },
+    {
+      "part": "4/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169949",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16387882142",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "2a9f75d089eff100e9c2ed1f9a0a349ff91bc2af8ed69ac21da77a1998c16d6d",
+      "summary": {
+        "all_originals_verified": 16,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 71,
+          "publisher_original_verified": 58
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 58,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "8891eba3ae2f131093e2dc56faf4f7d3c7ebd6199113b360b1c81eea5fb1b960",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 26,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "4/12",
+        "pdf_bytes_in_shard": 25988567,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 29,
+        "source_errors": 0,
+        "text_bytes_in_shard": 4107364,
+        "text_errors": 0,
+        "texts_in_shard": 58
+      }
+    },
+    {
+      "part": "5/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169866",
+      "job_conclusion": "failure",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16387088692",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "d205970262199329b7e2b706c7e278f3f0502f31d655b289b1b715af3e907e69",
+      "summary": {
+        "all_originals_verified": 13,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 65,
+          "publisher_original_verified": 54
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 54,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "988aa783dc8c18ad36c77bda577da3b62655146b43412e32b89fb6b7978321ca",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 22,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "5/12",
+        "pdf_bytes_in_shard": 39870951,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 35,
+        "source_errors": 1,
+        "text_bytes_in_shard": 5222556,
+        "text_errors": 0,
+        "texts_in_shard": 54
+      }
+    },
+    {
+      "part": "6/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036170153",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16386793173",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "444bd0946ee576b169cb080cb27740c6fb23871b8e2c3fd443089d7763cd22bd",
+      "summary": {
+        "all_originals_verified": 15,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 69,
+          "publisher_original_verified": 57
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 57,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "c154b5e5fad74479ec7fde9112035d25153587a8f676252aac70ba4d63d7d01a",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 27,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "6/12",
+        "pdf_bytes_in_shard": 28282310,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 29,
+        "source_errors": 0,
+        "text_bytes_in_shard": 5859910,
+        "text_errors": 0,
+        "texts_in_shard": 57
+      }
+    },
+    {
+      "part": "7/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036170342",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16387319350",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "e488f02a80fc5fc1eddaeed2331826e2e392d1f18972e8ccfae98da13fd0aaf6",
+      "summary": {
+        "all_originals_verified": 15,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 72,
+          "publisher_original_verified": 61
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 61,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "041a0cbb3b7fdea330406dae2ee85ad776b0ac2d1040e7a6da46fb6a2f8c13cd",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 19,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "7/12",
+        "pdf_bytes_in_shard": 25864694,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 37,
+        "source_errors": 0,
+        "text_bytes_in_shard": 5587019,
+        "text_errors": 0,
+        "texts_in_shard": 61
+      }
+    },
+    {
+      "part": "8/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169872",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16389155452",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "29970907c7a4df1daf06d1c52f0a011f806460deba794055cd151fc894a5ec6c",
+      "summary": {
+        "all_originals_verified": 17,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 69,
+          "publisher_original_verified": 59
+        },
+        "attempted_acts": 71,
+        "distinct_pdfs_in_shard": 59,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "105841f0831140254b6480eae0ff505b835cec2cdc87b7d4a7b8d3aa3f9f9c7f",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 23,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "8/12",
+        "pdf_bytes_in_shard": 80385669,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 31,
+        "source_errors": 0,
+        "text_bytes_in_shard": 4082378,
+        "text_errors": 0,
+        "texts_in_shard": 59
+      }
+    },
+    {
+      "part": "9/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169776",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16387838461",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "a2ee162368d67f393537064e44e6f22e7019f6fce38e3b0c390285433212bca3",
+      "summary": {
+        "all_originals_verified": 10,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 80,
+          "publisher_original_verified": 48
+        },
+        "attempted_acts": 70,
+        "distinct_pdfs_in_shard": 48,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "e1bf7a145c0660f9d241ebef81616b5bc19b9384184e335fb124efbe5d044903",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 30,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "9/12",
+        "pdf_bytes_in_shard": 31028816,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 30,
+        "source_errors": 0,
+        "text_bytes_in_shard": 4593483,
+        "text_errors": 0,
+        "texts_in_shard": 48
+      }
+    },
+    {
+      "part": "10/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036170098",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16388143123",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "8611eca1e4149cc6a02fb5d5cc7f591fbe371b0ba38c9298f765e903bc111e10",
+      "summary": {
+        "all_originals_verified": 15,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 69,
+          "publisher_original_verified": 61
+        },
+        "attempted_acts": 70,
+        "distinct_pdfs_in_shard": 61,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "d46100f1c6943b40efa373060a572f6dfeb32df29bf2a593c3b1f2e43332596f",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 20,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "10/12",
+        "pdf_bytes_in_shard": 33303015,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 35,
+        "source_errors": 0,
+        "text_bytes_in_shard": 5815846,
+        "text_errors": 0,
+        "texts_in_shard": 61
+      }
+    },
+    {
+      "part": "11/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036169929",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16389001155",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "81cf874d68dba94a34ef144433352a3b1433bdeb019251b633a6b26b610a03e3",
+      "summary": {
+        "all_originals_verified": 15,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 74,
+          "publisher_original_verified": 53
+        },
+        "attempted_acts": 70,
+        "distinct_pdfs_in_shard": 53,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "f66f110c4a4fb69841752c96c79c10f98c1efc4e3933e1d366a2fdc9ef004ce4",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 30,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "11/12",
+        "pdf_bytes_in_shard": 31409564,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 25,
+        "source_errors": 0,
+        "text_bytes_in_shard": 3723694,
+        "text_errors": 0,
+        "texts_in_shard": 53
+      }
+    },
+    {
+      "part": "12/12",
+      "job_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/job/149036170059",
+      "job_conclusion": "success",
+      "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513121614/artifacts/16387369755",
+      "artifact_expires_at": "2027-03-10T09:18:08Z",
+      "artifact_zip_sha256": "9a29e1939fb09cf794b63a7a53d206e161dd8c1ecb43d5db34a083e059473433",
+      "summary": {
+        "all_originals_verified": 16,
+        "attachment_outcomes": {
+          "no_mirror_candidate": 69,
+          "publisher_original_verified": 51
+        },
+        "attempted_acts": 70,
+        "distinct_pdfs_in_shard": 51,
+        "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+        "ledger_sha256": "71907d2c971efd73d45dfc5fffc45b9fe60bcddfb4a52ccf11df72ff8dc5dfb5",
+        "mirror_repo": "judicialmind/india-acts",
+        "mirror_revision": "e49e267b01ad38eda9e5fbb5b58e8504d5d2572a",
+        "no_original_verified": 28,
+        "ordinary_git_blob_pdf_paths": 56,
+        "part": "12/12",
+        "pdf_bytes_in_shard": 49085504,
+        "pinned_mirror_pdf_paths": 1593,
+        "some_originals_verified": 26,
+        "source_errors": 0,
+        "text_bytes_in_shard": 3924571,
+        "text_errors": 0,
+        "texts_in_shard": 51
+      }
+    }
+  ]
+}

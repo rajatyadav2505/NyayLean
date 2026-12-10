@@ -28,6 +28,18 @@ def source_receipts(run, inventory):
     if (info["id"] != run or info["head_repository"]["full_name"] != REPO or info["head_branch"] != "main"
             or info["path"] != ".github/workflows/verify-original-corpus.yml" or info["status"] != "completed"):
         raise ValueError("Expected a completed official original-corpus run on main")
+    saved = ROOT / "data/act_texts/runs"
+    summary_file, ledger_file = saved / f"{run}.json", saved / f"{run}.originals.jsonl"
+    if summary_file.is_file() or ledger_file.is_file():
+        summary, ledger = json.loads(summary_file.read_bytes()), ledger_file.read_bytes()
+        rows = [json.loads(line) for line in ledger.splitlines()]
+        current_ids = [json.loads(line)["id"] for line in inventory.splitlines()]
+        if (summary["run_id"] != run or summary["commit"] != info["head_sha"]
+                or summary["inventory_sha256"] != hashlib.sha256(inventory).hexdigest()
+                or summary["ledger_sha256"] != hashlib.sha256(ledger).hexdigest()
+                or [row["item"] for row in rows] != current_ids or summary["coverage"]["unreported_acts"]):
+            raise ValueError("Published evidence differs from the completed source run or inventory")
+        return summary, rows
     jobs = json.loads(api(f"runs/{run}/jobs?per_page=100"))["jobs"]
     artifacts = json.loads(api(f"runs/{run}/artifacts?per_page=100"))["artifacts"]
     parsed = [normalized_job(job, api(f"jobs/{job['id']}/logs")) for job in jobs if job["conclusion"] != "skipped"]

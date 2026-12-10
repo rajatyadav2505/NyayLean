@@ -1,0 +1,2 @@
+# Universal wheel published at https://pypi.org/project/pypdf/6.10.2/#files
+pypdf==6.10.2 --hash=sha256:aa53be9826655b51c96741e5d7983ca224d898ac0a77896e64636810517624aa

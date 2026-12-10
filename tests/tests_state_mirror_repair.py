@@ -105,3 +105,17 @@ class StateMirrorTests(unittest.TestCase):
             out=repair.recover(src,dict(pdf_status="retrieval_or_verification_failed",pdfs=[]),Path(tmp),{},None,lambda _:io.BytesIO(data),None,date_scoped=True)
         self.assertEqual(out["mirror_years_checked"],["2022","2025"])
         self.assertEqual(out["members"][0]["status"],"publisher_original_verified")
+
+    def test_python_native_extraction_preserves_page_breaks_hash_and_blank_list(self):
+        import sys
+        from types import SimpleNamespace
+        fake=SimpleNamespace(__version__="fixture",PdfReader=lambda _:SimpleNamespace(
+            pages=[SimpleNamespace(extract_text=lambda:"Act"),SimpleNamespace(extract_text=lambda:"")]))
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, {"pypdf":fake}):
+            folder=Path(tmp); sha="a"*64
+            repair.extract_native(folder,sha,None)
+            text=(folder/'text'/(sha+'.txt')).read_bytes()
+            info=json.loads((folder/'text'/(sha+'.json')).read_bytes())
+            self.assertEqual(text,b"Act\f\f")
+            self.assertEqual(info["text_sha256"],hashlib.sha256(text).hexdigest())
+            self.assertEqual(info["pages_without_text"],[2])

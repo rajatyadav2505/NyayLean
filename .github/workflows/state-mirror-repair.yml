@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   repair:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
@@ -54,13 +54,22 @@ jobs:
             git fetch --no-tags --filter=blob:none --depth=1 origin refs/heads/source-snapshots
             git switch --detach -f FETCH_HEAD
           done
-      - name: Install native PDF text extraction
+      - name: Prepare PDF text extraction
         run: |
-          if ! command -v pdftotext >/dev/null; then
-            sudo apt-get -o Acquire::Retries=3 -qq update
-            sudo apt-get -o Acquire::Retries=3 -qq install -y poppler-utils
+          if command -v pdftotext >/dev/null; then exit 0; fi
+          for attempt in 1 2; do
+            if timeout 120s sudo apt-get -o Acquire::Retries=2 update &&
+               timeout 120s sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends poppler-utils &&
+               command -v pdftotext >/dev/null; then exit 0; fi
+            if [[ "$attempt" == 1 ]]; then sudo apt-get clean || true; fi
+          done
+          if timeout 120s python3 -m pip install --disable-pip-version-check --retries 2 --timeout 20 \
+              --require-hashes --only-binary=:all: --target "$RUNNER_TEMP/state-pdf-python" \
+              -r scripts/state_pdf_fallback.txt; then
+            echo "PYTHONPATH=$RUNNER_TEMP/state-pdf-python" >> "$GITHUB_ENV"
+          else
+            echo "::warning::PDF text extraction backends were unavailable. Original-file verification will proceed, and missing text will be recorded."
           fi
-          pdftotext -v
       - name: Retry only listing errors from the pinned first repair
         id: repair
         run: |

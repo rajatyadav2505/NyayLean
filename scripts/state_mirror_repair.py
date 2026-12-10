@@ -110,6 +110,33 @@ def index_state(jurisdiction, fetch, year=None):
     return index
 
 
+def extract_native(dest, sha, program):
+    if program:
+        extract_pdf_text(dest, sha, program)
+        return
+    try:
+        import pypdf
+    except ImportError as exc:
+        raise ValueError("verified PDF saved; Poppler and pypdf are unavailable for text extraction") from exc
+    try:
+        reader = pypdf.PdfReader(dest / "pdf" / (sha + ".pdf"))
+        pages = [(page.extract_text() or "") for page in reader.pages]
+    except (pypdf.errors.PyPdfError, NotImplementedError, OSError, ValueError) as exc:
+        raise ValueError("pypdf could not extract page text: " + str(exc)) from exc
+    blanks = [i for i, page in enumerate(pages, 1) if not page.strip()]
+    if not pages or len(blanks) == len(pages):
+        raise ValueError("verified PDF saved; no extractable page text")
+    content = ("\f".join(pages) + "\f").encode("utf-8")
+    folder = dest / "text"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / (sha + ".txt")).write_bytes(content)
+    metadata = {"pdf_sha256": sha, "text_sha256": hashlib.sha256(content).hexdigest(), "pages": len(pages),
+                "pages_with_text": len(pages) - len(blanks), "pages_without_text": blanks,
+                "method": "pypdf native page extraction", "version": pypdf.__version__}
+    (folder / (sha + ".json")).write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
+
+
+
 def recover(item, prior, dest, indexes, official, mirror, extractor, date_scoped=False):
     """Only inspect attachments without a previously verified rendition for that ORIGINAL."""
     result = {"item": item["id"], "jurisdiction": item["jurisdiction"], "title": item["title"],
@@ -188,7 +215,7 @@ def recover(item, prior, dest, indexes, official, mirror, extractor, date_scoped
             member.update(status="publisher_original_verified", sha256=sha, mirror=receipt["mirror"],
                           mirror_object=receipt["mirror_object"], verification=receipt["verification"])
             try:
-                extract_pdf_text(dest, sha, extractor)
+                extract_native(dest, sha, extractor)
                 derived = json.loads((dest / "text" / (sha + ".json")).read_bytes())
                 member["text_sha256"] = derived["text_sha256"]
             except ERRORS as exc:
@@ -246,8 +273,6 @@ def main():
     if set(previous) != {r["id"] for r in selected} or len(previous) != len(selected):
         raise ValueError("prior and current item UUIDs differ")
     extractor = shutil.which("pdftotext")
-    if not extractor:
-        parser.error("Poppler pdftotext is required")
     args.output.mkdir(parents=True, exist_ok=True)
     official, mirror = fetcher(build_opener(OfficialRedirect()), 0.7), fetcher(build_opener(MirrorRedirect()), 0.2)
     old_rows, old_proofs, repair_base = {}, [], None
@@ -290,7 +315,9 @@ def main():
         raise ValueError("original recovery proofs do not reconcile")
     (args.output / "original-receipts.jsonl").write_bytes(jsonl(proofs))
     summary = dict(source_run=SOURCE_RUN, source_attempt=1, selection_sha256=SELECTION_SHA, retry_base=repair_base,
-                   retry_items=retried,
+                   retry_items=retried, verified_members_without_extracted_text=sum(
+                       m["status"] == "publisher_original_verified" and not m.get("text_sha256")
+                       for r in rows for m in r["members"]),
                    source_outcomes_sha256=coverage["outcomes_sha256"], mirror_repo=MIRROR_REPO, mirror_commit=MIRROR_REVISION,
                    joined_sha256=hashlib.sha256(content).hexdigest(), original_receipts_sha256=file_hash(args.output / "original-receipts.jsonl"),
                    source_listing_errors=sum(r["repair_status"] == "listing_error" for r in rows), **summaries(rows))

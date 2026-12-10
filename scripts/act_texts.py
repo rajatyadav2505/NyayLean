@@ -368,6 +368,7 @@ def collect_official(row, cache, fetch, refresh, ocr_languages=None, prior_cache
     reviewed = row.get("reviewed_edition", {})
     gazette = row.get("gazette_edition", {})
     identity = {"title": gazette.get("title") or row["title"],
+                "jurisdiction": row.get("jurisdiction", "unspecified"),
                 "act_number": gazette.get("act_number") or row.get("act_number", ""),
                 "year": gazette.get("year") or row.get("act_year", "")}
     if row.get("enactment_date_as_catalogued"):
@@ -408,6 +409,8 @@ def collect_official(row, cache, fetch, refresh, ocr_languages=None, prior_cache
             try:
                 # The legacy source can qualify as a mirror only if its bytes match.
                 allowed_identity = None if url == row.get("legacy_pdf_url") else identity
+                if allowed_identity is not None and metadata.get("filename"):
+                    allowed_identity = {**identity, "official_filename": metadata["filename"]}
                 item = fetch_pdf(url, cache, fetch, refresh, metadata, identity=allowed_identity,
                                  ocr_languages=ocr_languages, prior_cache=prior_cache)
                 documents.append({**item, "original_url": original})

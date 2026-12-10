@@ -1,0 +1,26 @@
+name: Verify original Act files against India Code
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-original-mirror.yml'
+      - 'scripts/act_mirror.py'
+      - 'data/act_texts/mirror_pilot.jsonl'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify three original Hindi files
+        run: python3 scripts/act_mirror.py "$RUNNER_TEMP/verified-originals"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-original-hindi-acts
+          path: ${{ runner.temp }}/verified-originals
+          if-no-files-found: error
+          retention-days: 90

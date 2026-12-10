@@ -53,6 +53,10 @@ class EnactmentIdentity(unittest.TestCase):
         self.assertEqual(result["evidence"]["language"], "hi")
         self.assertTrue(result["evidence"]["title_source"].endswith("/2328"))
         with self.assertRaises(ValueError):
+            match_pages(source, {**identity, "jurisdiction": "Karnataka"})
+        translated = {**identity, "jurisdiction": "Karnataka", "hindi_title": "साधारण खण्ड अधिनियम"}
+        self.assertEqual(match_pages(source, translated)["evidence"]["language"], "hi")
+        with self.assertRaises(ValueError):
             match_pages(source.replace("साधारण खण्‍ड", "अन्य"), identity)
 
     def test_hindi_heading_and_enactment_date_are_independently_required(self):
@@ -78,6 +82,8 @@ class EnactmentIdentity(unittest.TestCase):
                     "year": "1852", "enactment_date": "1852-02-13"}
         text = "THE BOMABY RENT-FREE ESTATES ACT, 1852\nACT NO. XI OF 1852\nPassed on the 13th February, 1852."
         self.assertEqual(match_pages(text, identity)["evidence"]["language"], "en")
+        with self.assertRaises(ValueError):
+            match_pages(text, {**identity, "jurisdiction": "Maharashtra"})
         for key, value in (("act_number", "10"), ("year", "1851"), ("enactment_date", "1852-02-12"),
                            ("title", "The Unrelated Indian Tolls Act")):
             with self.subTest(key=key), self.assertRaises(ValueError):

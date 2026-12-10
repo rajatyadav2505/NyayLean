@@ -1,0 +1,22 @@
+# State and Union Territory Act texts
+
+The checked-in selection contains 49 candidates across all 36 India Code State and Union Territory *Acts* collections, based on 10,615 inventory records observed on 10 December 2026. For each collection it includes every title tied for the latest eligible catalogued enactment date. The date printed on a Gazette text can differ. A territory’s directory may include a Central law extended or applied to that territory. [Official India Code portal](https://indiacode.gov.in/) · [Full source capture](https://github.com/rajatyadav2505/NyayLean/actions/runs/48506179783)
+
+[Selection](selection.jsonl) contains the item IDs, canonical landing pages, titles and source dates. [Coverage](coverage.json) lists each jurisdiction’s totals, raw latest titles, selected IDs and date exclusions. One Kerala entry lacks an enactment date. Two entries carry future source years, 2209 in Odisha and 9668 in Chhattisgarh. Bihar’s raw latest title identifies a policy, Mizoram’s an ordinance and Manipur’s three latest titles draft translations. The selection preserves the latest dated Act candidates behind those entries. The raw source titles and dates remain available for review.
+
+## Acquire the documents
+
+The [State and Union Territory Act texts workflow](https://github.com/rajatyadav2505/NyayLean/actions/workflows/state-act-texts.yml) runs on the first publication of this selection and when the selected inventory changes. A manual run with a blank jurisdiction downloads the 49 shortlisted candidates. To download every source item for one jurisdiction, choose **Run workflow** and enter the collection’s exact name, such as **Assam** or **Jammu and Kashmir**. Capitalization is optional. The OCR field accepts installed Tesseract language packs, for example `eng+hin` or `eng+tam`.
+
+The workflow publishes a selection artifact and numbered document artifacts for 90 days. Each document archive contains the verified PDFs, derived texts, original source URL and edition receipts, a per-item `outcomes.jsonl` and an acquisition `summary.json`. A missing original or an unsuccessful verification has its own receipt. The archive can include review-only PDFs that failed identity checks. A source edition is evidence of the retrieved document. Confirm amendments and commencement separately when determining applicable text.
+
+Run from the repository root to check the frozen files, reproduce the complete Assam selection or retrieve the fixed latest selection locally. OCR requires Poppler, Tesseract and the named language packs.
+
+```sh
+python3 scripts/state_act_selection.py --check
+python3 scripts/state_act_selection.py --jurisdiction Assam --output /tmp/nyaylean-assam-selection
+python3 scripts/act_texts.py /tmp/nyaylean-state-latest --inventory data/state_act_texts/selection.jsonl --allow-official-renditions --allow-source-gaps --ocr-languages eng+hin --delay 1
+python3 scripts/state_act_selection.py --audit /tmp/nyaylean-state-latest --inventory data/state_act_texts/selection.jsonl --part 1/1
+```
+
+For the complete Assam collection, use `/tmp/nyaylean-assam-selection/selection.jsonl` as the collector and auditor inventory and choose a separate cache directory. The workflow works in batches of up to 30 source items, with at most two State/UT acquisition workers running concurrently.

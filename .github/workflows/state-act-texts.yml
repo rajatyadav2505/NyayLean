@@ -1,0 +1,129 @@
+name: Retrieve State and Union Territory Act texts
+on:
+  workflow_dispatch:
+    inputs:
+      jurisdiction:
+        description: Complete one India Code collection, e.g. Assam (blank retrieves latest candidates in each State/UT)
+        type: string
+      ocr_languages:
+        description: Tesseract language packs for scans, e.g. eng+hin or eng+tam (blank uses eng+hin)
+        type: string
+        default: eng+hin
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/state-act-texts.yml'
+      - 'scripts/state_act_selection.py'
+      - 'data/state_act_texts/**'
+      - 'data/india_code/state_acts.jsonl'
+      - 'data/india_code/coverage.json'
+      - 'data/india_code/collections.jsonl'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: state-act-texts-${{ github.event_name }}-${{ inputs.jurisdiction || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      total: ${{ steps.plan.outputs.total }}
+      checksum: ${{ steps.plan.outputs.checksum }}
+      acquire: ${{ steps.plan.outputs.acquire }}
+      ocr: ${{ steps.plan.outputs.ocr }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate frozen selection and choose coverage
+        id: plan
+        env:
+          JURISDICTION: ${{ inputs.jurisdiction }}
+          MODELS: ${{ inputs.ocr_languages }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 scripts/state_act_selection.py --check
+          args=()
+          if [[ -n "$JURISDICTION" ]]; then args+=(--jurisdiction "$JURISDICTION"); fi
+          python3 scripts/state_act_selection.py "${args[@]}" --output "$RUNNER_TEMP/selection"
+          shards=$(python3 scripts/state_act_selection.py "${args[@]}" --matrix)
+          checksum=$(jq -er '.selection_sha256' "$RUNNER_TEMP/selection/coverage.json")
+          ocr=${MODELS:-eng+hin}
+          if ! [[ "$ocr" =~ ^[a-z]{3}(\+[a-z]{3}){0,4}$ ]]; then
+            echo 'Specify one to five three-letter Tesseract language pack codes.' >&2
+            exit 1
+          fi
+          acquire=true
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            if git cat-file -e "$BEFORE:.github/workflows/state-act-texts.yml" 2>/dev/null &&
+               git diff --quiet "$BEFORE" HEAD -- data/state_act_texts/selection.jsonl; then
+              acquire=false
+            fi
+          fi
+          {
+            echo "shards=$shards"
+            echo "total=$(jq -r length <<< "$shards")"
+            echo "checksum=$checksum"
+            echo "acquire=$acquire"
+            echo "ocr=$ocr"
+          } >> "$GITHUB_OUTPUT"
+          jq -r '"Selected \(.selected_records) item(s) from \(.jurisdictions|length) State/UT collection(s). India Code snapshot observed \(.observation_date)."' "$RUNNER_TEMP/selection/coverage.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-act-selection
+          path: ${{ runner.temp }}/selection/
+          retention-days: 90
+          if-no-files-found: error
+
+  documents:
+    needs: select
+    if: needs.select.outputs.acquire == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.select.outputs.shards) }}
+    name: State and UT documents · batch ${{ matrix.shard }}/${{ needs.select.outputs.total }}
+    env:
+      PART: ${{ matrix.shard }}/${{ needs.select.outputs.total }}
+      MODELS: ${{ needs.select.outputs.ocr }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-act-selection
+          path: ${{ runner.temp }}/selection
+      - name: Check selection bytes and install extraction tools
+        env:
+          CHECKSUM: ${{ needs.select.outputs.checksum }}
+        run: |
+          echo "$CHECKSUM  $RUNNER_TEMP/selection/selection.jsonl" | sha256sum -c -
+          IFS=+ read -ra models <<< "$MODELS"
+          packs=()
+          for model in "${models[@]}"; do packs+=("tesseract-ocr-$model"); done
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y poppler-utils tesseract-ocr "${packs[@]}"
+      - name: Retrieve and extract official items in this batch
+        id: collect
+        run: |
+          python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory "$RUNNER_TEMP/selection/selection.jsonl" \
+            --part "$PART" --allow-official-renditions --allow-source-gaps --ocr-languages "$MODELS" --delay 1
+      - name: Account for every requested item and verify output bytes
+        id: audit
+        if: always() && steps.collect.outcome != 'skipped'
+        run: |
+          python3 scripts/state_act_selection.py --audit "$RUNNER_TEMP/acts" --inventory "$RUNNER_TEMP/selection/selection.jsonl" --part "$PART" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"**Recorded outcomes** · \(.downloaded_records + .cached_records) downloaded · \(.partially_downloaded_records) partial · \(.pdf_failures) PDF failures, including \(.records_with_empty_source_listing) empty listings · \(.text_failures) extraction failures."' "$RUNNER_TEMP/acts/summary.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve source documents, extracted text and receipts
+        if: always() && steps.collect.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-act-documents-${{ matrix.shard }}-of-${{ needs.select.outputs.total }}${{ steps.audit.outcome != 'success' && '-incomplete' || '' }}
+          path: ${{ runner.temp }}/acts/
+          if-no-files-found: error
+          retention-days: 90

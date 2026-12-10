@@ -74,12 +74,12 @@ def full_title(text, title, years):
     return text == title or any(text == f"{title} {year}" for year in years)
 
 
-def english_identity(page, title, number, year, enacted, title_year=None):
+def english_identity(page, title, number, year, enacted, title_year=None, *, central=True):
     numeral = roman(int(number))
     numeric = f"(?:0*{number}|{numeral})" if numeral else f"0*{number}"
     signature = re.compile(r"\b(?:(?:central )?act(?: no)?|no) " + numeric + " of " + year + r"(?P<note>[0-9]{0,2})(?![a-z0-9])")
     title_years = {title_year or year}
-    variant = PRINTED_HEADINGS.get((title, number, year))
+    variant = PRINTED_HEADINGS.get((title, number, year)) if central else None
     page_words = title_words(page)
     for block in heading_windows(page, title_words):
         for match in signature.finditer(block):
@@ -155,11 +155,12 @@ def verify_opening_text(text, identity, *, official_filename=None):
     if not title or not re.fullmatch(r"[0-9]+", number) or int(number) == 0 or not re.fullmatch(r"[0-9]{4}", year):
         raise ValueError("insufficient identity data for this official rendition")
     number = str(int(number))
+    central = identity.get("jurisdiction", "central").casefold() == "central"
     enacted = date.fromisoformat(identity["enactment_date"]) if identity.get("enactment_date") else None
     title_year = re.search(r" (?:18|19|20)[0-9]{2}$", title_words(identity["title"]))
     hindi_title, source = identity.get("hindi_title"), "official Act record"
     if not hindi_title:
-        if (known := HINDI_TITLES.get((title, number, year))) is not None:
+        if central and (known := HINDI_TITLES.get((title, number, year))) is not None:
             hindi_title, handle = known
             source = f"https://www.indiacode.nic.in/handle/123456789/{handle}"
         else:
@@ -168,7 +169,8 @@ def verify_opening_text(text, identity, *, official_filename=None):
     for page_no, page in enumerate(text.split("\f"), 1):
         evidence = None
         if identity.get("language") != "hi":
-            evidence = english_identity(page, title, number, year, enacted, title_year.group().strip() if title_year else None)
+            evidence = english_identity(page, title, number, year, enacted,
+                                        title_year.group().strip() if title_year else None, central=central)
         if not evidence and not identity.get("as_on") and identity.get("language") != "en":
             evidence = hindi_identity(page, number, year, enacted, hindi_title, source)
         if not evidence:

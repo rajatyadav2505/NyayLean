@@ -1,0 +1,1046 @@
+{
+  "source": "https://indiacode.gov.in",
+  "observation_date": "2026-12-10",
+  "capture": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48506179783-1/coverage.json",
+  "inventory_sha256": "fd5737be667a157ed2cfac694a9ea8d0886e9306514a38669fb9ac578a4a4228",
+  "inventory_records": 10615,
+  "mode": "latest_dated_act_candidates",
+  "selected_records": 49,
+  "selection_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
+  "jurisdictions": [
+    {
+      "jurisdiction": "Andaman and Nicobar Islands",
+      "collection_url": "https://indiacode.gov.in/collections/86d0a325-91b4-495d-adee-2ab352e43dab",
+      "collection_records": 70,
+      "dated_on_or_before_observation": 70,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2024-07-12",
+      "latest_collection_items": [
+        {
+          "id": "ceb9ace9-6763-4649-88e9-cbe7218b9ead",
+          "title": "The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988",
+          "url": "https://indiacode.gov.in/items/ceb9ace9-6763-4649-88e9-cbe7218b9ead",
+          "enactment_date_as_catalogued": "2024-07-12",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2024-07-12",
+      "latest_candidate_ids": [
+        "ceb9ace9-6763-4649-88e9-cbe7218b9ead"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Andhra Pradesh",
+      "collection_url": "https://indiacode.gov.in/collections/42473c6a-4519-4ba0-b3cf-48c944e4df4d",
+      "collection_records": 256,
+      "dated_on_or_before_observation": 256,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2023-10-30",
+      "latest_collection_items": [
+        {
+          "id": "6089f867-9d99-4c12-8d27-643e4b1b6fb8",
+          "title": "the Andhra Pradesh Aadhaar (Targeted and Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2023.",
+          "url": "https://indiacode.gov.in/items/6089f867-9d99-4c12-8d27-643e4b1b6fb8",
+          "enactment_date_as_catalogued": "2023-10-30",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2023-10-30",
+      "latest_candidate_ids": [
+        "6089f867-9d99-4c12-8d27-643e4b1b6fb8"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Arunachal Pradesh",
+      "collection_url": "https://indiacode.gov.in/collections/d548c06e-8a96-4218-9549-19ea4ed147fb",
+      "collection_records": 149,
+      "dated_on_or_before_observation": 149,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-04-04",
+      "latest_collection_items": [
+        {
+          "id": "a017f193-e697-485e-99e5-02cd4315d2cb",
+          "title": "The Arunachal Pradesh Arun Parivar Patra Authority Act, 2025",
+          "url": "https://indiacode.gov.in/items/a017f193-e697-485e-99e5-02cd4315d2cb",
+          "enactment_date_as_catalogued": "2025-04-04",
+          "explicit_other_type": null
+        },
+        {
+          "id": "b6878627-8140-4442-8277-12615aff337b",
+          "title": "The Arunachal Pradesh Flood Plain Zoning Act, 2025",
+          "url": "https://indiacode.gov.in/items/b6878627-8140-4442-8277-12615aff337b",
+          "enactment_date_as_catalogued": "2025-04-04",
+          "explicit_other_type": null
+        },
+        {
+          "id": "ded68c75-25db-4688-8035-0892b3cb7d8d",
+          "title": "The Arunachal Pradesh Goods and Services Tax (Amendment) Act, 2025",
+          "url": "https://indiacode.gov.in/items/ded68c75-25db-4688-8035-0892b3cb7d8d",
+          "enactment_date_as_catalogued": "2025-04-04",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-04-04",
+      "latest_candidate_ids": [
+        "a017f193-e697-485e-99e5-02cd4315d2cb",
+        "b6878627-8140-4442-8277-12615aff337b",
+        "ded68c75-25db-4688-8035-0892b3cb7d8d"
+      ],
+      "selected_for_download": 3
+    },
+    {
+      "jurisdiction": "Assam",
+      "collection_url": "https://indiacode.gov.in/collections/fd57fc24-15ff-463b-815d-42aaef0ebfbb",
+      "collection_records": 1128,
+      "dated_on_or_before_observation": 1128,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-06-02",
+      "latest_collection_items": [
+        {
+          "id": "1e4c3b6e-f461-46f4-b000-34367e2b2028",
+          "title": "The Swami Vivekanand University Act, 2025",
+          "url": "https://indiacode.gov.in/items/1e4c3b6e-f461-46f4-b000-34367e2b2028",
+          "enactment_date_as_catalogued": "2025-06-02",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-06-02",
+      "latest_candidate_ids": [
+        "1e4c3b6e-f461-46f4-b000-34367e2b2028"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Bihar",
+      "collection_url": "https://indiacode.gov.in/collections/393e3d1f-99f7-4561-b80e-5230aac18403",
+      "collection_records": 334,
+      "dated_on_or_before_observation": 334,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2024-03-16",
+      "latest_collection_items": [
+        {
+          "id": "fc0fe49e-4e86-4840-8dbb-6b2d5f0c8d53",
+          "title": "Export Promotion Policy, 2024",
+          "url": "https://indiacode.gov.in/items/fc0fe49e-4e86-4840-8dbb-6b2d5f0c8d53",
+          "enactment_date_as_catalogued": "2024-03-16",
+          "explicit_other_type": "policy"
+        }
+      ],
+      "latest_candidate_date": "2024-03-14",
+      "latest_candidate_ids": [
+        "329f31d3-f0a5-49f1-8d59-8f34c94c06d2",
+        "7433fe6a-3091-4c24-b77c-8480deb6c6ff",
+        "75de09aa-f0e4-45ea-9849-295b8c50a8df"
+      ],
+      "selected_for_download": 3
+    },
+    {
+      "jurisdiction": "Chandigarh",
+      "collection_url": "https://indiacode.gov.in/collections/52e82145-f958-466c-ac43-81e5666b016f",
+      "collection_records": 263,
+      "dated_on_or_before_observation": 263,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-11-06",
+      "latest_collection_items": [
+        {
+          "id": "f01b36cd-8bcf-47fa-b469-45dba4fce629",
+          "title": "The Punjab Prisons and Correctional Services Act, 2026 (Punjab Act No. 9 of 2026) as extended to Chandigarh.",
+          "url": "https://indiacode.gov.in/items/f01b36cd-8bcf-47fa-b469-45dba4fce629",
+          "enactment_date_as_catalogued": "2026-11-06",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-11-06",
+      "latest_candidate_ids": [
+        "f01b36cd-8bcf-47fa-b469-45dba4fce629"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Chhattisgarh",
+      "collection_url": "https://indiacode.gov.in/collections/24bd1bfe-0436-471f-8450-66eb66150c6b",
+      "collection_records": 523,
+      "dated_on_or_before_observation": 522,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 1,
+      "date_exclusions": [
+        {
+          "id": "9105ed02-5418-4f4f-ba25-009ee7831e96",
+          "title": "The Chhattisgarh Vishesh Sashastra Bal Adhiniyam, 1968.",
+          "url": "https://indiacode.gov.in/items/9105ed02-5418-4f4f-ba25-009ee7831e96",
+          "enactment_date_as_catalogued": "9668-11-25",
+          "reason": "future_date"
+        }
+      ],
+      "latest_date_in_collection": "2023-06-02",
+      "latest_collection_items": [
+        {
+          "id": "310d991b-6788-4c3a-9987-4fd5c909eb30",
+          "title": "THE CHHATTISGARH PROTECTION OF MEDIA PERSONS ACT, 2023",
+          "url": "https://indiacode.gov.in/items/310d991b-6788-4c3a-9987-4fd5c909eb30",
+          "enactment_date_as_catalogued": "2023-06-02",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2023-06-02",
+      "latest_candidate_ids": [
+        "310d991b-6788-4c3a-9987-4fd5c909eb30"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Dadra and Nagar Haveli and Daman and Diu",
+      "collection_url": "https://indiacode.gov.in/collections/15a36246-53e9-4a6e-8ea7-18d5251b5084",
+      "collection_records": 228,
+      "dated_on_or_before_observation": 228,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2022-04-22",
+      "latest_collection_items": [
+        {
+          "id": "f66527de-5960-4b71-8aa2-4a02c6179595",
+          "title": "The Dadra and Nagar Haveli and Damanand Diu Union Territory Tax on Professions, Trades, Callings and Employment Act, 1976",
+          "url": "https://indiacode.gov.in/items/f66527de-5960-4b71-8aa2-4a02c6179595",
+          "enactment_date_as_catalogued": "2022-04-22",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2022-04-22",
+      "latest_candidate_ids": [
+        "f66527de-5960-4b71-8aa2-4a02c6179595"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Delhi",
+      "collection_url": "https://indiacode.gov.in/collections/fab45c37-d2d4-4719-818a-b6358754e5a4",
+      "collection_records": 142,
+      "dated_on_or_before_observation": 142,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2020-02-26",
+      "latest_collection_items": [
+        {
+          "id": "6a19ebbe-9af3-4502-876f-49db406ceaf4",
+          "title": "The Delhi Skill and Entrepreneurship University Act, 2019",
+          "url": "https://indiacode.gov.in/items/6a19ebbe-9af3-4502-876f-49db406ceaf4",
+          "enactment_date_as_catalogued": "2020-02-26",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2020-02-26",
+      "latest_candidate_ids": [
+        "6a19ebbe-9af3-4502-876f-49db406ceaf4"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Goa",
+      "collection_url": "https://indiacode.gov.in/collections/c2a07a3c-ea2e-4041-ac66-df0760fbd3e8",
+      "collection_records": 184,
+      "dated_on_or_before_observation": 184,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-08-08",
+      "latest_collection_items": [
+        {
+          "id": "5bfd33e9-7601-47e8-a8ff-c7ce79be677d",
+          "title": "The Goa Hoardings (Regulations and Control) Act, 2025",
+          "url": "https://indiacode.gov.in/items/5bfd33e9-7601-47e8-a8ff-c7ce79be677d",
+          "enactment_date_as_catalogued": "2025-08-08",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-08-08",
+      "latest_candidate_ids": [
+        "5bfd33e9-7601-47e8-a8ff-c7ce79be677d"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Gujarat",
+      "collection_url": "https://indiacode.gov.in/collections/3462be4c-8ad3-4e62-b346-5ada678cb832",
+      "collection_records": 246,
+      "dated_on_or_before_observation": 246,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-04-09",
+      "latest_collection_items": [
+        {
+          "id": "b9a1fdbd-0d50-4ea5-af71-cd01d5651fa3",
+          "title": "The Gujarat Bovine Breeding (Regulation) Act, 2025",
+          "url": "https://indiacode.gov.in/items/b9a1fdbd-0d50-4ea5-af71-cd01d5651fa3",
+          "enactment_date_as_catalogued": "2025-04-09",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-04-09",
+      "latest_candidate_ids": [
+        "b9a1fdbd-0d50-4ea5-af71-cd01d5651fa3"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Haryana",
+      "collection_url": "https://indiacode.gov.in/collections/9903d06c-ff3b-4467-b463-3ad5dbfe200d",
+      "collection_records": 272,
+      "dated_on_or_before_observation": 272,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-04-28",
+      "latest_collection_items": [
+        {
+          "id": "5d503e5e-0962-4dd3-bcb5-8e09f7c59882",
+          "title": "The Haryana Horticulture Nurseries Act, 2025",
+          "url": "https://indiacode.gov.in/items/5d503e5e-0962-4dd3-bcb5-8e09f7c59882",
+          "enactment_date_as_catalogued": "2025-04-28",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-04-28",
+      "latest_candidate_ids": [
+        "5d503e5e-0962-4dd3-bcb5-8e09f7c59882"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Himachal Pradesh",
+      "collection_url": "https://indiacode.gov.in/collections/f086eea6-73be-425f-a857-ee690fdd7cdb",
+      "collection_records": 272,
+      "dated_on_or_before_observation": 272,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-11-28",
+      "latest_collection_items": [
+        {
+          "id": "b964df87-9334-4e0e-a92f-8a62e4ecbb64",
+          "title": "THE HIMACHAL PRADESH PUBLIC EXAMINATIONS (PREVENTION OF UNFAIR MEANS) ACT, 2025",
+          "url": "https://indiacode.gov.in/items/b964df87-9334-4e0e-a92f-8a62e4ecbb64",
+          "enactment_date_as_catalogued": "2025-11-28",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-11-28",
+      "latest_candidate_ids": [
+        "b964df87-9334-4e0e-a92f-8a62e4ecbb64"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Jammu and Kashmir",
+      "collection_url": "https://indiacode.gov.in/collections/69319435-db60-4e4e-890c-cec006f27790",
+      "collection_records": 132,
+      "dated_on_or_before_observation": 132,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-11-01",
+      "latest_collection_items": [
+        {
+          "id": "c908e0c6-3363-4736-97f6-ccd4338407b1",
+          "title": "The Jammu and Kashmir Tenancy Act, 2025",
+          "url": "https://indiacode.gov.in/items/c908e0c6-3363-4736-97f6-ccd4338407b1",
+          "enactment_date_as_catalogued": "2025-11-01",
+          "explicit_other_type": null
+        },
+        {
+          "id": "f3086350-e492-439d-a512-42ca3849e308",
+          "title": "THE JAMMU AND KASHMIR SHOPS AND ESTABLISHMENTS (LICENSING, REGULATION OF EMPLOYMENT AND CONDITIONS OF SERVICE) ACT, 2025",
+          "url": "https://indiacode.gov.in/items/f3086350-e492-439d-a512-42ca3849e308",
+          "enactment_date_as_catalogued": "2025-11-01",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-11-01",
+      "latest_candidate_ids": [
+        "c908e0c6-3363-4736-97f6-ccd4338407b1",
+        "f3086350-e492-439d-a512-42ca3849e308"
+      ],
+      "selected_for_download": 2
+    },
+    {
+      "jurisdiction": "Jharkhand",
+      "collection_url": "https://indiacode.gov.in/collections/bd4ae9d1-725e-445f-be29-d2ba9756e2f3",
+      "collection_records": 161,
+      "dated_on_or_before_observation": 161,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2021-06-29",
+      "latest_collection_items": [
+        {
+          "id": "4671a019-b6a9-4fe9-8a79-56b80f083687",
+          "title": "JHARKHAND MOTOR VEHICLE TAXATION(AMENDMENT) ACT, 2021",
+          "url": "https://indiacode.gov.in/items/4671a019-b6a9-4fe9-8a79-56b80f083687",
+          "enactment_date_as_catalogued": "2021-06-29",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2021-06-29",
+      "latest_candidate_ids": [
+        "4671a019-b6a9-4fe9-8a79-56b80f083687"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Karnataka",
+      "collection_url": "https://indiacode.gov.in/collections/960261cd-2b69-4ed0-916f-c52423f1253d",
+      "collection_records": 353,
+      "dated_on_or_before_observation": 353,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-04-10",
+      "latest_collection_items": [
+        {
+          "id": "27c74b1e-2624-4602-bba1-bfa5dbe3a2e8",
+          "title": "KARNATAKA FREEDOM OF CHOICE IN MARRIAGE AND PREVENTION AND PROHIBITION OF CRIMES IN THE NAME OF HONOUR AND TRADITION (EVA NAMMAVA EVA NAMMAVA) ACT, 2026",
+          "url": "https://indiacode.gov.in/items/27c74b1e-2624-4602-bba1-bfa5dbe3a2e8",
+          "enactment_date_as_catalogued": "2026-04-10",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-04-10",
+      "latest_candidate_ids": [
+        "27c74b1e-2624-4602-bba1-bfa5dbe3a2e8"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Kerala",
+      "collection_url": "https://indiacode.gov.in/collections/f7de458a-b3c8-485c-9701-a92cd6f8d05d",
+      "collection_records": 660,
+      "dated_on_or_before_observation": 659,
+      "undated": 1,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [
+        {
+          "id": "8a549f7a-395e-4510-8af1-af78dd0cf268",
+          "title": "The Judicial Proceedings (Validation) Act, 1971",
+          "url": "https://indiacode.gov.in/items/8a549f7a-395e-4510-8af1-af78dd0cf268",
+          "enactment_date_as_catalogued": null,
+          "reason": "undated"
+        }
+      ],
+      "latest_date_in_collection": "2025-04-25",
+      "latest_collection_items": [
+        {
+          "id": "d5c38404-edb3-413a-b66e-f40c23491c61",
+          "title": "The Kerala State Elderly Commission Act, 2025",
+          "url": "https://indiacode.gov.in/items/d5c38404-edb3-413a-b66e-f40c23491c61",
+          "enactment_date_as_catalogued": "2025-04-25",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-04-25",
+      "latest_candidate_ids": [
+        "d5c38404-edb3-413a-b66e-f40c23491c61"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Ladakh",
+      "collection_url": "https://indiacode.gov.in/collections/e74fad3a-da14-4b06-96eb-6b36c371ca7e",
+      "collection_records": 64,
+      "dated_on_or_before_observation": 64,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2019-08-09",
+      "latest_collection_items": [
+        {
+          "id": "3d203f96-21cc-4916-940c-14769011f3af",
+          "title": "JAMMU AND KASHMIR REORGANISATION ACT, 2019",
+          "url": "https://indiacode.gov.in/items/3d203f96-21cc-4916-940c-14769011f3af",
+          "enactment_date_as_catalogued": "2019-08-09",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2019-08-09",
+      "latest_candidate_ids": [
+        "3d203f96-21cc-4916-940c-14769011f3af"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Lakshadweep",
+      "collection_url": "https://indiacode.gov.in/collections/f67f62d5-96c2-4e4e-8b85-784802b0b974",
+      "collection_records": 3,
+      "dated_on_or_before_observation": 3,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "1995-11-22",
+      "latest_collection_items": [
+        {
+          "id": "0aa7993d-8ea3-4779-a202-8ac047ff698b",
+          "title": "The Waqf Act, 1995",
+          "url": "https://indiacode.gov.in/items/0aa7993d-8ea3-4779-a202-8ac047ff698b",
+          "enactment_date_as_catalogued": "1995-11-22",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "1995-11-22",
+      "latest_candidate_ids": [
+        "0aa7993d-8ea3-4779-a202-8ac047ff698b"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Madhya Pradesh",
+      "collection_url": "https://indiacode.gov.in/collections/a49dac57-a4c2-4f8c-9f2d-8d97234abd84",
+      "collection_records": 269,
+      "dated_on_or_before_observation": 269,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2023-08-14",
+      "latest_collection_items": [
+        {
+          "id": "55b72a45-1fcf-4ca4-bf98-8f07878ff9f4",
+          "title": "Madhya Pradesh Investment Facilitation (Amendment) Act, 2023",
+          "url": "https://indiacode.gov.in/items/55b72a45-1fcf-4ca4-bf98-8f07878ff9f4",
+          "enactment_date_as_catalogued": "2023-08-14",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2023-08-14",
+      "latest_candidate_ids": [
+        "55b72a45-1fcf-4ca4-bf98-8f07878ff9f4"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Maharashtra",
+      "collection_url": "https://indiacode.gov.in/collections/829fe264-6afa-4d1f-a0fa-ceb3f4d15477",
+      "collection_records": 472,
+      "dated_on_or_before_observation": 472,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-07-30",
+      "latest_collection_items": [
+        {
+          "id": "78d59d94-7f1c-41ff-b991-21a1ada22970",
+          "title": "The Maharashtra Freedom of  Religion Act, 2026.",
+          "url": "https://indiacode.gov.in/items/78d59d94-7f1c-41ff-b991-21a1ada22970",
+          "enactment_date_as_catalogued": "2026-07-30",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-07-30",
+      "latest_candidate_ids": [
+        "78d59d94-7f1c-41ff-b991-21a1ada22970"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Manipur",
+      "collection_url": "https://indiacode.gov.in/collections/3a89c229-5d3f-487d-ad18-66810487d574",
+      "collection_records": 224,
+      "dated_on_or_before_observation": 224,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2024-07-01",
+      "latest_collection_items": [
+        {
+          "id": "2b824f83-38de-4b6d-9d18-4ccc4761c113",
+          "title": "The Bharatiya Nyaya Sanhita, 2023 (Draft stage of translated version)",
+          "url": "https://indiacode.gov.in/items/2b824f83-38de-4b6d-9d18-4ccc4761c113",
+          "enactment_date_as_catalogued": "2024-07-01",
+          "explicit_other_type": "draft"
+        },
+        {
+          "id": "52cdafc1-cee2-42c2-aaae-8c189d3c8f2c",
+          "title": "The Bharatiya Sakshya Adhiniyam, 2023 (Draft stage of the translated version)",
+          "url": "https://indiacode.gov.in/items/52cdafc1-cee2-42c2-aaae-8c189d3c8f2c",
+          "enactment_date_as_catalogued": "2024-07-01",
+          "explicit_other_type": "draft"
+        },
+        {
+          "id": "d7b9a7e1-0064-4074-9a44-ebbb9be30ca0",
+          "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023 (Draft stage of translated version)",
+          "url": "https://indiacode.gov.in/items/d7b9a7e1-0064-4074-9a44-ebbb9be30ca0",
+          "enactment_date_as_catalogued": "2024-07-01",
+          "explicit_other_type": "draft"
+        }
+      ],
+      "latest_candidate_date": "2021-09-13",
+      "latest_candidate_ids": [
+        "0aef301c-3e51-47be-87c2-b4ff6aa5e0c9"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Meghalaya",
+      "collection_url": "https://indiacode.gov.in/collections/abbe897c-4569-450a-944f-9c85d0d2df4d",
+      "collection_records": 109,
+      "dated_on_or_before_observation": 109,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-10-28",
+      "latest_collection_items": [
+        {
+          "id": "80d5c295-733e-4134-9e1e-92b056024c27",
+          "title": "The Meghalaya Private Medical Institution Including Institutes Under Private University (Regulation of Admission, Fixation of Fees and Reservation) Act, 2025 (Act No. 18 of 2025)",
+          "url": "https://indiacode.gov.in/items/80d5c295-733e-4134-9e1e-92b056024c27",
+          "enactment_date_as_catalogued": "2025-10-28",
+          "explicit_other_type": null
+        },
+        {
+          "id": "d257b153-94f9-4b62-b276-e1a45ef67d30",
+          "title": "The Meghalaya Private Colleges (Promotion and Regulation) Act, 2025 (Act No. 20 of 2025)",
+          "url": "https://indiacode.gov.in/items/d257b153-94f9-4b62-b276-e1a45ef67d30",
+          "enactment_date_as_catalogued": "2025-10-28",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-10-28",
+      "latest_candidate_ids": [
+        "80d5c295-733e-4134-9e1e-92b056024c27",
+        "d257b153-94f9-4b62-b276-e1a45ef67d30"
+      ],
+      "selected_for_download": 2
+    },
+    {
+      "jurisdiction": "Mizoram",
+      "collection_url": "https://indiacode.gov.in/collections/968a74cb-3576-4274-8696-1e44dfaa2782",
+      "collection_records": 114,
+      "dated_on_or_before_observation": 114,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2023-07-04",
+      "latest_collection_items": [
+        {
+          "id": "7aa2ac9e-a2aa-48d1-8de5-0fd0b51756de",
+          "title": "The Mizoram Ground Water (Control and Regulation) Ordinance, 2023",
+          "url": "https://indiacode.gov.in/items/7aa2ac9e-a2aa-48d1-8de5-0fd0b51756de",
+          "enactment_date_as_catalogued": "2023-07-04",
+          "explicit_other_type": "ordinance"
+        }
+      ],
+      "latest_candidate_date": "2023-04-21",
+      "latest_candidate_ids": [
+        "0689ca6b-2baa-4ff9-aca8-32193140ef56"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Nagaland",
+      "collection_url": "https://indiacode.gov.in/collections/8d828482-977c-46fe-9a89-e302b236bc34",
+      "collection_records": 246,
+      "dated_on_or_before_observation": 246,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2024-11-30",
+      "latest_collection_items": [
+        {
+          "id": "aafa57f2-a7fa-4470-875b-97b942619631",
+          "title": "The Nagaland Municipal (Amendment) Act, 2024",
+          "url": "https://indiacode.gov.in/items/aafa57f2-a7fa-4470-875b-97b942619631",
+          "enactment_date_as_catalogued": "2024-11-30",
+          "explicit_other_type": null
+        },
+        {
+          "id": "d24c39f9-e6c8-4976-a69a-af52e09102ce",
+          "title": "Disqualification on Ground of Defection in Urban Local Bodies Act, 2024",
+          "url": "https://indiacode.gov.in/items/d24c39f9-e6c8-4976-a69a-af52e09102ce",
+          "enactment_date_as_catalogued": "2024-11-30",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2024-11-30",
+      "latest_candidate_ids": [
+        "aafa57f2-a7fa-4470-875b-97b942619631",
+        "d24c39f9-e6c8-4976-a69a-af52e09102ce"
+      ],
+      "selected_for_download": 2
+    },
+    {
+      "jurisdiction": "Odisha",
+      "collection_url": "https://indiacode.gov.in/collections/e90d7d35-bc7b-4919-bcfc-a5c598e70333",
+      "collection_records": 343,
+      "dated_on_or_before_observation": 342,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 1,
+      "date_exclusions": [
+        {
+          "id": "3906a613-3d92-4259-b805-5051905052f7",
+          "title": "THE SRI SRI UNIVERSITY ACT, 2009",
+          "url": "https://indiacode.gov.in/items/3906a613-3d92-4259-b805-5051905052f7",
+          "enactment_date_as_catalogued": "2209-12-01",
+          "reason": "future_date"
+        }
+      ],
+      "latest_date_in_collection": "2025-04-21",
+      "latest_collection_items": [
+        {
+          "id": "1cd8b64c-2012-435e-bab3-d9f7aee76b33",
+          "title": "THE ODISHA STATE HIGHWAYS AUTHORITY ACT, 2025",
+          "url": "https://indiacode.gov.in/items/1cd8b64c-2012-435e-bab3-d9f7aee76b33",
+          "enactment_date_as_catalogued": "2025-04-21",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-04-21",
+      "latest_candidate_ids": [
+        "1cd8b64c-2012-435e-bab3-d9f7aee76b33"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Puducherry",
+      "collection_url": "https://indiacode.gov.in/collections/c07ee7a6-a75f-47d7-bb96-1716976540d4",
+      "collection_records": 104,
+      "dated_on_or_before_observation": 104,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2020-03-31",
+      "latest_collection_items": [
+        {
+          "id": "10e9b593-2c1b-4b30-b6be-8c72c8f0a10f",
+          "title": "Puducherry Technological University Act, 2019",
+          "url": "https://indiacode.gov.in/items/10e9b593-2c1b-4b30-b6be-8c72c8f0a10f",
+          "enactment_date_as_catalogued": "2020-03-31",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2020-03-31",
+      "latest_candidate_ids": [
+        "10e9b593-2c1b-4b30-b6be-8c72c8f0a10f"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Punjab",
+      "collection_url": "https://indiacode.gov.in/collections/5aa32dfd-bf0a-4ff2-b610-8c4c7ea2c68b",
+      "collection_records": 354,
+      "dated_on_or_before_observation": 354,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-05-21",
+      "latest_collection_items": [
+        {
+          "id": "eb1db19c-aba4-4a73-9dda-4aa7f802885d",
+          "title": "The Punjab Prisons and Correctional Services Act, 2026",
+          "url": "https://indiacode.gov.in/items/eb1db19c-aba4-4a73-9dda-4aa7f802885d",
+          "enactment_date_as_catalogued": "2026-05-21",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-05-21",
+      "latest_candidate_ids": [
+        "eb1db19c-aba4-4a73-9dda-4aa7f802885d"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Rajasthan",
+      "collection_url": "https://indiacode.gov.in/collections/0467f6df-ce14-4899-be3a-3e34af983728",
+      "collection_records": 481,
+      "dated_on_or_before_observation": 481,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-01-07",
+      "latest_collection_items": [
+        {
+          "id": "8d6b76bb-7d1c-4c87-be9c-94fb6c8592cc",
+          "title": "THE RAJASTHAN JAN VISHWAS (AMENDMENT OF PROVISIONS) ACT, 2026",
+          "url": "https://indiacode.gov.in/items/8d6b76bb-7d1c-4c87-be9c-94fb6c8592cc",
+          "enactment_date_as_catalogued": "2026-01-07",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-01-07",
+      "latest_candidate_ids": [
+        "8d6b76bb-7d1c-4c87-be9c-94fb6c8592cc"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Sikkim",
+      "collection_url": "https://indiacode.gov.in/collections/f3278e66-0877-4994-9b40-85e707ef32d1",
+      "collection_records": 126,
+      "dated_on_or_before_observation": 126,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2022-04-20",
+      "latest_collection_items": [
+        {
+          "id": "98b9bd30-b12b-4afa-87e4-91f6ad4f2c6c",
+          "title": "SIKKIM BOARD OF INDIGENOUS LANGUAGES(SBIL), SIKKIM ACT 2022",
+          "url": "https://indiacode.gov.in/items/98b9bd30-b12b-4afa-87e4-91f6ad4f2c6c",
+          "enactment_date_as_catalogued": "2022-04-20",
+          "explicit_other_type": null
+        },
+        {
+          "id": "f53ff999-9bb2-4b3d-bf96-44807b02d984",
+          "title": "THE CAPITAL UNIVERSITY ACT 2022",
+          "url": "https://indiacode.gov.in/items/f53ff999-9bb2-4b3d-bf96-44807b02d984",
+          "enactment_date_as_catalogued": "2022-04-20",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2022-04-20",
+      "latest_candidate_ids": [
+        "98b9bd30-b12b-4afa-87e4-91f6ad4f2c6c",
+        "f53ff999-9bb2-4b3d-bf96-44807b02d984"
+      ],
+      "selected_for_download": 2
+    },
+    {
+      "jurisdiction": "Tamil Nadu",
+      "collection_url": "https://indiacode.gov.in/collections/07e8cfc0-8e72-4f42-bbac-5dd79d56e1aa",
+      "collection_records": 404,
+      "dated_on_or_before_observation": 404,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-04-22",
+      "latest_collection_items": [
+        {
+          "id": "9f3f258f-0d34-41bd-97e5-fdf2ddda4486",
+          "title": "Tamil Nadu Payment of Salaries Act",
+          "url": "https://indiacode.gov.in/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486",
+          "enactment_date_as_catalogued": "2026-04-22",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-04-22",
+      "latest_candidate_ids": [
+        "9f3f258f-0d34-41bd-97e5-fdf2ddda4486"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Telangana",
+      "collection_url": "https://indiacode.gov.in/collections/054717c0-5b42-4260-905b-1549c82885af",
+      "collection_records": 293,
+      "dated_on_or_before_observation": 293,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2024-08-21",
+      "latest_collection_items": [
+        {
+          "id": "fa5e77ca-36f5-4c17-9c2c-09f5ae0b125f",
+          "title": "The Telangana Laws (Change of Acronyms) Act, 2024.",
+          "url": "https://indiacode.gov.in/items/fa5e77ca-36f5-4c17-9c2c-09f5ae0b125f",
+          "enactment_date_as_catalogued": "2024-08-21",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2024-08-21",
+      "latest_candidate_ids": [
+        "fa5e77ca-36f5-4c17-9c2c-09f5ae0b125f"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Tripura",
+      "collection_url": "https://indiacode.gov.in/collections/e3ccc3b5-59d8-484b-87c5-a0ba5a5f0293",
+      "collection_records": 131,
+      "dated_on_or_before_observation": 131,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2023-05-02",
+      "latest_collection_items": [
+        {
+          "id": "1bc00f2c-36e9-4f21-8777-acb260c843b8",
+          "title": "THE TECHNO INDIA UNIVERSITY, TRIPURA ACT, 2023.",
+          "url": "https://indiacode.gov.in/items/1bc00f2c-36e9-4f21-8777-acb260c843b8",
+          "enactment_date_as_catalogued": "2023-05-02",
+          "explicit_other_type": null
+        },
+        {
+          "id": "310f4264-3d9c-44e0-bfda-cade15e7ca22",
+          "title": "The Aryavart International University, Tripura Act, 2023",
+          "url": "https://indiacode.gov.in/items/310f4264-3d9c-44e0-bfda-cade15e7ca22",
+          "enactment_date_as_catalogued": "2023-05-02",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2023-05-02",
+      "latest_candidate_ids": [
+        "1bc00f2c-36e9-4f21-8777-acb260c843b8",
+        "310f4264-3d9c-44e0-bfda-cade15e7ca22"
+      ],
+      "selected_for_download": 2
+    },
+    {
+      "jurisdiction": "Uttar Pradesh",
+      "collection_url": "https://indiacode.gov.in/collections/2f024a57-64fd-40c0-b2d0-ec0fa87200d1",
+      "collection_records": 424,
+      "dated_on_or_before_observation": 424,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2026-08-17",
+      "latest_collection_items": [
+        {
+          "id": "12af7746-3fd2-448e-9ec0-5d204910ea48",
+          "title": "THE UTTAR PRADESH FORESTRY AND HORTICULTURE UNIVERSITY ACT, 2026",
+          "url": "https://indiacode.gov.in/items/12af7746-3fd2-448e-9ec0-5d204910ea48",
+          "enactment_date_as_catalogued": "2026-08-17",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2026-08-17",
+      "latest_candidate_ids": [
+        "12af7746-3fd2-448e-9ec0-5d204910ea48"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "Uttarakhand",
+      "collection_url": "https://indiacode.gov.in/collections/49260583-8718-46b3-a602-578081256c3e",
+      "collection_records": 279,
+      "dated_on_or_before_observation": 279,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2024-07-01",
+      "latest_collection_items": [
+        {
+          "id": "b6526b4d-2a39-4737-9120-cb007a4a160c",
+          "title": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+          "url": "https://indiacode.gov.in/items/b6526b4d-2a39-4737-9120-cb007a4a160c",
+          "enactment_date_as_catalogued": "2024-07-01",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2024-07-01",
+      "latest_candidate_ids": [
+        "b6526b4d-2a39-4737-9120-cb007a4a160c"
+      ],
+      "selected_for_download": 1
+    },
+    {
+      "jurisdiction": "West Bengal",
+      "collection_url": "https://indiacode.gov.in/collections/b3859ed1-00f9-4a80-9c81-950b7402a953",
+      "collection_records": 802,
+      "dated_on_or_before_observation": 802,
+      "undated": 0,
+      "invalid_date": 0,
+      "future_date": 0,
+      "date_exclusions": [],
+      "latest_date_in_collection": "2025-04-30",
+      "latest_collection_items": [
+        {
+          "id": "61cb7c20-0f9a-40ef-809a-1b9c7568b424",
+          "title": "The West Bengal Taxation Tribunal (Amendment) Act, 2022",
+          "url": "https://indiacode.gov.in/items/61cb7c20-0f9a-40ef-809a-1b9c7568b424",
+          "enactment_date_as_catalogued": "2025-04-30",
+          "explicit_other_type": null
+        },
+        {
+          "id": "8d492b49-6fe7-4b1e-9b75-c190fa814ed8",
+          "title": "The Howrah Municipal Corporation ( Amendment) Act, 2021",
+          "url": "https://indiacode.gov.in/items/8d492b49-6fe7-4b1e-9b75-c190fa814ed8",
+          "enactment_date_as_catalogued": "2025-04-30",
+          "explicit_other_type": null
+        },
+        {
+          "id": "b2e3f214-050d-47ee-be3d-7ee401f6929e",
+          "title": "The West Bengal Land Reforms and Tenancy Tribunal (Amendment) Act, 2022.",
+          "url": "https://indiacode.gov.in/items/b2e3f214-050d-47ee-be3d-7ee401f6929e",
+          "enactment_date_as_catalogued": "2025-04-30",
+          "explicit_other_type": null
+        },
+        {
+          "id": "b3a7b67f-3fd3-4ca9-804e-b4c7f7825732",
+          "title": "The West Bengal Commission For Backward Classes (Amendment) Act, 2018",
+          "url": "https://indiacode.gov.in/items/b3a7b67f-3fd3-4ca9-804e-b4c7f7825732",
+          "enactment_date_as_catalogued": "2025-04-30",
+          "explicit_other_type": null
+        },
+        {
+          "id": "f545e004-2c9c-4561-bb65-5771fa24b431",
+          "title": "The West Bengal Town And Country (Planning And Development) (Amendment) Act, 2023",
+          "url": "https://indiacode.gov.in/items/f545e004-2c9c-4561-bb65-5771fa24b431",
+          "enactment_date_as_catalogued": "2025-04-30",
+          "explicit_other_type": null
+        }
+      ],
+      "latest_candidate_date": "2025-04-30",
+      "latest_candidate_ids": [
+        "61cb7c20-0f9a-40ef-809a-1b9c7568b424",
+        "8d492b49-6fe7-4b1e-9b75-c190fa814ed8",
+        "b2e3f214-050d-47ee-be3d-7ee401f6929e",
+        "b3a7b67f-3fd3-4ca9-804e-b4c7f7825732",
+        "f545e004-2c9c-4561-bb65-5771fa24b431"
+      ],
+      "selected_for_download": 5
+    }
+  ],
+  "interpretation": [
+    "Rank uses the portal's enactment-date field observed on the capture date. Dates may refer to an extension or another event. Gazette dates, territorial applicability and later amendments require verification.",
+    "Latest mode retains all ties at the greatest eligible date after omitting titles explicitly labelled as a draft, policy, ordinance, bill, rules, regulations, notification, order or scheme. The raw collection winners are listed alongside the candidates.",
+    "A jurisdiction collection can include an Act made by Parliament, an amendment, or an instrument extending a law to that territory. Full-collection mode retrieves every inventory member including undated and explicitly different instrument types.",
+    "An item, an attached PDF and a verified current consolidation are distinct levels of coverage. Acquisition receipts identify the documents and record missing or unverified sources."
+  ]
+}

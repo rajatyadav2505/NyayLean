@@ -1,0 +1,30 @@
+[
+  {
+    "maxim_id":"broom-p113","case":"Chairman, State Bank of India v. M.J. James (2021)","pinpoint":"Paras 25–26, quoting Sudhir Kumar Singh, para 39(1)–(5)",
+    "url":"https://api.sci.gov.in/supremecourt/2009/7703/7703_2009_13_1501_31329_Judgement_16-Nov-2021.pdf#page=21",
+    "principle":"For an ordinary hearing violation, actual prejudice or a definite inference of its likelihood can support a challenge. A court can decline futile remand on admitted or indisputable facts admitting only one outcome.",
+    "limit":"The decision-maker who denied a hearing cannot make the judicial futility finding. Mandatory safeguards enacted in the public interest require a separate analysis. The model evaluates a ground for review.",
+    "lean":"NyayLean.Maxims.hearingGround"
+  },
+  {
+    "maxim_id":"broom-p279","case":"Binod Pathak v. Shankar Choudhary, 2025 INSC 842","pinpoint":"Paras 49–52, especially para 51",
+    "url":"https://api.sci.gov.in/supremecourt/2014/42007/42007_2014_9_1501_62294_Judgement_14-Jul-2025.pdf#page=26",
+    "principle":"When a pleader fails to report the known death of the client under Order XXII Rule 10A CPC, the party relying on that failure cannot claim an abatement caused by it as an advantage.",
+    "limit":"The causal finding matters. This rule addresses an objection founded on the reporting failure. A separate ground of abatement or the ultimate substitution decision requires its own analysis.",
+    "lean":"NyayLean.Maxims.ownWrongObjection"
+  },
+  {
+    "maxim_id":"broom-p588","case":"Manganese Ore India Ltd. v. State of M.P. (2016)","pinpoint":"Paras 17–20, especially para 20",
+    "url":"https://api.sci.gov.in/supremecourt/2012/7560/7560_2012_Judgement_10-Nov-2016.pdf#page=20",
+    "principle":"Within the Madhya Pradesh electricity-duty mining entry examined here, the surrounding words narrow processing to mine-linked work on minerals as mined. Making a distinct commercial product falls outside that sense.",
+    "limit":"Scope is the particular mining explanation in the judgment and its processing limb. Other tariffs and other statutes may use the term differently.",
+    "lean":"NyayLean.Maxims.miningProcessing"
+  },
+  {
+    "maxim_id":"broom-p938","case":"Union of India v. Ibrahim Uddin (2012) 8 SCC 148","pinpoint":"Paras 6, 9, 14–16",
+    "url":"https://api.sci.gov.in/jonew/judis/39412.pdf#page=13",
+    "principle":"For a withheld document, the court weighs its relevance to the pleadings, possession, the explanation, procedural diligence and the available evidence before considering a discretionary adverse inference.",
+    "limit":"This is a contextual application of the principle underlying Broom’s heading. It does not require proof of intentional destruction. The old Evidence Act and the CPC procedure in the judgment identify the scope. A separate factual burden or remedy still requires proof.",
+    "lean":"NyayLean.Maxims.documentInference"
+  }
+]

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="Explore Indian statutes, Supreme Court judgments and their formal models in Lean 4.">
+  <title>NyayLean · Indian law, in Lean</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./argument-status.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./combinations.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="#explorer" aria-label="NyayLean home"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation">
+      <a id="nav-explorer" href="#explorer" aria-current="page">Explorer</a>
+      <a id="nav-status" href="./status.html">Legal status</a>
+      <a id="nav-arguments" href="#arguments">Arguments</a>
+      <a id="nav-constitution" href="./constitution.html">Constitution &amp; conflicts</a>
+      <a id="nav-maxims" href="./maxims.html">Maxims</a>
+      <a id="nav-international" href="#international">International</a>
+    </nav>
+    <details class="mobile-nav"><summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="#explorer" data-view="explorer">Explorer</a>
+        <a href="./status.html">Legal status</a>
+        <a href="#arguments" data-view="arguments">Arguments</a>
+        <a href="./constitution.html">Constitution &amp; conflicts</a>
+        <a href="./maxims.html">Maxims</a>
+        <a href="#international" data-view="international">International</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="explorer" aria-labelledby="explorer-title">
+      <div class="hero">
+        <div class="hero-text">
+          <h1 id="explorer-title">Indian law, in Lean<span>.</span></h1>
+          <p>A focused research workspace for Indian law — find, read and work with Acts, judgments, orders and repeals, and trace legal arguments.</p>
+          <a class="status-home-link" href="./status.html">Check outdated law, grey areas and conflicts →</a>
+          <a class="status-home-link" href="./national.html">Browse Central, state and union territory Acts →</a>
+        </div>
+        <img src="./court.webp" alt="" width="900" height="350" class="court">
+      </div>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true"></span>
+        <label for="search" class="sr">Search Indian law</label>
+        <input type="search" id="search" placeholder="Search Indian law — a case name, Act, section or citation…" autocomplete="off">
+        <kbd id="shortcut" aria-hidden="true">⌘ K</kbd>
+      </div>
+      <div class="filterbar" id="filters" role="group" aria-label="Filter by source type"></div>
+      <div class="explore-grid">
+        <div class="result-panel">
+          <div class="list-meta" id="record-count" role="status"></div>
+          <ol id="record-list" aria-label="Source records"></ol>
+          <div id="pagination"></div>
+        </div>
+        <article class="record-panel" id="record-detail" tabindex="-1" aria-label="Selected source record">
+          <p class="loading" role="status">Loading source records…</p>
+        </article>
+      </div>
+    </section>
+    <section id="arguments" aria-labelledby="arguments-title" hidden>
+      <header class="page-title"><h1 id="arguments-title">Argument builder<span>.</span></h1>
+        <p>Set the facts to trace each route from a legal premise to a submission.</p>
+        <a href="./prior-use.html">Research prior use</a>
+      </header>
+      <div class="topic-row"><label for="topic-select">Research topic</label><select id="topic-select"></select></div>
+      <div class="argument-grid">
+        <aside class="fact-panel"><div class="section-head"><h2>Facts</h2><button class="text-btn" id="clear-facts" type="button">Reset facts</button></div>
+          <p class="aside-intro">Mark each fact according to the available evidence.</p><div id="fact-list"></div>
+        </aside>
+        <article class="argument-panel"><div class="section-head"><h2>Argument paths</h2></div>
+          <p class="aside-intro" id="argument-summary" role="status"></p><div id="argument-list"></div><div id="combinations"></div>
+        </article>
+      </div>
+    </section>
+    <section id="international" aria-labelledby="international-title" hidden>
+      <header class="page-title"><h1 id="international-title">International practice<span>.</span></h1>
+        <p>Three examples of expressing law as rules that a computer can apply. <a href="https://github.com/rajatyadav2505/NyayLean/blob/main/docs/international-comparison.md">Explore the Lean models and research papers ↗</a></p>
+      </header>
+      <div class="comparison">
+        <article><h2>France</h2><div><h3>Benefits and taxes in Catala</h3><p>The Catala examples include housing assistance, family allowances and income tax. A researcher can follow a computation through the statutory conditions encoded in each program.</p><p><strong>Use in NyayLean.</strong> Expose the conditions and exceptions as separate premises so that a reader can see which one changes the result.</p><a href="https://github.com/CatalaLang/catala-examples/tree/master/aides_logement">Read the housing assistance example ↗</a></div></article>
+        <article><h2>United States</h2><div><h3>Selected provisions of the tax code</h3><p>The Catala collection also contains a U.S. tax code example. A calculation over stated inputs offers a concrete way to test an interpretation against worked cases.</p><p><strong>Use in NyayLean.</strong> A Lean theorem can quantify over inputs and show when a rule follows from its stated assumptions.</p><a href="https://github.com/CatalaLang/catala-examples/tree/master/us_tax_code">Read the tax code example ↗</a></div></article>
+        <article><h2>New Zealand</h2><div><h3>Better Rules for Government</h3><p>New Zealand’s 2018 discovery team brought policy, drafting and technical staff together to explore machine-consumable legislation. It tested the approach on two pieces of legislation.</p><p><strong>Use in NyayLean.</strong> Start the legal and technical review from the same source text. Record the interpretive choices alongside the formal statement.</p><a href="https://www.digital.govt.nz/dmsdocument/95/html">Read the government discovery report ↗</a></div></article>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to search the source catalogue or evaluate argument paths. The project files are available on GitHub.</p></noscript>
+  </main>
+  <footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer>
+</body>
+</html>

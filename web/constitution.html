@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="Explore Indian statutes, Supreme Court judgments and their formal models in Lean 4.">
+  <title>Constitution &amp; conflicts · NyayLean</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./constitution.js" defer></script>
+  <script src="./conflict-checker.js" defer></script>
+<link rel="stylesheet" href="./constitution.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html#explorer" aria-label="NyayLean home"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation">
+      <a id="nav-explorer" href="./index.html#explorer">Explorer</a>
+      <a id="nav-status" href="./status.html">Legal status</a>
+      <a id="nav-arguments" href="./index.html#arguments">Arguments</a>
+      <a id="nav-constitution" href="./constitution.html" aria-current="page">Constitution &amp; conflicts</a>
+      <a id="nav-maxims" href="./maxims.html">Maxims</a>
+      <a id="nav-international" href="./index.html#international">International</a>
+    </nav>
+    <details class="mobile-nav"><summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="./index.html#explorer" data-view="explorer">Explorer</a>
+        <a href="./status.html">Legal status</a>
+        <a href="./index.html#arguments" data-view="arguments">Arguments</a>
+        <a href="./constitution.html" aria-current="page">Constitution &amp; conflicts</a>
+        <a href="./maxims.html">Maxims</a>
+        <a href="./index.html#international" data-view="international">International</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main" tabindex="-1">
+<header class="page-title"><h1>Constitution &amp; conflicts<span>.</span></h1>
+<p>Read an Article, follow its references, or inspect the exact issue on which two authorities appear to disagree.</p></header>
+<div class="section-switch" aria-label="Research view"><a href="#articles">Articles</a><a href="#references">Cross-references</a><a href="#conflicts">Conflict checks</a></div>
+<section id="articles" class="constitution-section"><div class="section-head"><h2>The Constitution of India</h2><a href="https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf">Read full official edition ↗</a></div>
+<p>10 September 2026 edition. The register includes headings retained for historical reference. Legal effect can depend on amendments, commencement and judgments.</p>
+<div class="coi-fields"><label>Article or subject<input type="search" id="article-search" placeholder="e.g. 20, privacy, municipality"></label><label>Part<select id="part"><option value="">All Parts</option></select></label></div>
+<div class="coi-layout"><div><span class="list-meta" id="article-count" role="status"></span><div id="article-list"></div><button type="button" id="more-articles">Show more</button></div><article id="article-detail" class="coi-detail" tabindex="-1" aria-live="polite"></article></div>
+<details class="schedule-list"><summary>Preamble and the twelve Schedules</summary><p><a id="full-preamble" href="https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf">Read the official text ↗</a></p><ol id="schedules"></ol></details></section>
+<section id="references" class="constitution-section" hidden><h2>Cross-references</h2><p>Follow inbound and outbound references. A citation connects two texts. The relation beside it explains what that connection establishes.</p>
+<label for="edge-filter">Filter by provision, case or relationship</label><input type="search" id="edge-filter" placeholder="e.g. Article 13, NJAC or overruling"><div id="edge-list"></div></section>
+<section id="conflicts" class="constitution-section" hidden><h2>Conflict checks</h2><p>Each comparison uses a specified issue, affected party and time. Read the cited decision to distinguish an operative holding from an inference under assumed facts.</p><section id="pair-checker" aria-labelledby="pair-heading">
+<h3 id="pair-heading">Compare two propositions</h3>
+<p>Choose two modeled propositions to check their subject, period and applicable judicial treatment.</p>
+<div class="pair-fields"><label for="pair-left">First proposition<select id="pair-left" disabled></select></label>
+<label for="pair-right">Second proposition<select id="pair-right" disabled></select></label></div>
+<div id="pair-result" class="conflict-entry" aria-live="polite">Loading comparisons…</div></section>
+<div id="conflict-list" aria-live="polite">Loading checks…</div></section>
+</main><footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer></body></html>

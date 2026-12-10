@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <title>National Acts catalogue · NyayLean</title>
+  <meta name="description" content="Search Indian central, state and union territory Act records and inspect the coverage of the published India Code collections.">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./national.css">
+  <script src="./national.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html#explorer"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation"><a href="./index.html#explorer">Explorer</a><a href="./national.html" aria-current="page">Act catalogue</a><a href="./status.html">Legal status</a><a href="./constitution.html">Constitution &amp; conflicts</a></nav>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="./index.html#explorer">Explorer</a><a href="./national.html" aria-current="page">Act catalogue</a><a href="./status.html">Legal status</a><a href="./constitution.html">Constitution &amp; conflicts</a></nav></details>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-title"><h1>National Acts catalogue<span>.</span></h1><p>Find an Act in India Code’s central, state and union territory collections.</p></header>
+    <div class="national-source">
+      <label for="publication">Collection edition</label>
+      <select id="publication" disabled><option value="local">Bundled edition</option></select>
+      <p id="coverage" role="status">Loading the catalogue…</p>
+      <p id="publication-notice" hidden></p>
+      <details><summary>Collection coverage and sources</summary><div id="collection-report"></div></details>
+    </div>
+    <div class="national-filters">
+      <label>Search Acts<input type="search" id="national-search" placeholder="Title, Act number or year" autocomplete="off"></label>
+      <label>Jurisdiction<select id="jurisdiction"><option value="">All jurisdictions</option></select></label>
+    </div>
+    <p id="match-count" class="list-meta" aria-live="polite"></p>
+    <ol id="national-results" class="national-list" aria-label="Act records"></ol>
+    <nav class="national-paging" aria-label="Results pages"><button id="previous" type="button">Previous</button><span id="page-number"></span><button id="next" type="button">Next</button></nav>
+    <noscript><p>JavaScript is required to search the catalogue. <a href="https://indiacode.gov.in/">Browse India Code</a>.</p></noscript>
+  </main>
+  <footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer>
+</body>
+</html>

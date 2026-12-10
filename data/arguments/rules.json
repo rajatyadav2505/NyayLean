@@ -1,0 +1,584 @@
+{
+  "topics": {
+    "maintenance": {
+      "title": "Maintenance proceedings",
+      "facts": {
+        "prior": "There is an earlier maintenance proceeding under another statute involving the same parties and claim.",
+        "later": "There is a subsequent maintenance proceeding.",
+        "award": "The earlier court made a maintenance award relevant to the later claim.",
+        "vary": "A party seeks variation of the earlier maintenance order.",
+        "dispute": "A specific statement in a financial disclosure affidavit is disputed.",
+        "material": "Identifiable documents held by the opposite party bear on the disputed declaration.",
+        "changed": "There has been a material change in a party’s financial status during the proceeding.",
+        "newInfo": "New relevant information has emerged during the proceeding."
+      }
+    },
+    "transition": {
+      "title": "Criminal-law transition",
+      "facts": {
+        "pending": "The same matter was pending immediately before 1 July 2024.",
+        "named": "It was an appeal, application, trial, inquiry or investigation under the predecessor regime.",
+        "proceeding": "It was a proceeding within BSA s 170(2) to which the Indian Evidence Act applied.",
+        "noOffence": "The charged conduct violated no applicable offence-creating law in force when it occurred.",
+        "higherPenalty": "The proposed penalty exceeds the then-permissible maximum for the same offence, measured on a comparable basis."
+      }
+    },
+    "remission": {
+      "title": "Remission jurisdiction",
+      "facts": {
+        "crpc": "CrPC s 432 governs the remission application for a sentence for an offence.",
+        "stateLimb": "The State limb applies under s 432(7)(b).",
+        "sentencedElsewhere": "The place of sentence is in a different State from the State of the offence.",
+        "custodyElsewhere": "The present prison is in a different State from the place of sentence."
+      }
+    },
+    "corporate": {
+      "title": "Corporate criminal liability",
+      "facts": {
+        "direct": "The case concerns direct corporate liability for a mens rea offence at the CrPC s 482 threshold.",
+        "acting": "The allegations plausibly indicate a person acted for the company.",
+        "offence": "The alleged act is referable to the charged offence.",
+        "mind": "The allegations plausibly indicate the requisite mental state in context.",
+        "unnamed": "The individual has not been identified by name.",
+        "unjoined": "The individual has not been arraigned."
+      }
+    },
+    "hearing": {
+      "title": "Hearing & natural justice",
+      "facts": {
+        "breach": "A right to a hearing was breached.",
+        "ordinary": "The claim concerns an ordinary safeguard; the special mandatory public-interest branch has been excluded.",
+        "nonfutile": "The court has made no finding of an inevitable outcome without prejudice.",
+        "actual": "The breach caused actual prejudice.",
+        "likely": "There is a definite inference of likely prejudice."
+      }
+    },
+    "ownWrong": {
+      "title": "Abatement & reporting a death",
+      "facts": {
+        "aware": "The pleader came to know of the client's death while the suit was pending.",
+        "omittedReport": "The pleader failed to inform the court as required by Order XXII Rule 10A.",
+        "caused": "The reporting failure caused the abatement relied upon.",
+        "benefit": "The party now seeks the benefit of that abatement."
+      }
+    },
+    "mining": {
+      "title": "Interpretation of a mining tariff",
+      "facts": {
+        "entry": "The disputed provision is the specific Madhya Pradesh electricity-duty mining explanation considered in Manganese Ore India.",
+        "mine": "The work is carried out in the mine.",
+        "adjoining": "The work is carried out at an adjoining site.",
+        "asMined": "The work is linked to the marketability, sale or transport of the mineral as mined.",
+        "noNew": "The process does not create a distinct commercial article."
+      }
+    },
+    "document": {
+      "title": "Withheld documents & inference",
+      "facts": {
+        "oldEvidence": "The Evidence Act and CPC procedural setting in Ibrahim Uddin apply.",
+        "relevant": "The withheld document is material to a pleaded issue.",
+        "possession": "Possession by the party against whom inference is sought is shown.",
+        "unexplained": "The document was withheld without adequate explanation.",
+        "diligence": "Applicable steps for disclosure, notice and diligence have been satisfied.",
+        "support": "Supporting evidence for the underlying claim is available."
+      }
+    }
+  },
+  "sources": {
+    "rajnesh": {
+      "title": "Rajnesh v Neha, Criminal Appeal 730/2020",
+      "url": "https://api.sci.gov.in/supremecourt/2018/37875/37875_2018_39_1501_24602_Judgement_04-Nov-2020.pdf"
+    },
+    "bnss": {
+      "title": "BNSS, 2023, s 531(2)(a)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20099/1/eng.pdf"
+    },
+    "bsa": {
+      "title": "Bharatiya Sakshya Adhiniyam, 2023, s 170(2)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa202347.pdf"
+    },
+    "bilkis": {
+      "title": "Bilkis Yakub Rasool v Union of India, 2024 INSC 24",
+      "url": "https://api.sci.gov.in/supremecourt/2022/38741/38741_2022_12_1501_49383_Judgement_08-Jan-2024.pdf"
+    },
+    "sanofi": {
+      "title": "Sanofi India Ltd v CBI, 2026 INSC 957",
+      "url": "https://www.sci.gov.in/view-pdf/?diary_no=133492019&from=latest_judgements_order&order_date=2026-09-07&type=j"
+    },
+    "constitution": {
+      "title": "Constitution of India",
+      "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    },
+    "hearing": {
+      "title": "Chairman, State Bank of India v. M.J. James (2021)",
+      "url": "https://api.sci.gov.in/supremecourt/2009/7703/7703_2009_13_1501_31329_Judgement_16-Nov-2021.pdf#page=21"
+    },
+    "ownWrong": {
+      "title": "Binod Pathak v. Shankar Choudhary, 2025 INSC 842",
+      "url": "https://api.sci.gov.in/supremecourt/2014/42007/42007_2014_9_1501_62294_Judgement_14-Jul-2025.pdf#page=26"
+    },
+    "mining": {
+      "title": "Manganese Ore India Ltd. v. State of M.P. (2016)",
+      "url": "https://api.sci.gov.in/supremecourt/2012/7560/7560_2012_Judgement_10-Nov-2016.pdf#page=20"
+    },
+    "document": {
+      "title": "Union of India v. Ibrahim Uddin (2012) 8 SCC 148",
+      "url": "https://api.sci.gov.in/jonew/judis/39412.pdf#page=13"
+    }
+  },
+  "rules": {
+    "disclose": {
+      "topic": "maintenance",
+      "title": "Seek disclosure of the earlier proceeding and its orders",
+      "expr": {
+        "all": [
+          {
+            "fact": "prior"
+          },
+          {
+            "fact": "later"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a)(ii), p 55",
+      "counter": "The earlier matter or its orders may already have been fully disclosed.",
+      "evidence": "Identify the earlier case number, parties and orders. A pending proceeding may have no award.",
+      "kind": "Direct application"
+    },
+    "adjust": {
+      "topic": "maintenance",
+      "title": "Ask the later court to consider adjustment of the prior award",
+      "expr": {
+        "all": [
+          {
+            "use": "disclose"
+          },
+          {
+            "fact": "award"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a)(i)–(ii), p 55",
+      "counter": "Different beneficiaries, periods or heads of relief can change the adjustment.",
+      "evidence": "Compare both orders by beneficiary, period and amount. Distinguish sums awarded from payments actually made.",
+      "kind": "Direct application"
+    },
+    "variation": {
+      "topic": "maintenance",
+      "title": "Take the request to vary the earlier order to the earlier proceeding",
+      "expr": {
+        "all": [
+          {
+            "use": "disclose"
+          },
+          {
+            "fact": "vary"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a)(iii), p 55",
+      "counter": "A later court may be assessing a distinct or additional claim.",
+      "evidence": "Identify the specific clause of the earlier order whose variation is sought.",
+      "kind": "Direct application"
+    },
+    "production": {
+      "topic": "maintenance",
+      "title": "Seek leave for targeted production concerning the disputed declaration",
+      "expr": {
+        "all": [
+          {
+            "fact": "dispute"
+          },
+          {
+            "fact": "material"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B II(f), p 36",
+      "counter": "The opposing party may challenge relevance, scope or whether the documents are in its control.",
+      "evidence": "Set out the exact affidavit item, the document, and why it can resolve the dispute.",
+      "kind": "Direct application"
+    },
+    "supplement": {
+      "topic": "maintenance",
+      "title": "Tender a supplementary financial affidavit",
+      "expr": {
+        "any": [
+          {
+            "fact": "changed"
+          },
+          {
+            "fact": "newInfo"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B II(g), p 36",
+      "counter": "The change may be immaterial or the information may already appear in the record.",
+      "evidence": "Date the change or identify the new information and attach the supporting record.",
+      "kind": "Direct application"
+    },
+    "twoDirections": {
+      "topic": "maintenance",
+      "title": "Seek both consideration of adjustment and leave for targeted production",
+      "expr": {
+        "all": [
+          {
+            "use": "adjust"
+          },
+          {
+            "use": "production"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a) and II(f)",
+      "counter": "Each request has independent conditions. A prior award alone does not make every financial record relevant.",
+      "evidence": "Frame the two prayers separately and identify the disputed financial declaration.",
+      "kind": "Combined submission"
+    },
+    "supplementAdjustment": {
+      "topic": "maintenance",
+      "title": "Put updated evidence before the court considering the prior award",
+      "expr": {
+        "all": [
+          {
+            "use": "adjust"
+          },
+          {
+            "use": "supplement"
+          }
+        ]
+      },
+      "source": "rajnesh",
+      "pinpoint": "Part B VI(a) and II(g)",
+      "counter": "The new material may make no difference to the prior award or the later claim.",
+      "evidence": "Explain the dates and the limited inference the new material supports.",
+      "kind": "Combined submission"
+    },
+    "procedure": {
+      "topic": "transition",
+      "title": "Invoke the CrPC saving for that pending matter",
+      "expr": {
+        "all": [
+          {
+            "fact": "pending"
+          },
+          {
+            "fact": "named"
+          }
+        ]
+      },
+      "source": "bnss",
+      "pinpoint": "s 531(2)(a)",
+      "counter": "A later, distinct application or proceeding can require a different transition analysis.",
+      "evidence": "Produce the filing or institution record, type of matter and the order sheet showing pendency.",
+      "kind": "Direct application"
+    },
+    "evidence": {
+      "topic": "transition",
+      "title": "Invoke the Evidence Act saving for that pending matter",
+      "expr": {
+        "all": [
+          {
+            "fact": "pending"
+          },
+          {
+            "fact": "proceeding"
+          }
+        ]
+      },
+      "source": "bsa",
+      "pinpoint": "s 170(2)",
+      "counter": "An event date by itself does not establish pendency or applicability to the proceeding.",
+      "evidence": "Identify the specific pending proceeding and the evidentiary issue.",
+      "kind": "Direct application"
+    },
+    "bothSavings": {
+      "topic": "transition",
+      "title": "Request separate findings on the applicable procedural and evidence regimes",
+      "expr": {
+        "all": [
+          {
+            "use": "procedure"
+          },
+          {
+            "use": "evidence"
+          }
+        ]
+      },
+      "source": "bsa",
+      "pinpoint": "s 170(2), read alongside BNSS s 531(2)(a)",
+      "counter": "A finding about one statute does not establish the predicates of the other.",
+      "evidence": "Tie each saving to the same docket, relevant date and proceeding.",
+      "kind": "Combined submission"
+    },
+    "sentenceState": {
+      "topic": "remission",
+      "title": "Identify the sentencing State as the appropriate government",
+      "expr": {
+        "all": [
+          {
+            "fact": "crpc"
+          },
+          {
+            "fact": "stateLimb"
+          }
+        ]
+      },
+      "source": "bilkis",
+      "pinpoint": "¶¶33.2, 33.6–33.9",
+      "counter": "Section 432(7)(a) assigns some matters to the Union.",
+      "evidence": "Check the sentencing order and the matter to which executive power extends.",
+      "kind": "Direct application"
+    },
+    "distinguishState": {
+      "topic": "remission",
+      "title": "Distinguish the competing State from the sentencing State",
+      "expr": {
+        "all": [
+          {
+            "use": "sentenceState"
+          },
+          {
+            "any": [
+              {
+                "fact": "sentencedElsewhere"
+              },
+              {
+                "fact": "custodyElsewhere"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "bilkis",
+      "pinpoint": "¶¶33.6–33.9",
+      "counter": "The competing State may in fact also be the sentencing State.",
+      "evidence": "Identify the proposed authority, sentencing court, offence location and custody order.",
+      "kind": "Direct application"
+    },
+    "pleadings": {
+      "topic": "corporate",
+      "title": "Argue that the three pleading elements are present",
+      "expr": {
+        "all": [
+          {
+            "fact": "direct"
+          },
+          {
+            "fact": "acting"
+          },
+          {
+            "fact": "offence"
+          },
+          {
+            "fact": "mind"
+          }
+        ]
+      },
+      "source": "sanofi",
+      "pinpoint": "¶¶194–198",
+      "counter": "Each allegation may still be tested for plausibility in its specific statutory and factual context.",
+      "evidence": "Map each allegation to the person’s role, the act, and the mental-state element.",
+      "kind": "Direct application"
+    },
+    "identity": {
+      "topic": "corporate",
+      "title": "Answer a naming or joinder objection at this threshold",
+      "expr": {
+        "all": [
+          {
+            "use": "pleadings"
+          },
+          {
+            "any": [
+              {
+                "fact": "unnamed"
+              },
+              {
+                "fact": "unjoined"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "sanofi",
+      "pinpoint": "¶¶194–198",
+      "counter": "Specific statutory requirements and other grounds for quashing remain open.",
+      "evidence": "Identify the actual objection and confine the answer to this direct-liability screening question.",
+      "kind": "Direct application"
+    },
+    "retrospectiveConviction": {
+      "topic": "transition",
+      "title": "Object to conviction for conduct that was lawful when done",
+      "expr": {
+        "fact": "noOffence"
+      },
+      "source": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counter": "The opposing party may identify an earlier operative offence covering that conduct. The later provision’s number alone does not resolve this.",
+      "evidence": "Compare the dated conduct, territorial scope, operative law and offence elements.",
+      "kind": "Direct application"
+    },
+    "retrospectivePenalty": {
+      "topic": "transition",
+      "title": "Object to the increase in the proposed penalty",
+      "expr": {
+        "fact": "higherPenalty"
+      },
+      "source": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counter": "The penalties might not be comparable, or the earlier regime may already have permitted the proposed penalty.",
+      "evidence": "Produce both penalty texts and the legally relevant dates.",
+      "kind": "Direct application"
+    },
+    "timingObjection": {
+      "topic": "transition",
+      "title": "Raise the Article 20(1) temporal protection on an established ground",
+      "expr": {
+        "any": [
+          {
+            "use": "retrospectiveConviction"
+          },
+          {
+            "use": "retrospectivePenalty"
+          }
+        ]
+      },
+      "source": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counter": "A change in procedure, without either constitutional predicate, does not support this particular objection.",
+      "evidence": "Specify which limb is engaged, and whether the issue concerns conviction or sentence.",
+      "kind": "Direct application"
+    },
+    "hearingGround": {
+      "topic": "hearing",
+      "title": "Raise a prejudice-based hearing objection",
+      "expr": {
+        "all": [
+          {
+            "fact": "breach"
+          },
+          {
+            "fact": "ordinary"
+          },
+          {
+            "fact": "nonfutile"
+          },
+          {
+            "any": [
+              {
+                "fact": "actual"
+              },
+              {
+                "fact": "likely"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "hearing",
+      "pinpoint": "Paras 25–26, quoting Sudhir Kumar Singh, para 39(1)–(5)",
+      "evidence": "For an ordinary hearing violation, actual prejudice or a definite inference of its likelihood can support a challenge. A court can decline futile remand on admitted or indisputable facts admitting only one outcome.",
+      "counter": "The decision-maker who denied a hearing cannot make the judicial futility finding. Mandatory safeguards enacted in the public interest require a separate analysis. The model evaluates a ground for review.",
+      "kind": "Indian application of Audi alteram partem",
+      "maxim": "broom-p113"
+    },
+    "ownWrongGround": {
+      "topic": "ownWrong",
+      "title": "Object to obtaining an advantage from the causative reporting failure",
+      "expr": {
+        "all": [
+          {
+            "fact": "aware"
+          },
+          {
+            "fact": "omittedReport"
+          },
+          {
+            "fact": "caused"
+          },
+          {
+            "fact": "benefit"
+          }
+        ]
+      },
+      "source": "ownWrong",
+      "pinpoint": "Paras 49–52, especially para 51",
+      "evidence": "When a pleader fails to report the known death of the client under Order XXII Rule 10A CPC, the party relying on that failure cannot claim an abatement caused by it as an advantage.",
+      "counter": "The causal finding matters. This rule addresses an objection founded on the reporting failure. A separate ground of abatement or the ultimate substitution decision requires its own analysis.",
+      "kind": "Indian application of Nullus commodum capere potest de injuria sua propria",
+      "maxim": "broom-p279"
+    },
+    "miningGround": {
+      "topic": "mining",
+      "title": "Read processing in its mining context",
+      "expr": {
+        "all": [
+          {
+            "fact": "entry"
+          },
+          {
+            "any": [
+              {
+                "fact": "mine"
+              },
+              {
+                "fact": "adjoining"
+              }
+            ]
+          },
+          {
+            "fact": "asMined"
+          },
+          {
+            "fact": "noNew"
+          }
+        ]
+      },
+      "source": "mining",
+      "pinpoint": "Paras 17–20, especially para 20",
+      "evidence": "Within the Madhya Pradesh electricity-duty mining entry examined here, the surrounding words narrow processing to mine-linked work on minerals as mined. Making a distinct commercial product falls outside that sense.",
+      "counter": "Scope is the particular mining explanation in the judgment and its processing limb. Other tariffs and other statutes may use the term differently.",
+      "kind": "Indian application of Noscitur a sociis",
+      "maxim": "broom-p588"
+    },
+    "documentGround": {
+      "topic": "document",
+      "title": "Invite the court to consider a discretionary adverse inference",
+      "expr": {
+        "all": [
+          {
+            "fact": "oldEvidence"
+          },
+          {
+            "fact": "relevant"
+          },
+          {
+            "fact": "possession"
+          },
+          {
+            "fact": "unexplained"
+          },
+          {
+            "fact": "diligence"
+          },
+          {
+            "fact": "support"
+          }
+        ]
+      },
+      "source": "document",
+      "pinpoint": "Paras 6, 9, 14–16",
+      "evidence": "For a withheld document, the court weighs its relevance to the pleadings, possession, the explanation, procedural diligence and the available evidence before considering a discretionary adverse inference.",
+      "counter": "This is a contextual application of the principle underlying Broom’s heading. It does not require proof of intentional destruction. The old Evidence Act and the CPC procedure in the judgment identify the scope. A separate factual burden or remedy still requires proof.",
+      "kind": "Indian application of Omnia praesumuntur contra spoliatorem",
+      "maxim": "broom-p938"
+    }
+  }
+}

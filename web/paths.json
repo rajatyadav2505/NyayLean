@@ -1,0 +1,232 @@
+{
+  "disclose": [
+    [
+      "f:prior",
+      "f:later",
+      "r:disclose"
+    ]
+  ],
+  "adjust": [
+    [
+      "f:prior",
+      "f:later",
+      "r:disclose",
+      "f:award",
+      "r:adjust"
+    ]
+  ],
+  "variation": [
+    [
+      "f:prior",
+      "f:later",
+      "r:disclose",
+      "f:vary",
+      "r:variation"
+    ]
+  ],
+  "production": [
+    [
+      "f:dispute",
+      "f:material",
+      "r:production"
+    ]
+  ],
+  "supplement": [
+    [
+      "f:changed",
+      "r:supplement"
+    ],
+    [
+      "f:newInfo",
+      "r:supplement"
+    ]
+  ],
+  "twoDirections": [
+    [
+      "f:prior",
+      "f:later",
+      "r:disclose",
+      "f:award",
+      "r:adjust",
+      "f:dispute",
+      "f:material",
+      "r:production",
+      "r:twoDirections"
+    ]
+  ],
+  "supplementAdjustment": [
+    [
+      "f:prior",
+      "f:later",
+      "r:disclose",
+      "f:award",
+      "r:adjust",
+      "f:changed",
+      "r:supplement",
+      "r:supplementAdjustment"
+    ],
+    [
+      "f:prior",
+      "f:later",
+      "r:disclose",
+      "f:award",
+      "r:adjust",
+      "f:newInfo",
+      "r:supplement",
+      "r:supplementAdjustment"
+    ]
+  ],
+  "procedure": [
+    [
+      "f:pending",
+      "f:named",
+      "r:procedure"
+    ]
+  ],
+  "evidence": [
+    [
+      "f:pending",
+      "f:proceeding",
+      "r:evidence"
+    ]
+  ],
+  "bothSavings": [
+    [
+      "f:pending",
+      "f:named",
+      "r:procedure",
+      "f:pending",
+      "f:proceeding",
+      "r:evidence",
+      "r:bothSavings"
+    ]
+  ],
+  "sentenceState": [
+    [
+      "f:crpc",
+      "f:stateLimb",
+      "r:sentenceState"
+    ]
+  ],
+  "distinguishState": [
+    [
+      "f:crpc",
+      "f:stateLimb",
+      "r:sentenceState",
+      "f:sentencedElsewhere",
+      "r:distinguishState"
+    ],
+    [
+      "f:crpc",
+      "f:stateLimb",
+      "r:sentenceState",
+      "f:custodyElsewhere",
+      "r:distinguishState"
+    ]
+  ],
+  "pleadings": [
+    [
+      "f:direct",
+      "f:acting",
+      "f:offence",
+      "f:mind",
+      "r:pleadings"
+    ]
+  ],
+  "identity": [
+    [
+      "f:direct",
+      "f:acting",
+      "f:offence",
+      "f:mind",
+      "r:pleadings",
+      "f:unnamed",
+      "r:identity"
+    ],
+    [
+      "f:direct",
+      "f:acting",
+      "f:offence",
+      "f:mind",
+      "r:pleadings",
+      "f:unjoined",
+      "r:identity"
+    ]
+  ],
+  "retrospectiveConviction": [
+    [
+      "f:noOffence",
+      "r:retrospectiveConviction"
+    ]
+  ],
+  "retrospectivePenalty": [
+    [
+      "f:higherPenalty",
+      "r:retrospectivePenalty"
+    ]
+  ],
+  "timingObjection": [
+    [
+      "f:noOffence",
+      "r:retrospectiveConviction",
+      "r:timingObjection"
+    ],
+    [
+      "f:higherPenalty",
+      "r:retrospectivePenalty",
+      "r:timingObjection"
+    ]
+  ],
+  "hearingGround": [
+    [
+      "f:breach",
+      "f:ordinary",
+      "f:nonfutile",
+      "f:actual",
+      "r:hearingGround"
+    ],
+    [
+      "f:breach",
+      "f:ordinary",
+      "f:nonfutile",
+      "f:likely",
+      "r:hearingGround"
+    ]
+  ],
+  "ownWrongGround": [
+    [
+      "f:aware",
+      "f:omittedReport",
+      "f:caused",
+      "f:benefit",
+      "r:ownWrongGround"
+    ]
+  ],
+  "miningGround": [
+    [
+      "f:entry",
+      "f:mine",
+      "f:asMined",
+      "f:noNew",
+      "r:miningGround"
+    ],
+    [
+      "f:entry",
+      "f:adjoining",
+      "f:asMined",
+      "f:noNew",
+      "r:miningGround"
+    ]
+  ],
+  "documentGround": [
+    [
+      "f:oldEvidence",
+      "f:relevant",
+      "f:possession",
+      "f:unexplained",
+      "f:diligence",
+      "f:support",
+      "r:documentGround"
+    ]
+  ]
+}

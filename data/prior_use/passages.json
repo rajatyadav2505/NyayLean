@@ -1,0 +1,148 @@
+{
+  "asOf": "2026-12-10",
+  "cases": {
+    "rajdeep": {
+      "case": "Rajdeep Singh v Rajsher Singh & Anr.",
+      "citation": "Civil appeal arising from SLP(C) 18915/2024",
+      "date": "2025-02-11",
+      "url": "https://www.sci.gov.in/sci-get-pdf/?diary_no=360902024&from=latest_judgements_order&order_date=2025-02-11&type=fo",
+      "reviewed": "¶¶14(i), 14(iii), 15(ii), 18 and 23–27"
+    },
+    "bilkis": {
+      "case": "Bilkis Yakub Rasool v Union of India",
+      "citation": "2024 INSC 24",
+      "date": "2024-01-08",
+      "url": "https://api.sci.gov.in/supremecourt/2022/38741/38741_2022_12_1501_49383_Judgement_08-Jan-2024.pdf",
+      "reviewed": "¶¶6, 7–7.2 and 33.8–33.9"
+    },
+    "sanofi": {
+      "case": "Sanofi India Ltd v Central Bureau of Investigation",
+      "citation": "2026 INSC 957",
+      "date": "2026-09-07",
+      "url": "https://www.sci.gov.in/view-pdf/?diary_no=133492019&from=latest_judgements_order&order_date=2026-09-07&type=j",
+      "reviewed": "¶¶10(d)–(e), 12(a), 194–199"
+    },
+    "wildlife": {
+      "case": "Karanartham Viramah Foundation v Union of India",
+      "citation": "MA Diary 32519/2026",
+      "date": "2026-12-03",
+      "url": "https://api.sci.gov.in/supremecourt/2026/32519/32519_2026_10_301_76890_Order_03-Dec-2026.pdf",
+      "reviewed": "¶¶1–2, 9"
+    },
+    "rajnesh": {
+      "case": "Rajnesh v Neha",
+      "citation": "Criminal Appeal 730/2020",
+      "date": "2020-11-04",
+      "url": "https://api.sci.gov.in/supremecourt/2018/37875/37875_2018_39_1501_24602_Judgement_04-Nov-2020.pdf",
+      "reviewed": "Part B, final directions VI(a)(i)–(iii), printed p. 55"
+    }
+  },
+  "records": [
+    {
+      "id": "rajdeep-father",
+      "caseId": "rajdeep",
+      "kind": "submission",
+      "side": "Senior counsel for the appellant father",
+      "position": "supports",
+      "rules": [
+        "adjust"
+      ],
+      "pinpoint": "¶14(i), (iii); recorded again at ¶18",
+      "text": "The father sought credit against the family-court maintenance decree for earlier Domestic Violence Act payments. He argued that some of those payments had supported the child and that cumulative awards duplicated that support.",
+      "treatment": "The Court allowed a limited ₹15,000 monthly adjustment on the child’s decree. It preserved the separate award to the mother.",
+      "treatmentPinpoint": "¶¶23–27",
+      "terms": "maintenance set off setoff adjustment prior award overlapping payments HAMA DV father"
+    },
+    {
+      "id": "rajdeep-child",
+      "caseId": "rajdeep",
+      "kind": "submission",
+      "side": "Counsel for respondent no. 1, the son",
+      "position": "opposes",
+      "rules": [
+        "adjust"
+      ],
+      "pinpoint": "¶15(ii); ¶18",
+      "text": "The son resisted adjustment. He argued that his own claim under HAMA and his mother’s DV Act award belonged to different claimants.",
+      "treatment": "The Court rejected a blanket refusal of credit on these facts and granted only a partial adjustment.",
+      "treatmentPinpoint": "¶¶23–26",
+      "terms": "maintenance set off setoff adjustment different beneficiaries mother child HAMA DV"
+    },
+    {
+      "id": "bilkis-jurisdiction",
+      "caseId": "bilkis",
+      "kind": "submission",
+      "side": "Shobha Gupta, counsel for the petitioner Bilkis Yakub Rasool",
+      "position": "supports",
+      "rules": [
+        "sentenceState",
+        "distinguishState"
+      ],
+      "pinpoint": "¶¶6, 7.1–7.2",
+      "text": "The petitioner argued that section 432(7)(b) gave Maharashtra, where the accused were tried and sentenced, jurisdiction to consider remission. She challenged Gujarat’s orders even though the crime had occurred there.",
+      "treatment": "The Court held that Maharashtra was the appropriate government and that Gujarat lacked jurisdiction.",
+      "treatmentPinpoint": "¶¶33.8–33.9",
+      "terms": "remission sentencing state appropriate government transfer jurisdiction place of offence"
+    },
+    {
+      "id": "sanofi-company",
+      "caseId": "sanofi",
+      "kind": "submission",
+      "side": "Counsel for the appellant company",
+      "position": "opposes",
+      "rules": [
+        "identity"
+      ],
+      "pinpoint": "¶10(d)–(e)",
+      "text": "The company sought quashing because the prosecution had neither identified nor joined an individual whose guilty mind could be attributed to it.",
+      "treatment": "The Court rejected this ground for threshold quashing, assessed the allegations and dismissed the appeal.",
+      "treatmentPinpoint": "¶¶194–199",
+      "terms": "corporate liability arraignment joinder identification mens rea quashing company"
+    },
+    {
+      "id": "sanofi-cbi",
+      "caseId": "sanofi",
+      "kind": "submission",
+      "side": "CBI, respondent, in its counter-affidavit",
+      "position": "supports",
+      "rules": [
+        "identity"
+      ],
+      "pinpoint": "¶12(a)",
+      "text": "CBI argued that the company could face prosecution even without identifying or individually arraigning an employee.",
+      "treatment": "The Court accepted this threshold proposition for section 482 CrPC and left proof of attribution to trial.",
+      "treatmentPinpoint": "¶¶194–199",
+      "terms": "corporate liability arraignment naming joinder identification mens rea quashing company"
+    },
+    {
+      "id": "wildlife-reference",
+      "caseId": "wildlife",
+      "kind": "submission",
+      "side": "Santosh Paul, senior counsel for the applicant",
+      "position": "issue only",
+      "rules": [],
+      "pinpoint": "¶¶1–2",
+      "text": "The applicant requested a larger bench. Counsel argued that an earlier order on animal imports had overlooked section 49J(2) of the Wild Life (Protection) Act and the Poonawala judgment.",
+      "treatment": "The Court directed that the papers go to the Chief Justice for consideration of a larger bench. This order records a procedural outcome on the reference request.",
+      "treatmentPinpoint": "¶9",
+      "terms": "wildlife animal imports CITES referral larger bench section 49J(2) Poonawala"
+    },
+    {
+      "id": "rajnesh-directions",
+      "caseId": "rajnesh",
+      "kind": "holding",
+      "side": "Supreme Court directions",
+      "position": "court only",
+      "rules": [
+        "adjust",
+        "disclose",
+        "variation"
+      ],
+      "pinpoint": "Part B VI(a)(i)–(iii), printed p. 55",
+      "text": "For successive maintenance claims, the later court considers the earlier award, the applicant discloses the earlier proceeding and orders, and modification of the earlier order belongs in its originating proceeding.",
+      "treatment": "The judgment states these general directions. This passage attributes the propositions to the bench.",
+      "treatmentPinpoint": "Part B VI(a)(i)–(iii), printed p. 55",
+      "terms": "maintenance disclose disclosure adjustment set off setoff variation earlier proceeding modification"
+    }
+  ]
+}

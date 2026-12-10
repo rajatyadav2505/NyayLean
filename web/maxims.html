@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="Explore Indian statutes, Supreme Court judgments and their formal models in Lean 4.">
+  <title>Legal maxims · NyayLean</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./maxims.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html#explorer" aria-label="NyayLean home"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation">
+      <a id="nav-explorer" href="./index.html#explorer">Explorer</a>
+      <a id="nav-status" href="./status.html">Legal status</a>
+      <a id="nav-arguments" href="./index.html#arguments">Arguments</a>
+      <a id="nav-constitution" href="./constitution.html">Constitution &amp; conflicts</a>
+      <a id="nav-maxims" href="./maxims.html" aria-current="page">Maxims</a>
+      <a id="nav-international" href="./index.html#international">International</a>
+    </nav>
+    <details class="mobile-nav"><summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="./index.html#explorer" data-view="explorer">Explorer</a>
+        <a href="./status.html">Legal status</a>
+        <a href="./index.html#arguments" data-view="arguments">Arguments</a>
+        <a href="./constitution.html">Constitution &amp; conflicts</a>
+        <a href="./maxims.html" aria-current="page">Maxims</a>
+        <a href="./index.html#international" data-view="international">International</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-title">
+      <h1>Legal maxims<span>.</span></h1>
+      <p>Read Broom’s index alongside Indian decisions that apply its principles.</p>
+    </header>
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true"></span><label for="search" class="sr">Search legal maxims</label>
+      <input type="search" id="search" placeholder="Search a maxim, English gloss, chapter or Indian case…" autocomplete="off">
+    </div>
+    <div class="maxim-controls">
+      <div><label for="maxim-register">Register</label><select id="maxim-register"><option value="chapters">Chapter headwords</option><option value="alphabet">Alphabetical register · source OCR</option></select></div>
+      <div id="chapter-control"><label for="chapter">Chapter</label><select id="chapter"><option value="">All chapters</option></select></div>
+      <label><input type="checkbox" id="india-only"> With a cited Indian application</label>
+    </div>
+    <div class="explore-grid">
+      <section class="result-panel" aria-label="Maxim index"><p id="maxim-count" class="list-meta" role="status">Loading the index…</p>
+        <ol id="maxim-list" aria-label="Matching maxims"></ol><div id="maxim-pages"></div>
+      </section>
+      <article id="maxim-detail" class="record-panel" tabindex="-1" aria-label="Selected maxim"></article>
+    </div>
+    <noscript><p>Enable JavaScript to use the index. <a href="https://archive.org/details/cu31924022835551">Read Broom’s complete volume ↗</a></p></noscript>
+  </main>
+  <footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer>
+</body>
+</html>

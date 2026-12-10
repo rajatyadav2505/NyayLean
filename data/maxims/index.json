@@ -1,0 +1,947 @@
+[
+  {
+    "id": "broom-p1",
+    "latin": "Salus populi suprema lex",
+    "gloss": "The welfare of the people is the highest law.",
+    "page": 1,
+    "chapter": "I · Rules founded on public policy",
+    "contents_leaf": 18,
+    "text_leaf": 86
+  },
+  {
+    "id": "broom-p11",
+    "latin": "Necessitas inducit privilegium quoad jura privata",
+    "gloss": "Necessity gives rise to a privilege affecting private rights.",
+    "page": 11,
+    "chapter": "I · Rules founded on public policy",
+    "contents_leaf": 18,
+    "text_leaf": 94
+  },
+  {
+    "id": "broom-p19",
+    "latin": "Summa ratio est quae pro religione facit",
+    "gloss": "The strongest reason favours what religion requires.",
+    "page": 19,
+    "chapter": "I · Rules founded on public policy",
+    "contents_leaf": 18,
+    "text_leaf": 100
+  },
+  {
+    "id": "broom-p21",
+    "latin": "Dies Dominicus non est juridicus",
+    "gloss": "Sunday is not a judicial day.",
+    "page": 21,
+    "chapter": "I · Rules founded on public policy",
+    "contents_leaf": 18,
+    "text_leaf": 102
+  },
+  {
+    "id": "broom-p27",
+    "latin": "Leges posteriores priores contrarias abrogant",
+    "gloss": "Later laws repeal earlier laws that conflict with them.",
+    "page": 27,
+    "chapter": "I · Rules of legislative policy",
+    "contents_leaf": 18,
+    "text_leaf": 106
+  },
+  {
+    "id": "broom-p34",
+    "latin": "Nova constitutio futuris formam imponere debet, non praeteritis",
+    "gloss": "A new enactment should govern future matters.",
+    "page": 34,
+    "chapter": "I · Rules of legislative policy",
+    "contents_leaf": 18,
+    "text_leaf": 112
+  },
+  {
+    "id": "broom-p43",
+    "latin": "Ad ea quae frequentius accidunt jura adaptantur",
+    "gloss": "Laws are adapted to what happens most frequently.",
+    "page": 43,
+    "chapter": "I · Rules of legislative policy",
+    "contents_leaf": 18,
+    "text_leaf": 118
+  },
+  {
+    "id": "broom-p47",
+    "latin": "Rex non debet esse sub homine, sed sub Deo et sub lege, quia lex facit regem",
+    "gloss": "The king is under God and the law, for the law makes the king.",
+    "page": 47,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 122
+  },
+  {
+    "id": "broom-p50",
+    "latin": "Rex nunquam moritur",
+    "gloss": "The king never dies.",
+    "page": 50,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 124
+  },
+  {
+    "id": "broom-p52",
+    "latin": "Rex non potest peccare",
+    "gloss": "The king can do no wrong.",
+    "page": 52,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 126
+  },
+  {
+    "id": "broom-p63",
+    "latin": "Non potest Rex gratiam facere cum injuria et damno aliorum",
+    "gloss": "The king cannot grant a favour to the injury and loss of others.",
+    "page": 63,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 134
+  },
+  {
+    "id": "broom-p65",
+    "latin": "Nullum tempus occurrit Regi",
+    "gloss": "Time does not run against the king.",
+    "page": 65,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 136
+  },
+  {
+    "id": "broom-p69",
+    "latin": "Quando jus Domini Regis et subditi concurrunt, jus Regis praeferri debet",
+    "gloss": "When the rights of the king and a subject compete, the king’s right should prevail.",
+    "page": 69,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 138
+  },
+  {
+    "id": "broom-p72",
+    "latin": "Roy n’est lié per ascun statute, si il ne soit expressement nosmé",
+    "gloss": "The king is bound by a statute only if expressly named.",
+    "page": 72,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 141
+  },
+  {
+    "id": "broom-p75",
+    "latin": "Nemo patriam in qua natus est exuere nec ligeantiae debitum ejurare possit",
+    "gloss": "One cannot cast off one’s native country or renounce the allegiance owed to it.",
+    "page": 75,
+    "chapter": "II · The Crown",
+    "contents_leaf": 18,
+    "text_leaf": 143
+  },
+  {
+    "id": "broom-p79",
+    "latin": "Boni judicis est ampliare jurisdictionem",
+    "gloss": "A good judge extends jurisdiction when the occasion requires it.",
+    "page": 79,
+    "chapter": "III · The judicial office",
+    "contents_leaf": 18,
+    "text_leaf": 147
+  },
+  {
+    "id": "broom-p85",
+    "latin": "De fide et officio judicis non recipitur quaestio, sed de scientia sive sit error juris sive facti",
+    "gloss": "A judge’s good faith and discharge of office are presumed, while an error of law or fact can be questioned.",
+    "page": 85,
+    "chapter": "III · The judicial office",
+    "contents_leaf": 18,
+    "text_leaf": 152
+  },
+  {
+    "id": "broom-p93",
+    "latin": "Qui jussu judicis aliquod fecerit non videtur dolo malo fecisse, quia parere necesse est",
+    "gloss": "One who acts under a judge’s order appears free of wrongful intent because obedience is required.",
+    "page": 93,
+    "chapter": "III · The judicial office",
+    "contents_leaf": 18,
+    "text_leaf": 157
+  },
+  {
+    "id": "broom-p102",
+    "latin": "Ad quaestionem facti non respondent judices, ad quaestionem legis non respondent juratores",
+    "gloss": "Jurors answer questions of fact and judges answer questions of law.",
+    "page": 102,
+    "chapter": "III · The judicial office",
+    "contents_leaf": 18,
+    "text_leaf": 164
+  },
+  {
+    "id": "broom-p111",
+    "latin": "In praesentia majoris cessat potentia minoris",
+    "gloss": "The lesser authority yields in the presence of the greater.",
+    "page": 111,
+    "chapter": "III · The judicial office",
+    "contents_leaf": 18,
+    "text_leaf": 172
+  },
+  {
+    "id": "broom-p113",
+    "latin": "Audi alteram partem",
+    "gloss": "Hear the other side.",
+    "page": 113,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 173
+  },
+  {
+    "id": "broom-p116",
+    "latin": "Nemo debet esse judex in propria sua causa",
+    "gloss": "No one should judge their own cause.",
+    "page": 116,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 176
+  },
+  {
+    "id": "broom-p122",
+    "latin": "Actus curiae neminem gravabit",
+    "gloss": "An act of the court should prejudice no one.",
+    "page": 122,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 180
+  },
+  {
+    "id": "broom-p126",
+    "latin": "Actus legis nemini est damnosus",
+    "gloss": "An act of the law injures no one.",
+    "page": 126,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 183
+  },
+  {
+    "id": "broom-p127",
+    "latin": "In fictione juris semper aequitas existit",
+    "gloss": "Equity underlies a legal fiction.",
+    "page": 127,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 184
+  },
+  {
+    "id": "broom-p130",
+    "latin": "Executio juris non habet injuriam",
+    "gloss": "Execution of the law does no legal wrong.",
+    "page": 130,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 187
+  },
+  {
+    "id": "broom-p133",
+    "latin": "Cursus curiae est lex curiae",
+    "gloss": "The practice of the court is its law.",
+    "page": 133,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 189
+  },
+  {
+    "id": "broom-p135",
+    "latin": "Consensus tollit errorem",
+    "gloss": "Consent removes error.",
+    "page": 135,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 191
+  },
+  {
+    "id": "broom-p139",
+    "latin": "Communis error facit jus",
+    "gloss": "Common error can sometimes acquire the force of law.",
+    "page": 139,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 194
+  },
+  {
+    "id": "broom-p142",
+    "latin": "De minimis non curat lex",
+    "gloss": "The law disregards trifles.",
+    "page": 142,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 196
+  },
+  {
+    "id": "broom-p147",
+    "latin": "Omnis innovatio plus novitate perturbat quam utilitate prodest",
+    "gloss": "An innovation may disturb more through novelty than it benefits through usefulness.",
+    "page": 147,
+    "chapter": "III · The mode of administering justice",
+    "contents_leaf": 19,
+    "text_leaf": 200
+  },
+  {
+    "id": "broom-p153",
+    "latin": "Ubi eadem ratio ibi idem jus",
+    "gloss": "Where the reason is the same, the same law applies.",
+    "page": 153,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 205
+  },
+  {
+    "id": "broom-p159",
+    "latin": "Cessante ratione legis cessat ipsa lex",
+    "gloss": "When the reason for the law ceases, the law itself ceases.",
+    "page": 159,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 210
+  },
+  {
+    "id": "broom-p163",
+    "latin": "De non apparentibus et non existentibus eadem est ratio",
+    "gloss": "A fact outside the court’s cognizance is treated as though it did not exist.",
+    "page": 163,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 213
+  },
+  {
+    "id": "broom-p166",
+    "latin": "Non potest adduci exceptio ejusdem rei cujus petitur dissolutio",
+    "gloss": "The very matter sought to be set aside cannot itself supply the objection to setting it aside.",
+    "page": 166,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 215
+  },
+  {
+    "id": "broom-p169",
+    "latin": "Allegans contraria non est audiendus",
+    "gloss": "One advancing contradictory positions should not be heard.",
+    "page": 169,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 217
+  },
+  {
+    "id": "broom-p174",
+    "latin": "Omne majus continet in se minus",
+    "gloss": "The greater includes the lesser.",
+    "page": 174,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 221
+  },
+  {
+    "id": "broom-p178",
+    "latin": "Quod ab initio non valet in tractu temporis non convalescit",
+    "gloss": "What is invalid at the outset gains no validity through the passage of time.",
+    "page": 178,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 224
+  },
+  {
+    "id": "broom-p184",
+    "latin": "Argumentum ab inconvenienti plurimum valet in lege",
+    "gloss": "An argument based on practical inconvenience carries great weight in law.",
+    "page": 184,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 230
+  },
+  {
+    "id": "broom-p187",
+    "latin": "Nimia subtilitas in jure reprobatur, et talis certitudo certitudinem confundit",
+    "gloss": "Excessive subtlety in law undermines certainty.",
+    "page": 187,
+    "chapter": "IV · Rules of logic",
+    "contents_leaf": 19,
+    "text_leaf": 232
+  },
+  {
+    "id": "broom-p191",
+    "latin": "Ubi jus ibi remedium",
+    "gloss": "Where there is a right, there is a remedy.",
+    "page": 191,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 235
+  },
+  {
+    "id": "broom-p212",
+    "latin": "Quod remedio destituitur ipsa re valet si culpa absit",
+    "gloss": "What lacks a remedy may avail of itself if the person seeking to enforce it is free from fault.",
+    "page": 212,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 251
+  },
+  {
+    "id": "broom-p216",
+    "latin": "In jure non remota causa sed proxima spectatur",
+    "gloss": "The law looks to the proximate cause.",
+    "page": 216,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 255
+  },
+  {
+    "id": "broom-p230",
+    "latin": "Actus Dei nemini facit injuriam",
+    "gloss": "An act of God causes no legal wrong.",
+    "page": 230,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 265
+  },
+  {
+    "id": "broom-p242",
+    "latin": "Lex non cogit ad impossibilia",
+    "gloss": "The law does not compel the impossible.",
+    "page": 242,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 275
+  },
+  {
+    "id": "broom-p253",
+    "latin": "Ignorantia facti excusat, ignorantia juris non excusat",
+    "gloss": "Ignorance of fact excuses. Ignorance of law does not.",
+    "page": 253,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 283
+  },
+  {
+    "id": "broom-p268",
+    "latin": "Volenti non fit injuria",
+    "gloss": "One who consents suffers no legal wrong from the matter consented to.",
+    "page": 268,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 295
+  },
+  {
+    "id": "broom-p279",
+    "latin": "Nullus commodum capere potest de injuria sua propria",
+    "gloss": "No one may profit from their own wrong.",
+    "page": 279,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 304
+  },
+  {
+    "id": "broom-p301",
+    "latin": "Acta exteriora indicant interiora secreta",
+    "gloss": "Outward acts reveal inward intentions.",
+    "page": 301,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 321
+  },
+  {
+    "id": "broom-p306",
+    "latin": "Actus non facit reum nisi mens sit rea",
+    "gloss": "An act does not make a person guilty unless the mind is guilty.",
+    "page": 306,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 325
+  },
+  {
+    "id": "broom-p327",
+    "latin": "Nemo debet bis vexari pro una et eadem causa",
+    "gloss": "No one should be twice vexed for the same cause.",
+    "page": 327,
+    "chapter": "V · Fundamental legal principles",
+    "contents_leaf": 19,
+    "text_leaf": 341
+  },
+  {
+    "id": "broom-p353",
+    "latin": "Qui prior est tempore, potior est jure",
+    "gloss": "Earlier in time, stronger in right.",
+    "page": 353,
+    "chapter": "VI · The mode of acquiring property",
+    "contents_leaf": 19,
+    "text_leaf": 361
+  },
+  {
+    "id": "broom-p365",
+    "latin": "Sic utere tuo ut alienum non laedas",
+    "gloss": "Use your property so as to avoid injuring another’s.",
+    "page": 365,
+    "chapter": "VI · Property, its rights and liabilities",
+    "contents_leaf": 19,
+    "text_leaf": 371
+  },
+  {
+    "id": "broom-p395",
+    "latin": "Cujus est solum ejus est usque ad coelum",
+    "gloss": "Ownership of the soil extends upwards to the heavens.",
+    "page": 395,
+    "chapter": "VI · Property, its rights and liabilities",
+    "contents_leaf": 19,
+    "text_leaf": 395
+  },
+  {
+    "id": "broom-p401",
+    "latin": "Quicquid plantatur solo solo cedit",
+    "gloss": "Whatever is affixed to the soil becomes part of it.",
+    "page": 401,
+    "chapter": "VI · Property, its rights and liabilities",
+    "contents_leaf": 19,
+    "text_leaf": 399
+  },
+  {
+    "id": "broom-p432",
+    "latin": "Domus sua cuique est tutissimum refugium",
+    "gloss": "One’s own home is one’s safest refuge.",
+    "page": 432,
+    "chapter": "VI · Property, its rights and liabilities",
+    "contents_leaf": 19,
+    "text_leaf": 423
+  },
+  {
+    "id": "broom-p442",
+    "latin": "Alienatio rei praefertur juri accrescendi",
+    "gloss": "Alienation of property is preferred to the right of survivorship.",
+    "page": 442,
+    "chapter": "VI · The transfer of property",
+    "contents_leaf": 20,
+    "text_leaf": 431
+  },
+  {
+    "id": "broom-p459",
+    "latin": "Cujus est dare ejus est disponere",
+    "gloss": "One who can give may determine the terms of the gift.",
+    "page": 459,
+    "chapter": "VI · The transfer of property",
+    "contents_leaf": 20,
+    "text_leaf": 444
+  },
+  {
+    "id": "broom-p465",
+    "latin": "Assignatus utitur jure auctoris",
+    "gloss": "An assignee takes the rights of the assignor.",
+    "page": 465,
+    "chapter": "VI · The transfer of property",
+    "contents_leaf": 20,
+    "text_leaf": 448
+  },
+  {
+    "id": "broom-p479",
+    "latin": "Cuicunque aliquis quid concedit concedere videtur et id sine quo res ipsa esse non potuit",
+    "gloss": "A grant includes what is necessary to give it effect.",
+    "page": 479,
+    "chapter": "VI · The transfer of property",
+    "contents_leaf": 20,
+    "text_leaf": 459
+  },
+  {
+    "id": "broom-p491",
+    "latin": "Accessorium non ducit sed sequitur suum principale",
+    "gloss": "An accessory follows its principal.",
+    "page": 491,
+    "chapter": "VI · The transfer of property",
+    "contents_leaf": 20,
+    "text_leaf": 469
+  },
+  {
+    "id": "broom-p498",
+    "latin": "Licet dispositio de interesse futuro sit inutilis tamen fieri potest declaratio praecedens quae sortiatur effectum interveniente novo actu",
+    "gloss": "A prior declaration about a future interest may take effect through a later act.",
+    "page": 498,
+    "chapter": "VI · The transfer of property",
+    "contents_leaf": 20,
+    "text_leaf": 474
+  },
+  {
+    "id": "broom-p505",
+    "latin": "Consensus, non concubitus, facit matrimonium",
+    "gloss": "Consent makes a marriage.",
+    "page": 505,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 480
+  },
+  {
+    "id": "broom-p515",
+    "latin": "Haeres legitimus est quem nuptiae demonstrant",
+    "gloss": "Under the common law discussed by Broom, marriage identifies the legitimate child.",
+    "page": 515,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 488
+  },
+  {
+    "id": "broom-p522",
+    "latin": "Nemo est haeres viventis",
+    "gloss": "No one is the heir of a living person.",
+    "page": 522,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 493
+  },
+  {
+    "id": "broom-p525",
+    "latin": "Non jus sed seisina facit stipitem",
+    "gloss": "Seisin establishes the stock of descent.",
+    "page": 525,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 495
+  },
+  {
+    "id": "broom-p527",
+    "latin": "Haereditas nunquam ascendit",
+    "gloss": "In the historical rule of descent, an inheritance never ascends lineally.",
+    "page": 527,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 497
+  },
+  {
+    "id": "broom-p532",
+    "latin": "Possessio fratris de feodo simplici facit sororem esse haeredem",
+    "gloss": "A brother’s possession of a fee simple makes the sister his heir.",
+    "page": 532,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 500
+  },
+  {
+    "id": "broom-p533",
+    "latin": "Personae conjuncta aequiparatur interesse proprio",
+    "gloss": "The interest of a close connection may sometimes be treated as one’s own.",
+    "page": 533,
+    "chapter": "VII · Marriage and descent",
+    "contents_leaf": 20,
+    "text_leaf": 501
+  },
+  {
+    "id": "broom-p540",
+    "latin": "Benignae faciendae sunt interpretationes propter simplicitatem laicorum ut res magis valeat quam pereat; et verba intentioni, non e contra, debent inservire",
+    "gloss": "Interpret lay instruments generously to give them effect. Words should serve the intention.",
+    "page": 540,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 506
+  },
+  {
+    "id": "broom-p577",
+    "latin": "Ex antecedentibus et consequentibus fit optima interpretatio",
+    "gloss": "The best interpretation comes from what precedes and follows.",
+    "page": 577,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 535
+  },
+  {
+    "id": "broom-p588",
+    "latin": "Noscitur a sociis",
+    "gloss": "A word is known by the company it keeps.",
+    "page": 588,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 544
+  },
+  {
+    "id": "broom-p594",
+    "latin": "Verba chartarum fortius accipiuntur contra proferentem",
+    "gloss": "Ambiguous terms of an instrument are construed most strongly against the party putting them forward.",
+    "page": 594,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 548
+  },
+  {
+    "id": "broom-p608",
+    "latin": "Ambiguitas verborum latens verificatione suppletur; nam quod ex facto oritur ambiguum verificatione facti tollitur",
+    "gloss": "A latent ambiguity arising from external facts can be resolved by proving those facts.",
+    "page": 608,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 560
+  },
+  {
+    "id": "broom-p619",
+    "latin": "Quoties in verbis nulla est ambiguitas, ibi nulla expositio contra verba fienda est",
+    "gloss": "Where words are unambiguous, an interpretation contrary to them should not be made.",
+    "page": 619,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 568
+  },
+  {
+    "id": "broom-p623",
+    "latin": "Certum est quod certum reddi potest",
+    "gloss": "That which can be made certain is certain.",
+    "page": 623,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 571
+  },
+  {
+    "id": "broom-p627",
+    "latin": "Utile per inutile non vitiatur",
+    "gloss": "The useful is not spoiled by the useless.",
+    "page": 627,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 574
+  },
+  {
+    "id": "broom-p629",
+    "latin": "Falsa demonstratio non nocet",
+    "gloss": "A false description need not defeat an otherwise sufficiently identified subject.",
+    "page": 629,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 576
+  },
+  {
+    "id": "broom-p646",
+    "latin": "Verba generalia restringuntur ad habilitatem rei vel personam",
+    "gloss": "General words are confined by their applicability to the thing or person in question.",
+    "page": 646,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 589
+  },
+  {
+    "id": "broom-p651",
+    "latin": "Expressio unius est exclusio alterius",
+    "gloss": "The express mention of one thing may imply the exclusion of another.",
+    "page": 651,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 593
+  },
+  {
+    "id": "broom-p669",
+    "latin": "Expressio eorum quae tacite insunt nihil operatur",
+    "gloss": "Expressly stating what is already implied adds nothing.",
+    "page": 669,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 607
+  },
+  {
+    "id": "broom-p673",
+    "latin": "Verba relata hoc maxime operantur per referentiam ut in eis inesse videntur",
+    "gloss": "Words incorporated by reference operate as if they were inserted in the instrument.",
+    "page": 673,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 610
+  },
+  {
+    "id": "broom-p680",
+    "latin": "Ad proximum antecedens fiat relatio nisi impediatur sententia",
+    "gloss": "Refer a qualification to the nearest antecedent unless the sense prevents it.",
+    "page": 680,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 615
+  },
+  {
+    "id": "broom-p682",
+    "latin": "Contemporanea expositio est optima et fortissima in lege",
+    "gloss": "A contemporaneous interpretation carries considerable weight.",
+    "page": 682,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 617
+  },
+  {
+    "id": "broom-p685",
+    "latin": "Qui haeret in litera haeret in cortice",
+    "gloss": "One who clings to the letter clings to the bark.",
+    "page": 685,
+    "chapter": "VIII · The interpretation of deeds and written instruments",
+    "contents_leaf": 20,
+    "text_leaf": 620
+  },
+  {
+    "id": "broom-p689",
+    "latin": "Modus et conventio vincunt legem",
+    "gloss": "The terms of an agreement may displace the default rule.",
+    "page": 689,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 20,
+    "text_leaf": 623
+  },
+  {
+    "id": "broom-p699",
+    "latin": "Quilibet potest renunciare juri pro se introducto",
+    "gloss": "A person may renounce a right introduced for their benefit.",
+    "page": 699,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 20,
+    "text_leaf": 630
+  },
+  {
+    "id": "broom-p706",
+    "latin": "Qui sentit commodum sentire debet et onus",
+    "gloss": "One who receives the benefit should bear the burden.",
+    "page": 706,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 20,
+    "text_leaf": 635
+  },
+  {
+    "id": "broom-p713",
+    "latin": "In aequali jure melior est conditio possidentis",
+    "gloss": "Where rights are equal, the possessor has the better position.",
+    "page": 713,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 20,
+    "text_leaf": 641
+  },
+  {
+    "id": "broom-p729",
+    "latin": "Ex dolo malo non oritur actio",
+    "gloss": "A right of action cannot arise from fraud.",
+    "page": 729,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 20,
+    "text_leaf": 653
+  },
+  {
+    "id": "broom-p745",
+    "latin": "Ex nudo pacto non oritur actio",
+    "gloss": "An action does not arise from a bare agreement.",
+    "page": 745,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 20,
+    "text_leaf": 666
+  },
+  {
+    "id": "broom-p768",
+    "latin": "Caveat emptor",
+    "gloss": "Let the buyer beware.",
+    "page": 768,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 684
+  },
+  {
+    "id": "broom-p810",
+    "latin": "Quicquid solvitur, solvitur secundum modum solventis—quicquid recipitur, recipitur secundum modum recipientis",
+    "gloss": "A payment follows the terms of the payer and a receipt the terms of the recipient.",
+    "page": 810,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 717
+  },
+  {
+    "id": "broom-p817",
+    "latin": "Qui per alium facit per seipsum facere videtur",
+    "gloss": "One who acts through another is treated as acting personally.",
+    "page": 817,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 722
+  },
+  {
+    "id": "broom-p843",
+    "latin": "Respondeat superior",
+    "gloss": "Let the superior answer.",
+    "page": 843,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 742
+  },
+  {
+    "id": "broom-p867",
+    "latin": "Omnis ratihabitio retrotrahitur et mandato priori aequiparatur",
+    "gloss": "Ratification relates back and is equivalent to prior authority.",
+    "page": 867,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 761
+  },
+  {
+    "id": "broom-p877",
+    "latin": "Nihil tam conveniens est naturali aequitati quam unumquodque dissolvi eo ligamine quo ligatum est",
+    "gloss": "Natural equity favours releasing a thing by the same means that bound it.",
+    "page": 877,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 769
+  },
+  {
+    "id": "broom-p892",
+    "latin": "Vigilantibus, non dormientibus, jura subveniunt",
+    "gloss": "The law assists the vigilant.",
+    "page": 892,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 781
+  },
+  {
+    "id": "broom-p904",
+    "latin": "Actio personalis moritur cum persona",
+    "gloss": "A personal action dies with the person.",
+    "page": 904,
+    "chapter": "IX · The law of contracts",
+    "contents_leaf": 21,
+    "text_leaf": 790
+  },
+  {
+    "id": "broom-p917",
+    "latin": "Optimus interpres rerum usus",
+    "gloss": "Usage is the best interpreter of things.",
+    "page": 917,
+    "chapter": "X · Maxims applicable to the law of evidence",
+    "contents_leaf": 21,
+    "text_leaf": 800
+  },
+  {
+    "id": "broom-p932",
+    "latin": "Cuilibet in sua arte perito est credendum",
+    "gloss": "An expert deserves credit within their own art.",
+    "page": 932,
+    "chapter": "X · Maxims applicable to the law of evidence",
+    "contents_leaf": 21,
+    "text_leaf": 812
+  },
+  {
+    "id": "broom-p938",
+    "latin": "Omnia praesumuntur contra spoliatorem",
+    "gloss": "Presumptions operate against the person who destroys evidence.",
+    "page": 938,
+    "chapter": "X · Maxims applicable to the law of evidence",
+    "contents_leaf": 21,
+    "text_leaf": 817
+  },
+  {
+    "id": "broom-p942",
+    "latin": "Omnia praesumuntur rite et solenniter esse acta",
+    "gloss": "Acts are presumed to have been duly and formally performed.",
+    "page": 942,
+    "chapter": "X · Maxims applicable to the law of evidence",
+    "contents_leaf": 21,
+    "text_leaf": 820
+  },
+  {
+    "id": "broom-p954",
+    "latin": "Res inter alios acta alteri nocere non debet",
+    "gloss": "A transaction between others should not injure a third party.",
+    "page": 954,
+    "chapter": "X · Maxims applicable to the law of evidence",
+    "contents_leaf": 21,
+    "text_leaf": 829
+  },
+  {
+    "id": "broom-p968",
+    "latin": "Nemo tenetur seipsum accusare",
+    "gloss": "No one is bound to accuse themselves.",
+    "page": 968,
+    "chapter": "X · Maxims applicable to the law of evidence",
+    "contents_leaf": 21,
+    "text_leaf": 840
+  }
+]

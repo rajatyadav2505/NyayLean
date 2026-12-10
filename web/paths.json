@@ -152,5 +152,29 @@
       "f:unjoined",
       "r:identity"
     ]
+  ],
+  "retrospectiveConviction": [
+    [
+      "f:noOffence",
+      "r:retrospectiveConviction"
+    ]
+  ],
+  "retrospectivePenalty": [
+    [
+      "f:higherPenalty",
+      "r:retrospectivePenalty"
+    ]
+  ],
+  "timingObjection": [
+    [
+      "f:noOffence",
+      "r:retrospectiveConviction",
+      "r:timingObjection"
+    ],
+    [
+      "f:higherPenalty",
+      "r:retrospectivePenalty",
+      "r:timingObjection"
+    ]
   ]
 }

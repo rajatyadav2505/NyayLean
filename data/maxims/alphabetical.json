@@ -1,0 +1,4328 @@
+[
+  {
+    "id": "broom-alpha-0001",
+    "ocr": "A coMMUNi observantia non est recedendum (W. 203).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0002",
+    "ocr": "A verbis legis non est recedendum 622",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0003",
+    "ocr": "Ab abusu ad usum non valet consequentia (a).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0004",
+    "ocr": "Absoluta sententia expositore non in diget (2 Inst. 533).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0005",
+    "ocr": "Abundans cautela non nocet (11 Rep. 6).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0006",
+    "ocr": "Accessorium non ducit, sed sequitur, suum principale . 491,492, 493",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0007",
+    "ocr": "Accessorium non trahit principale 496",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0008",
+    "ocr": "Accessorius sequitar naturam sui principalis 497",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0009",
+    "ocr": "Accusator post rationabile tempus non est audiendua, nisi se bene de omissione excusaverit (Moor 817).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0010",
+    "ocr": "Acta exteriora indicant interiora secreta .... 301",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0011",
+    "ocr": "Actio non datur non damnificato (Jenk. Cent. 69).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0012",
+    "ocr": "Actio personalis moritur cum persona 904, 905, 909, 915, 916, u.",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0013",
+    "ocr": "Actio quaelibet it su^ via (Jenk. Cent. 77).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0014",
+    "ocr": "Actionum genera maxime sunt servanda (L. 460).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0015",
+    "ocr": "Actore non probante absolvitur reus (Hob. 103).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0016",
+    "ocr": "Actor sequitur forum rei (Branch M. 4).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0017",
+    "ocr": "Actori incumbit onus probandi (Hob. 103).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0018",
+    "ocr": "Actus curiae neminem gravabit . 122",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0019",
+    "ocr": "Actus Dei nemini facit injurium . 230",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0020",
+    "ocr": "Actus Dei nemini nocet . . 241",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0021",
+    "ocr": "Actus incaeptus cujus perfectio pendet ex voluntate partium revocari potest, si autem pendet ex voluntate testiae personae vel ex contingenti revocari non potest (6) (Bac. Max. reg. 20).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0022",
+    "ocr": "Actus judiciarius coram non judice irritus habetur, de mlnisteriali autem a quocunque provenit ratum esto (L. 458).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0023",
+    "ocr": "Actus legis nemini facit injuriam 127, 4JD9",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0024",
+    "ocr": "Actus legis nemini est damnosus . 126",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0025",
+    "ocr": "Actus legitimi non recipiunt modum (Hob. 153).",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0026",
+    "ocr": "Actus non facit reum nisi mens sit rea . 306, 316, 324, 367, 807, u.",
+    "pdf_page": 23,
+    "end_pdf_page": 23,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0027",
+    "ocr": "Ad ea quae frequentius accidunt jura adaptantur . . . 43, 44",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0028",
+    "ocr": "Adjuvari quippe nos, non decipi, beneficio oportet . . . 392, u.",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0029",
+    "ocr": "Ad proximum antecedens fiat relatio nisi impediatur sententia . 680",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0030",
+    "ocr": "Ad quaestionem facti non respondent jodices — ad qufestionem legis non respondent juratores . 102",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0031",
+    "ocr": "Ad quaestionem legis respondent judices 938",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0032",
+    "ocr": "JEdificare in tuo proprio solo non licet quod alteri noceat . . 369",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0033",
+    "ocr": "^quitas sequitur legem (Branch M. 8).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0034",
+    "ocr": "AfFectus punitur licet non sequitur effectrfs (9 Rep. 56).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0035",
+    "ocr": "Affirmant! non neganti incumbit probatio (H. 9).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0036",
+    "ocr": "Alienatio licet prohibeatur consensu tamen omnium in quorum faTorem prohibita est potest fieri (Co. Litt. 98).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0037",
+    "ocr": "Alienatio rei prjefertur juri accrescendi 442, 458",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0038",
+    "ocr": "Aliquid conceditur ne injuria remanerit impunita quod alias non concederetur (Co. Litt. 197).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0039",
+    "ocr": "Aliquis non debet esse judex in propria caus&, quia non potest esse judex et pars . . . 117",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0040",
+    "ocr": "Aliud est possidere — aliud esse in possessione (Hob. 163).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0041",
+    "ocr": "Aliud est celare — aliud tacere . 7-82",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0042",
+    "ocr": "Allegans contraria non est audiendus . . . . 169, 174, 294",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0043",
+    "ocr": "Allegans suam turpitudinem non est audiendus (4 Inst. 279).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0044",
+    "ocr": "AUegari non debuit quodprobatum non relevat (1 Chan Cas. 45).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0045",
+    "ocr": "Alterius circumyentio alii non praebet actionem (D. 50. 17. 49).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0046",
+    "ocr": "Ambigua responsio contra proferentem est accipienda (10 Rep. 58).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0047",
+    "ocr": "Ambiguis casibus semper prtesumitur pro rege (L. 248).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0048",
+    "ocr": "Ambiguitas rerborum latens verificatione suppletur, nam quod ex facto oritur ambiguum verificatione facti toUitur . . . 608",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0049",
+    "ocr": "Ambiguitas verborum patens nulld verificatione excluditur (L. 249).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0050",
+    "ocr": "Ambiguum placitum interpretari debet contra proferentem . . 601",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0051",
+    "ocr": "Ambulatoria est voluntas defuncti usque ad vitae supremum exitum 503",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0052",
+    "ocr": "Angliae jura in omni casu libertati dant favorera (H. 12).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0053",
+    "ocr": "Animus hominis est anima scripti (3 Bulstr. 67).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0054",
+    "ocr": "A non posse ad non esse sequitur argumentum necessarie negatiTfe licet non affirmatirfe (Hob. 336).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0055",
+    "ocr": "Apices juris non sunt jura . . 188",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0056",
+    "ocr": "Applicatio est vita regulae (2 Bulstr. 79).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0057",
+    "ocr": "Arbitramentum aequum tribuit cuique suum (Noy, M. 248).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0058",
+    "ocr": "Argumentum ab auctoritate est fortissimum in lege (Go. Litt. 254).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0059",
+    "ocr": "Argumentum ab impossibili plurimum valet in lege (Co. Litt. 92).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0060",
+    "ocr": "Argumentum ab inconvenienti plurimum valet in lege . . . 184",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0061",
+    "ocr": "Argumentum k communiter accidentibus in jure frequens est 44, u.",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0062",
+    "ocr": "Argumentum k divigione est fortissimum in jure (6 Rep. 60). (W. 71).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0063",
+    "ocr": "Argumentum k raajori ad minus negativfe non valet — valet e converso (Jenk. Cent. 281).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0064",
+    "ocr": "Argumentum h. simili valet in lege (Co. Litt. 191).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0065",
+    "ocr": "Assignatus utitur jure auctoris 465, 466, 477",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0066",
+    "ocr": "Auoupia verborum sunt judice indjgna (Hob. 343).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0067",
+    "ocr": "Audi alteram partem - . . 113",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0068",
+    "ocr": "Bello parta cedunt reipublicae (cited 2 Russ. & My. 56).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0069",
+    "ocr": "Benedicta est expositio quando res redimitur h destructione (4 Rep. 26).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0070",
+    "ocr": "Benignae faciendae sunt interpretationes, propter simplicitattm laicornm, ut res magis valeat quam pereat 540",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0071",
+    "ocr": "Benign^ faciendae sunt interpretationes et verba intentioni debent inservire . . . \\ 565, 645",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0072",
+    "ocr": "Benignior sententia, in verbis generalibus seu dubiis, est preferenda (4 Rep. 15).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0073",
+    "ocr": "Bona fides non patitur, ut bis idem exigatur .... 338, n.",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0074",
+    "ocr": "BouiE fidei possessor, in id tantum quod ad se pervenerit tenetur (2 Inst. 285).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0075",
+    "ocr": "Boni judicis est ampliare jurisdictionem ... 79, 80, 82",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0076",
+    "ocr": "Boni judicis est judicium sine dilatione mandare execution! (Co. Litt. 289).",
+    "pdf_page": 24,
+    "end_pdf_page": 24,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0077",
+    "ocr": "Boni judicis est lites dirimere, ne lis ex lite oritur, et interest reipublicae ut sint fines litium (4 Rep. 15).",
+    "pdf_page": 24,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0078",
+    "ocr": "Bonus judex secundum jequum et bonunf' judical, et sequitatem stricto juri praefert 80",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0079",
+    "ocr": "Casus omissus et oblivioni datus dispositioni communis juris relinquitur 46",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0080",
+    "ocr": "Causa proxima et non remota spectatur . . . 216, 219, 220",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0081",
+    "ocr": "Caveat emptor ; qui ignorare non debuit quod jus alienum emit, 359, 768, 769, 770, 771, 773, 777, 779, 780, 783, 799, 802, 809.",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0082",
+    "ocr": "Caveat venditor (L. 328).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0083",
+    "ocr": "Caveat viator . . . 387, n.",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0084",
+    "ocr": "Certa debet esse intentio, et narratio, et certum fundamentum, et certa res quae deducitur in judicium (Co. Litt. 303, a).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0085",
+    "ocr": "Certum est quod certum reddl potest 623, 624",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0086",
+    "ocr": "Cessante causS,, cessat effectus . 160",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0087",
+    "ocr": "Cessante ratione legis, cessat ipsa lex . . . . 159, 161, 162",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0088",
+    "ocr": "Cessante statu primitive, cessat derivativus . . . .-495",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0089",
+    "ocr": "Charta de non ente non valet (Co. Litt. 36 a).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0090",
+    "ocr": "Chirograpbum apud debitorem repertum prsesumitur solutum (H. 20).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0091",
+    "ocr": "Circuitus est evitandus . . . 343",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0092",
+    "ocr": "ClausulEe inconsuetae semper Inducunt suspicionem . . 290",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0093",
+    "ocr": "Clausula generalis de residuo non ea complectitur quae non ejusdem sint generis cum iis quEC speciatim dicta fuerant (L. 419).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0094",
+    "ocr": "Clausula generalis non refertur ad expressa (8 Rep. 154).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0095",
+    "ocr": "Clausula quae abrogationem excludit ab Initio non valet . . 27",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0096",
+    "ocr": "Clausula del dispositio inutilis, per presumptionem vel causam remotam ex post facto non fulcitur 672",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0097",
+    "ocr": "Cogitationis poenam nemo patitur 311",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0098",
+    "ocr": "Cohaeredes una persona censentur propter unitatem juris quod habeBt (Co. Litt. 163).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0099",
+    "ocr": "Communis error facit jus . 139, 140",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0100",
+    "ocr": "Conditio beneficialis quae statum construit, benign^, secundum verborum intentionem, est interpretauda; odiosa, autem, quas statum destruit, strict^, secundum verborum proprietatem acciplenda (8 Rep. 90).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0101",
+    "ocr": "Conditio prascedens adimpleri debet priusquam sequatur effectus (Co. Litt. 201).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0102",
+    "ocr": "Conditiones qua;libet odiosae ; maxime autem contra matrimonium et commercium (L. 644).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0103",
+    "ocr": "Confirmare nemo potest priusquam jus ei aociderit (10 Rep. 48).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0104",
+    "ocr": "Confirmatio omnes supplet defectus, licet id quod actum est ab initio non valuit (Co.Litt. 295 b).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0105",
+    "ocr": "Consensus, non concubitus, facit matrimonium . 505, 506, 515",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0106",
+    "ocr": "Consensus tollit errorem, 135, 136, 138",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0107",
+    "ocr": "Consentientes et agentes pari pcenS, plectentur (5 Rep. 80).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0108",
+    "ocr": "Consentire matrimonio non possunt infra annos nubiles (5 Rep. 80).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0109",
+    "ocr": "Constitutiones tempore posteriores potiores sunt his quae ipsas praecesserunt .... 28, n.",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0110",
+    "ocr": "Constructio legis non facit injuriam 603",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0111",
+    "ocr": "Consuetude ex certfi, caus4 rationabili usitata privat communem legem ..... 919",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0112",
+    "ocr": "Consuetudo loci est observauda . 918",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0113",
+    "ocr": "Consuetude manerii et loci observauda est (Branch M. 28).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0114",
+    "ocr": "Consuetudo neque injuria oriri neque toUi potest (L. 340).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0115",
+    "ocr": "Consuetudo regni Auglise est lex Angliai (Jenk. Cent. 119).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0116",
+    "ocr": "Consuetudo semel reprobata non potest amplius induci (G. 53). -",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0117",
+    "ocr": "Contemporanea expositio est optima et fortissima in lege . 682",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0118",
+    "ocr": "Contra negantem principia non est disputandum (G. 57).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0119",
+    "ocr": "Contra non valentem agere nulla curit praescriptio . . . 903",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0120",
+    "ocr": "Conventio privatorem non potest publico juri derogare (W. 201).",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0121",
+    "ocr": "Copulatio verborum indicat acceptationem in eodem sensu . . 588",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0122",
+    "ocr": "Corporalis injuria non recipit aestimationem de futuro . . . 278",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0123",
+    "ocr": "Cuicunque aliquis quid concedit, concedere videtur et id sine quo res ipsa esse non potuit . 479, 489",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0124",
+    "ocr": "Cuilibet in su8. arte perito est credendum .... 932, 934",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0125",
+    "ocr": "Cui licit quod magus non debet quod minus est non licere . . 176",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0126",
+    "ocr": "Cujus est dare ejus est disponere 459, 461, 463, 464",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0127",
+    "ocr": "Cujus est instituere ejus est abrogare 878, n.",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0128",
+    "ocr": "Cujus est solum, ejus est usque ad coelum . . . 395, 396, 397",
+    "pdf_page": 25,
+    "end_pdf_page": 25,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0129",
+    "ocr": "Culpfl, caret, qui scit, sed prohibere Hon potest (D. 50. 17. 50).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0130",
+    "ocr": "Culpa est immiscere se rei ad se non pertinent! (D. 50. 17. 36).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0131",
+    "ocr": "Cum duo inter se pugnantia reperiuntur in testamento, ultimum ratum est ..... 583",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0132",
+    "ocr": "Cum in testamento ambigue aut etiam perperam scriptum est benigne interpretari et secundum id quod credibile est cogitatum credendum est .... 568",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0133",
+    "ocr": "Cum par delictum est duorum, semper oneratur petitor et melior habetur possessoris causa . . 720",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0134",
+    "ocr": "Cum principalis causanon consistit, ne ea quidem quae sequuntur, locum habent (D. 50. 17. 129. § J)-",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0135",
+    "ocr": "Curia parliamenti suis propriis legibus subsistit . . . .85",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0136",
+    "ocr": "Cursus curiae est lez curise . 133, 135",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0137",
+    "ocr": "DiMNTjM sine injuria esse potest (H. 12).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0138",
+    "ocr": "Debile fundamentum fallit opus 180, 182",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0139",
+    "ocr": "' toeblta sequuntur personam debitoris (H. 13). .",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0140",
+    "ocr": "Debitor non prsesumitur donare (a) (H. 13).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0141",
+    "ocr": "Debitorum pactionibus creditorium petitio nee tolli nee minui potest 697",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0142",
+    "ocr": "Debitnm et contractus sunt nullius loci (6). (7 Kep. 61).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0143",
+    "ocr": "Deficiente uno non potest esse haeres (G. 77).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0144",
+    "ocr": "De fide et officio judicis non recipitur quaestio, sed de scientiA sive sit error juris sive fact! . . 97",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0145",
+    "ocr": "De gratis, speciali, certS. scientS,, et mero motu ; talis clausula non valet in his in quibus praesumitur principem esse ignorantem (1 Rep. 53).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0146",
+    "ocr": "Delegata potestas non potest delegari 839",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0147",
+    "ocr": "Delegatus debitor est odiosus in lege (2 Bulstr. 148).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0148",
+    "ocr": "Delegatus non potest delegare 840, 842",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0149",
+    "ocr": "De minimis non curat lex, 142, 143, 145, 146, 165, u.",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0150",
+    "ocr": "De non apparentibus, et non existentibus, eadem est ratio . 163, 166",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0151",
+    "ocr": "Derivativa potestas non potest esse major primitivS, (W. 26).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0152",
+    "ocr": "Deus solus haeredem facere potest, non homo ..... 516",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0153",
+    "ocr": "Dies dominicus non eat juridicus . 21",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0154",
+    "ocr": "Discretio est discernere per legem quid sit justum . . .84, n.",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0155",
+    "ocr": "Divinatio, non interpretatio est, quae omnin6 recedit i, liters (Bac. Max. reg. 3).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0156",
+    "ocr": "Dolo facit qui petit quod redditurus est . . , . . . 346",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0157",
+    "ocr": "Dolo malo pactum se non servaturum 731",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0158",
+    "ocr": "Dolosus versatur in generalibus . 289",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0159",
+    "ocr": "Dolus circiiitu non purgatur . . 228",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0160",
+    "ocr": "Dominium non potest esse in pendent! (H. 39).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0161",
+    "ocr": "Domus sua cuique est tutissimum refugium ..... 432",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0162",
+    "ocr": "Donari videtur, quod nuUo jure cogente conceditur(D.50. 17. 82).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0163",
+    "ocr": "Dona clandestina sunt semper auspiciosa .... 289, 290",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0164",
+    "ocr": "Donatio non praesumitur (Jenk. Cent. 109).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0165",
+    "ocr": "Donatio perficiturpossessione accipientis (Jenk. Cent. 109).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0166",
+    "ocr": "Duo non possunt in solido unam rem possidere . . . 465, u.",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0167",
+    "ocr": "Eadem mens prsesumitur regis qnse est juris, et quae esse debet, praesertim in dubiis . . , 54",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0168",
+    "ocr": "Ea quae commendandi causfi, in venditionibus dicuntur si palam appareant venditorem non obligant 783",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0169",
+    "ocr": "Ea quae raro accidunt, non temere in agendis negotiis computantur (D. 50. 17. 64).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0170",
+    "ocr": "Ecclesia ecclesiae decimas\" solvere non debet (Cro. El. 479).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0171",
+    "ocr": "Ecclesia meliorari non deteriorari potest (c).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0172",
+    "ocr": "Ejus est interpretari cujus est condere 148",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0173",
+    "ocr": "Ejus nulla culpa est cui parere necesse sit . . . . 12, u.",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0174",
+    "ocr": "Eodem ligamine quo ligatum est dissolvitur 891",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0175",
+    "ocr": "Eodem modo quo quid constituitur, eodem modo dissolvitur — destruitur (6 Rep. 53).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0176",
+    "ocr": "Ex antecedentibus et consequentibus fit optima interpretatio . 577",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0177",
+    "ocr": "Exceptio probat regulam (11 Rep. 41) (rf).",
+    "pdf_page": 26,
+    "end_pdf_page": 26,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0178",
+    "ocr": "Excusat aut extenuat delictum in capitalibus quod uon operatur idem in civilibus . . . 324",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0179",
+    "ocr": "Ex diuturnitate temporis omnia prsesumuntur rite et solenniter esse acta ..... 942",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0180",
+    "ocr": "Ex dolo malo non oritur actio, 297, 729, 730, 739, 744",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0181",
+    "ocr": "Executio juris non habet injuriam, 130, 132",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0182",
+    "ocr": "Ex facto jus oritur . . . 102",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0183",
+    "ocr": "Ex maleficio non oritur contractus 734",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0184",
+    "ocr": "Ex multitudine signorum colligitur identitas vera .... 638",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0185",
+    "ocr": "Ex nudfi, submissione non oritur actio (G. 143).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0186",
+    "ocr": "Ex nudo pacto non oritur actio . 745",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0187",
+    "ocr": "Ex pacto illicito non oritur actio . 742",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0188",
+    "ocr": "Expedit reipublicae ne sufi, re quis male utatur . . 365, 366",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0189",
+    "ocr": "Expressa nocent, non expressa non nocent (D. 50. 17. 195).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0190",
+    "ocr": "Expressio eorum quae taciti insunt nihil operatur . . 669, 671, 753",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0191",
+    "ocr": "Expressio unius est exclusio alterius, 607, 651, 653, 655, 658, 662, 664, 665, 672",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0192",
+    "ocr": "Expressum facit cessare taciturn, 607, 651, 656, 657, 659, 666, 667, 669",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0193",
+    "ocr": "Extra territorium jus dicenti impune non paretur . . 100,101",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0194",
+    "ocr": "Ex turpi causa non oritur actio . 730, 732, 739",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0195",
+    "ocr": "Pactum k judice, quod ad ofiBcium ejus non pertinet ratum non est (D. 50. 17. 170) . . . 93, n.",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0196",
+    "ocr": "Falsa demonstratio non nocet, 629, 630, '636, 644",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0197",
+    "ocr": "Falsi demonstratione legatum non perimi 645",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0198",
+    "ocr": "Falsa grammatica non vitiat chartam 686, 11.",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0199",
+    "ocr": "Falsus in uno falsus in omnibus, (a)",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0200",
+    "ocr": "Farorabiliores rei potius, quam actores, habentur . . 715",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0201",
+    "ocr": "Fictio legis iniqu^ operatur alicui damnum vel injuriam . . 129",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0202",
+    "ocr": "Fortior est custodia legis quam hominis (2 Rol. Rep. 325).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0203",
+    "ocr": "Fortior et potentior est dispositio legis quam hominis . . 697, 698",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0204",
+    "ocr": "Fractionem diei non recipit lex (h. ^ 572).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0205",
+    "ocr": "Frater fratri uterino non succedet in baereditate paternfl, . .530",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0206",
+    "ocr": "Praus est celare fraudem (1 Vern. 240).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0207",
+    "ocr": "Praus est odiosa et non praesumenda (Cro. Car. 550).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0208",
+    "ocr": "Fraus et dolus nemini patrocinari debent 297",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0209",
+    "ocr": "Frequentia actus multum operatur (4 Rep. 78) (W. 192).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0210",
+    "ocr": "Prustr^ fit per plura, quod fieri potest per pauoiora (Jenk. Cent. 68) (W. 177) (G. 161).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0211",
+    "ocr": "FrustrJi legis auxilium quaerit qui in legem committit . 279, 297",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0212",
+    "ocr": "Prustri petis quod statim alteri reddere cogeris .... 346",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0213",
+    "ocr": "Prustri probatur quod probatum non relevat (H. 50).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0214",
+    "ocr": "Furiosi nulla voluntas est . . 314",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0215",
+    "ocr": "Furiosus absentis loco est (D. 50. 17. 124. ^ I).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0216",
+    "ocr": "Furiosus solo furore punitur . . 15",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0217",
+    "ocr": "Purtum non est ubi initium habet detentionis per dominum rei (3 Inst. 107).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0218",
+    "ocr": "Gknerale, nihil certi implicat (W. 164).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0219",
+    "ocr": "Generalia specialibus non derogant (Jenk. Cent. 120) (6).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0220",
+    "ocr": "Generalia verba sunt generaliter intelligenda ..... 647",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0221",
+    "ocr": "Generalibus specialia derogant (H. 51).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0222",
+    "ocr": "Generalis clausula non porrigitur ad ea quae antea specialiter sunt comprehensa (8 Rep. 154).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0223",
+    "ocr": "Generalis regula generaliter est intelligenda (6 Rep. 65).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0224",
+    "ocr": "Habemus optimum testem confitentem reum (Post. Cr. L. 243) (c).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0225",
+    "ocr": "Haeredi magis parcendura est (D. 31. 1. 47).",
+    "pdf_page": 27,
+    "end_pdf_page": 27,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0226",
+    "ocr": "Haereditas nihil aliud est, quam successio in iniversum jus, quod defunctus habuerit (D. 50. 17.62).",
+    "pdf_page": 27,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0227",
+    "ocr": "Hsereditas nunquam ascendit . 527, 528",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0228",
+    "ocr": "Hseres est aut jure proprietatis aut jure representationis (3 Eep. 40).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0229",
+    "ocr": "Hseres est noruen juris, filius est nbmeu naturse (Bac. M. reg. 11).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0230",
+    "ocr": "Hseres legitimus est queni nuptiae demonstraat . . . .515",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0231",
+    "ocr": "Id certum est quod certum reddi potest . . . 624, 625, 626",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0232",
+    "ocr": "Idem est non esse et noa apparere 165",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0233",
+    "ocr": "Id, quod nostrum est, sine facto nostro ad alium transferri non potest (a) (D. 50. 17. 11).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0234",
+    "ocr": "Id possumus quod de jure possumus (G. 183).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0235",
+    "ocr": "Ignorantia eorum quae quis scire tenetur non excusat . . . 267",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0236",
+    "ocr": "Ignorantia facti excusat; ignorantia juris non excusat . 253, 254, 263",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0237",
+    "ocr": "Ignorantia juris, quod quisque scire tenetur, neminem excusat . . 253",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0238",
+    "ocr": "Imperitia culpse adnumeratur (D. 50. 17. 132).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0239",
+    "ocr": "Impossibilium nulla obligatio est . 249",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0240",
+    "ocr": "Impotentia excusat legem . 243, 251",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0241",
+    "ocr": "In aequali jure melior est conditio possidentis 713",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0242",
+    "ocr": "In ambignS. voce legis ea potias accipienda est significatioqusevitio caret, prsesertim cum etiam voluntas legis ex lioc colligi possit 576",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0243",
+    "ocr": "In ambiguis orationibus maxime sententia spectauda est ejus, qui eas protulisset . . . 567",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0244",
+    "ocr": "In Anglic non est interregnum . 50",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0245",
+    "ocr": "In casu extremae necessitatis omnia sunt communia . . . ..2, n.",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0246",
+    "ocr": "Incaute factum pro non facto habetur (D. 28. 4. 1).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0247",
+    "ocr": "Incerta pro nnllis habentur (G. 191).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0248",
+    "ocr": "Incivile est, nisi totd sententifl, inspects de aliqua parte judicare (G. 194).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0249",
+    "ocr": "In consimili casu, consimile debet esse remedium fG. 195).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0250",
+    "ocr": "In contractis tacitfe insunt quse sunt moris et consuetudinis . . . 842",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0251",
+    "ocr": "In conventionibus contrahentium voluntas potius quam verba spectari placuit . .... 551",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0252",
+    "ocr": "In criminalibus sufficit generalis malitia intentionis cum facto paris grad&s .... 323",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0253",
+    "ocr": "Index animi sermo . . 622",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0254",
+    "ocr": "In disjunctivis sufScit Alteram partem esse veram . . . 592",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0255",
+    "ocr": "In eo, quod plus sit, semper inest et minus (D. 50. 17. 110).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0256",
+    "ocr": "In favorem vitae libertatis et innocentise omnia prassumuntur (L. 125).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0257",
+    "ocr": "In fictione juris semper sequitas existit 127, 130",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0258",
+    "ocr": "In judicio non creditur niai juratis (Oro. Car. 64).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0259",
+    "ocr": "In jure, non remota causa, sed proxima spectatur . 216, 228, 853, n.",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0260",
+    "ocr": "Injuria non praesumitur (Co. Litt. 232. b.)",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0261",
+    "ocr": "Injuria non excusat injuriam, 270, 387, 395",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0262",
+    "ocr": "In majore summS continetur minor (5 Rep. 115).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0263",
+    "ocr": "In maleficiis voluntas spectatur non exitus ... . 324",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0264",
+    "ocr": "In odium spoliatoris omnia praesumuntur .... 939",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0265",
+    "ocr": "In omnibus poenalibus judiciis et Eetati et imprudentiae succurritur 314",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0266",
+    "ocr": "In omnibus quidem, maxime tameu injure, %quitas spectanda sit (D. 50. 17. 90).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0267",
+    "ocr": "In poenalibus causis benignius interpretandum est (D. 50. 17. 155. §!)",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0268",
+    "ocr": "In pari causS. possessor potior haberi debet .... 714",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0269",
+    "ocr": "In pari delicto potior est conditio defendentis .... 290",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0270",
+    "ocr": "In pari delicto potior est conditio possidentis . . 290, 721, 729, 730",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0271",
+    "ocr": "In prgesentifl, majoris cessatpotentia minoris .... HI, 112",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0272",
+    "ocr": "In stipulationibus cum quseritur quid actum sit verba contra stipulatorem interpretanda sunt . 599",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0273",
+    "ocr": "Intentio caeca mala (2 Bulstr. 179).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0274",
+    "ocr": "Intentio inservire debet legibus non legis intentioni (Co. Litt. 314 b).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0275",
+    "ocr": "Interest reipublicae ne maleficia remaneant impunita (Jenk. Cent. 31) (W. 140).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0276",
+    "ocr": "Interest reipublicBB ut sit finis litium . . . . 331, 343, 893, n.",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0277",
+    "ocr": "Interest reipublicae suprema hominum testamenta rata haberi (Co. Litt. 236. b).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0278",
+    "ocr": "Interpretare et concordare leges legibus est optimus interpretandi modus (8 Rep. 169).",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0279",
+    "ocr": "Interpretatio chartarum benigne facienda est ut res magis valeat quam pereat . . _ 543",
+    "pdf_page": 28,
+    "end_pdf_page": 28,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0280",
+    "ocr": "In testamentis plenius testatoris intentionem scrutamur . . 555",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0281",
+    "ocr": "In testanaentis plenius voluntates testantium interpretautur . . 568",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0282",
+    "ocr": "In toto et pars continetur (D. 50. 11, 113).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0283",
+    "ocr": "Inyito beneficium non datur . 699, n.",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0284",
+    "ocr": "Ita semper fiat relatio ut valeat dispositio (6 Rep. 76).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0285",
+    "ocr": "Judicium a non suo judice datum nullius est momenti . . 93",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0286",
+    "ocr": "Judicium redditur in invitum (Co. Litt. 248 b).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0287",
+    "ocr": "Judicis est judicare secundum allegata et probata (H. 73).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0288",
+    "ocr": "Judicis est jus dicere non dare (L. 42).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0289",
+    "ocr": "Jura eodem modo destituuntur quo constituuntur .... 878",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0290",
+    "ocr": "Jura sanguinis nullo jure civili dirimi possunt .... 533",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0291",
+    "ocr": "Jure naturae sequum est neminem cum alterius detrimento et injuria fieri locupletiorem (D. 50, 17, 206).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0292",
+    "ocr": "Jus accrescendi inter mercatores locum non habet pro beneficio commercii ..... 455",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0293",
+    "ocr": "Jus constitui oportet in hia quas ut plurimum accidunt non quee ex inopinato . . . . .43",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0294",
+    "ocr": "Jus ex injuria non oritur . 738, n.",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0295",
+    "ocr": "Jus respicit aequitatem . . . 151",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0296",
+    "ocr": "Jus superveniens auctori accrescit Buccessori (H. 76).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0297",
+    "ocr": "LsGES posteriores priores contrarias abrogant . . . . 27, 29",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0298",
+    "ocr": "Le salut du peuple est la supreme loi 2, n.",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0299",
+    "ocr": "Les lois ne se chargent de punir que les actions exterieures . 311",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0300",
+    "ocr": "Lex aliquando sequitur aequitatem (3WiIs. 119).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0301",
+    "ocr": "LexAngliae sineparliamento mutari non potest (2 Inst. 619).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0302",
+    "ocr": "Lex beneficialis rei consimili remedium praestat (2 Inst. 689).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0303",
+    "ocr": "Lex citius tolerare vult privatum damnum qukm publicum malum (Co. Litt. 152).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0304",
+    "ocr": "Lex neminem cogit ad vana seu inutilia 252",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0305",
+    "ocr": "Lex neminem cogit ostendere quod nescire praesumitur (L. 569).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0306",
+    "ocr": "Lex nil frustra facit . . . 252",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0307",
+    "ocr": "Lex non cogit ad impossibilia .' 242",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0308",
+    "ocr": "Lex non favet votis delicatorum . 379",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0309",
+    "ocr": "Lex non requirit verificari quod apparet curife (9 Rep 54).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0310",
+    "ocr": "Lex plus laudatur quaudo ratione probatur . . . . .159",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0311",
+    "ocr": "Lex posterior derogat priori . . 28",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0312",
+    "ocr": "Lex rejicit superflua, pugnantia, incongrua (Jenk. Cent. 133, 140, 176).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0313",
+    "ocr": "Lex respicit ajquitatem (a) • . 151",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0314",
+    "ocr": "Lex semper dabit remedium . . 192",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0315",
+    "ocr": "Lex semper intendit quod convenit rationi (Co. Litt. 78 b).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0316",
+    "ocr": "Lex spectat naturse ordinem . . 252",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0317",
+    "ocr": "Licet dispositio de interesse futuro sit inutilis, tamen potest fieri declaratib prsecedens qusa sortiatur effectum, interveniente novo actu 498",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0318",
+    "ocr": "Licta bene miscentur, formula nisi juris obstet (Bac. Max. reg. 24) (*)• •",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0319",
+    "ocr": "Linea recta semper praefertur transversali ..... 529",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0320",
+    "ocr": "Locus regit actum. («)",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0321",
+    "ocr": "Majus dignum trahit ad se minus dignum . . . . 176, u.",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0322",
+    "ocr": "Mala grammatica non vitiat chartam . . ... 686",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0323",
+    "ocr": "Maledicta expositio quae corrumpit textum .... 622",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0324",
+    "ocr": "Malitia supplet aetatem . . . 316",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0325",
+    "ocr": "Malus usus est abolendus . . 921",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0326",
+    "ocr": "Mandata licita strictam recipiunt interpretationem sed illicita latam et extensam (Bac. Max. reg. 16). (d)",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0327",
+    "ocr": "Mandatarius terminos sibi positos transgredi non potest (Jenk. Cent. 63).",
+    "pdf_page": 29,
+    "end_pdf_page": 29,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0328",
+    "ocr": "Matrimonia debent esse libera (H. 86).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0329",
+    "ocr": "Meliorem conditiooem suam facere potest minor, deteriorem nequaquam (Co. Litt. 337 b.)",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0330",
+    "ocr": "Melior est conditio defendentis 715, 719",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0331",
+    "ocr": "Melior est conditio possidentis et rei quam actoris (4 Inst. 180) 714, 719",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0332",
+    "ocr": "Misera est servitus, ubi jus est vagura aut incertum . . . 150",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0333",
+    "ocr": "Mobilia sequuntur personam . . 522",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0334",
+    "ocr": "Modus de non decimando non valet (L. 427).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0335",
+    "ocr": "Modus et conventio vincunt legem, 689, 691, 692, 694, 695",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0336",
+    "ocr": "Modus legem dat donationi . . 459",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0337",
+    "ocr": "Multa conceduntur per obliquum quae non conceduntur de directo (6 Rep. 47).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0338",
+    "ocr": "Malta in jure communi, contra rationera disputandi, pro communi utilitate introducta sunt . . 158",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0339",
+    "ocr": "Natcrale est quidlibet dissolvi eo modp quo ligatur . . 877",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0340",
+    "ocr": "Necessitas inducit pririlegium . 17",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0341",
+    "ocr": "Necessitas inducit privilegium quoad jura privata . .11",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0342",
+    "ocr": "Necessitas publica major est quam privata . . . . .18",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0343",
+    "ocr": "Necessitas quod cogit, defendit . 14",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0344",
+    "ocr": "Nemo agit in seipsum . . 216, n.",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0345",
+    "ocr": "Nemo contra factum suum venire potest (2 Inst. 66).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0346",
+    "ocr": "Nemo dat qui non habet . . 499, n.",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0347",
+    "ocr": "Nemo dat quod non habet . . 470",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0348",
+    "ocr": "Nemo debet bis puniri pro uno delicto 348",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0349",
+    "ocr": "Nemo debet bis vexari, si constat curise quod sit pro unS, et eiidem causa 327, 348",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0350",
+    "ocr": "Nemo debet esse judex in propria causa 116",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0351",
+    "ocr": "Nemo debet looupletari aliens jacturS. [a)",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0352",
+    "ocr": "Nemo debet locupletari ex alterius incommodo (Jeuk Cent. 4).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0353",
+    "ocr": "Nemo de domo sua extrahi potest 432, n.",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0354",
+    "ocr": "Nemo ejusdem tenemeuti simul potest esse hasres et dominus (1 Reeves Hist. Eng. L. 106).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0355",
+    "ocr": "Nemo enim aliquam partem recti intelligere possit antequam totum iterum atque iterum perlegerit 593",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0356",
+    "ocr": "Nemo est hseres viventis . 522, 523 I",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0357",
+    "ocr": "Nemo ex alterius facto preegravari debet (See 1 Poth., by Evans, 133).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0358",
+    "ocr": "Nemo ex proprio dolo consequitur actionem 297",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0359",
+    "ocr": "Nemo ex suo delicto meliorem suam conditionem facere potest (D. 50. 17.134. § 1).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0360",
+    "ocr": "Nemo patriam in qu^ natus est exuere nee ligeantise debitum ejurare possit . . . .75",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0361",
+    "ocr": "Nemo plus juris ad alium transferre potest quam ipse haberet 467, 469",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0362",
+    "ocr": "Nemo potest contra reeordum verificare per patriam (2 Inst. 380).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0363",
+    "ocr": "Nemo potest esse simul actor et judex 117",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0364",
+    "ocr": "Nemo potest esse tenens et dominus (Gilb. Ten. 142).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0365",
+    "ocr": "Nemo potest mutare consilium soum in alterius injuriam . . 34",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0366",
+    "ocr": "Nemo praesumitur alienam posteritatem suEe prsej^ulisse (W. 285).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0367",
+    "ocr": "Nemo punitur pro alieno delicto (W. 336).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0368",
+    "ocr": "Nemo sibi esse judex vel suis jus dicere debet . . . 116, 121",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0369",
+    "ocr": "Nemo tenetur ad impossibilia . 244",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0370",
+    "ocr": "Nemo tenetur divinare (4 Rep. 28).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0371",
+    "ocr": "Nemo tenetur prodere seipsum . 968",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0372",
+    "ocr": "Nemo tenetur seipsum accusare 968, 970",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0373",
+    "ocr": "Nihil aliud potest rex quim quod de jure potest (11 Rep. 74).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0374",
+    "ocr": "Nihil consensui tam contrarium est quim vis atque metus (D. 50. 17. 116).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0375",
+    "ocr": "Nihil in lege intolerabilius est eandem rem diverso jure censeri (4 Rep. 93 a).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0376",
+    "ocr": "Nihil perfectum est dum aliquid restat agendum (9 Rep. 9 b).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0377",
+    "ocr": "Nihil preescribitur nisi quod possidetur (5 B. & Aid. 277, (7 B. 0. L. R.)).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0378",
+    "ocr": "Nihil quod est inconveniens est licitum .... 186, 366",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0379",
+    "ocr": "Nihil simul inventum est et perfectum (b) (Co. Litt. 230).",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0380",
+    "ocr": "Nihil tam conveniens est naturali ffiquitati quim unumquodque dissolvi eo ligamine quo ligatum est 877",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0381",
+    "ocr": "Nihil tam naturale est, quam eo genere quidque dissolvere, quo colligatum est ; ideo verborum obligatio verbis tollitur, nudi consensus obligatio contrario consensu dissolvitur . . . 887",
+    "pdf_page": 30,
+    "end_pdf_page": 30,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0382",
+    "ocr": "Nil consensu! tam contrarium est quJim Tis atque metus . 278, n.",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0383",
+    "ocr": "Nil facit error nominis cum de corpora vel personfl, constat . 634",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0384",
+    "ocr": "Nil tam conveniens est naturali aequitati quim voluntatem domini volentis rem suam in alium transferre ratum haberi (I. 2. 1. 40).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0385",
+    "ocr": "Nimia subtilitas in jure reprobatur, et talis certitudo certitudinem confundit 187",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0386",
+    "ocr": "Non accipi debent verba in demonstrationem falsam quae competunt in limitationem veram . 642",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0387",
+    "ocr": "Non aliter k significatione verborum recedi oportet quim cum mauifestum est aliud sensisse testatorem ... . 568",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0388",
+    "ocr": "Non dat qui non habet . . . 467",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0389",
+    "ocr": "Non debeo melioris conditionis esse, qu&m auctor meus, h, quo jus in me transit (D. 50. 17. 175. ?!)•",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0390",
+    "ocr": "Non debet addfici exceptio ejus rei cujus petitur dissolutio . 166",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0391",
+    "ocr": "Non debet alteri per alterum iniqua conditio inferri (D. 50. 17. 74).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0392",
+    "ocr": "Non debet cui plus licet, quod minus est non licere . . . 176",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0393",
+    "ocr": "Non decipitur qui scit se decipi (5 Rep. 6).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0394",
+    "ocr": "Non dubitatur, etsi specialiter venditor evictionem non, promiserit re evictfi,, ex empto competere actionem . . . . . 768",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0395",
+    "ocr": "Non est novum ut priores leges ad posteriores trahantur . 28",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0396",
+    "ocr": "Non ex opinionibus singulorum sed ex communi usu nomina exaudiri debent (D. 33. 10. 7. g 2).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0397",
+    "ocr": "Non impedit clausula derogatoria quo minus ab e^dem potestate res dissolvantur a qua constituuntur . . . .27",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0398",
+    "ocr": "Non in tabulis est jus (10 East 60).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0399",
+    "ocr": "Non jus sed seisina facit stipitem 525, 527",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0400",
+    "ocr": "Non omnium quae ^ majoribus nostris constituta sunt ratio reddi potest 157",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0401",
+    "ocr": "Non possessori incumbit necessitas probandi possessiones ad se pertinere ..... 714",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0402",
+    "ocr": "Non potest adduci exceptio ejusdem rei cujus petitur dissolutio . 166",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0403",
+    "ocr": "Non potest probari quod probatum non relevat (a).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0404",
+    "ocr": "Non potest rex gratiam facere cum injuria et damno aliorum . . 63",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0405",
+    "ocr": "Non potest videri desisse habere, qui nunquam habuit (D. 50. 17. 208).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0406",
+    "ocr": "Non quod dictum est, sed quod factum est, inspicitur (Co. Litt. 36. n.) (i).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0407",
+    "ocr": "Non Solent quae abundant, vitiare soripturas . . 627, n.",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0408",
+    "ocr": "Non videntur qui errant consentire 262",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0409",
+    "ocr": "Non videtur consensum retinuisse si quis ex preaesoripto minantis aliquid imrautavit . . . 278 •",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0410",
+    "ocr": "Non videtur quisquam id capere, quod ei necesse est alii restituere (D. 50. 17. 51).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0411",
+    "ocr": "Noscitur k sociis . 588, 589, 592",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0412",
+    "ocr": "Nova constitutio, futuris formam imponere debet, non praeteritis 34, 37",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0413",
+    "ocr": "Novatio non prassumitur (H. 109).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0414",
+    "ocr": "Novum judicium non dat novum jus sed declarat antiquum (10 Rep. 42).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0415",
+    "ocr": "Nuda pactio obligationem non parit 746",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0416",
+    "ocr": "Nudum pactum est ubi nulla subest causa praeter conventionem 745, 750",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0417",
+    "ocr": "Nul prendra advantage de son tort demesne 290",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0418",
+    "ocr": "Nulls, pactione effici potest ut dolus praestetur ..... 696",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0419",
+    "ocr": "Nullum simile est idem (G. 467) (c).",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0420",
+    "ocr": "Nullum tempus occurrit regi . . 65",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0421",
+    "ocr": "Nullus commodum capere potest de injuria suA propria . . 279",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0422",
+    "ocr": "Nullus videtur dolo facere qui suo jure utitur 130",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0423",
+    "ocr": "Nunquam crescit ex post facto praeteriti delicti sestimatio . . 42",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0424",
+    "ocr": "Nuptias non concubitus sed consensus facit . . . 506 n.",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0425",
+    "ocr": "Omne crimen ebrietas et incendit et detegit 17",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0426",
+    "ocr": "Omne jus aut consensus fecit, aut necessitas constituit, aut firmavit consuetudo . . . 690, n.",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0427",
+    "ocr": "Omne magus continet in se minus 174",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0428",
+    "ocr": "Omne quod solo inaedificatur solo cedit 401",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0429",
+    "ocr": "Omne testamentum morte consum. matum est ..... 503",
+    "pdf_page": 31,
+    "end_pdf_page": 31,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0430",
+    "ocr": "Omnes licentiam habere his, quse pro se indulta aunt, renunciare 699",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0431",
+    "ocr": "Omnia prssumuntur contra spoliatorem .... . 938",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0432",
+    "ocr": "Omnia priesumuntur legitime facta donee probetur in contrarium . 948",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0433",
+    "ocr": "Omnia prsesumuntur ritfe et solenniter esse acta donee probetur in contrarium .... 944",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0434",
+    "ocr": "Omnia prsesumuntur rit^ et solenniter esse acta 165, 942, 949, 950, 951",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0435",
+    "ocr": "Omnia quae jure contrahuntur, contrario jure pereunt (D. 50. 11. 100).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0436",
+    "ocr": "Omnia quae sunt uxoris sunt ipsius viri (Co. Litt. 112 a).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0437",
+    "ocr": "Omnia rite acta prsesumuntur 944, n.",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0438",
+    "ocr": "Omnis innovatio plus novitate perturbat quam utilitate prodest . 147",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0439",
+    "ocr": "Omnis ratihabitio retrotrahitur et mandate priori asquiparatur, 757, 867, 871, 873",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0440",
+    "ocr": "Omnium contributione sarciatur quod pro omnibus datum est (4 Bing. 121 (13 E. C. L. R.)).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0441",
+    "ocr": "Optima est legis interpres consuetude 931",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0442",
+    "ocr": "Optima est lex quse minimum relinquit arbitrio judicis, optimus judex qui minimum sibi . . 84",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0443",
+    "ocr": "Optimus interpres rerum usus, 917, 930, 931",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0444",
+    "ocr": "Optimus legis interpres consuetude 685",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0445",
+    "ocr": "Ordine placitandi seryato servatur etjus 188",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0446",
+    "ocr": "prigine propria neminem posse voluntate su^ eximi manifestum est 77",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0447",
+    "ocr": "Pacta conventa quje neque contra leges neque doli) malo inita sunt omnimodo observa'nda sunt 698, 732",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0448",
+    "ocr": "Pacta dant legem contractu! (H. 118.)",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0449",
+    "ocr": "Pacta quae contra leges constitutionesque vel contra bonos mores Sunt, nuUam rim habere, indubitati juris est .... 695",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0450",
+    "ocr": "Pacta quse turpem causam continent non sunt observanda . . 732",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0451",
+    "ocr": "Pactis privatorum juri publico non derogatur 695",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0452",
+    "ocr": "Par in parem imperium non habet (Jenk. Cent. 174).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0453",
+    "ocr": "Partus sequitur ventrem . 616, n.",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0454",
+    "ocr": "Pater est quem nuptise demonstrant 516",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0455",
+    "ocr": "Perpetua lex est nullam legem humanam ac positivam perpetuam esse, et clausula quse abrogationem excludit ab initio non valet 27",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0456",
+    "ocr": "Persona conjuncta sequiparatur interesse proprio . . . 533, 537",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0457",
+    "ocr": "Possessio fratris de feodo simplici facit sororem esse hseredem . 532",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0458",
+    "ocr": "Potestas suprema seipsam dissolvere potest, ligare non potest (Bac. Max. reg. 19).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0459",
+    "ocr": "Potior est conditio defendentis . 740",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0460",
+    "ocr": "Potior est conditio possidentis 215, n. 719",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0461",
+    "ocr": "Prsesentia corporis toUit errorem nominis ; et Veritas nominis tollit errorem demonstrationis, 637, 639, 640",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0462",
+    "ocr": "Prsesumptio violenta valet in lege (Jenk. Cent. 56).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0463",
+    "ocr": "Prior tempore, potior jure . 354, 358",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0464",
+    "ocr": "Privatis pactionibus non dubium est non laedi jus caeterorum . 697",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0465",
+    "ocr": "Privatorum conventio juri publico non derogat .... 695",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0466",
+    "ocr": "Privatum incommodum publico bono pensatur .... 7",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0467",
+    "ocr": "Privilegium contra rempublicam non valet . . •. . .18",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0468",
+    "ocr": "Probandi necessitas incumbit illi qui agit (I. 2. 20. 4).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0469",
+    "ocr": "Protectio trahit subjectionem, et subjectio protectionem . . 78",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0470",
+    "ocr": "Qdando abest provisio partis, adest provisio legis (cifed 13 0. B. 960 (76 E. C. L. R.)).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0471",
+    "ocr": "Quando aliquid mandatur, mandatur et omne per quod parvenitur ad illud . . . . . 485",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0472",
+    "ocr": "Quando aliquid prohibetur, prohibetur et orane per quod devenitur ad illud .... 489",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0473",
+    "ocr": "Quando duo jura in unS, personS, concurrunt asquum est ac si essent in diversis . . . 531",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0474",
+    "ocr": "Quando jus domini regis et subditi concurrunt, jus regis praeferri debet 69",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0475",
+    "ocr": "Quando lex aliquid alicui concedit, conceditur et id sine quo res ipsa esse non potest . . . 486, 487",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0476",
+    "ocr": "Quando lex est specialis ratio autem generalis generaliter lex est intelligenda (2 Inst. 83).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0477",
+    "ocr": "Quando plus fit quJi,m fieri debet, videtur etiam illud fieri quod faciendum est . . . . 177",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0478",
+    "ocr": "Quando res non valet ut ago, valeat quantum valere potest , . 543",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0479",
+    "ocr": "Quae ab initio inutilis fuit iostitutio, ex post facto convalescere non potest (D. 50. 17. 210).",
+    "pdf_page": 32,
+    "end_pdf_page": 32,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0480",
+    "ocr": "Quae acoessionum locum obtinent extinguuntur cum prinoipales res peremptse fuerint . . . 496",
+    "pdf_page": 32,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0481",
+    "ocr": "Quae dubitationis tollendse causd contractibus inseruntur, jus commune non laedunt (D. 50. IT.",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0482",
+    "ocr": "Quae in curiS, regis acta sunt rit6 agi prsesumuntur (3 Bulstr. 43).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0483",
+    "ocr": "Qu89 in testamento ita sunt scripta, ut intelligi non possint, perinde sunt ac si scripta non essent (D. 50. 17. 73. i 3).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0484",
+    "ocr": "QuEe legi communi derogant strict^ interpretantur (Jenk. Cent. 29).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0485",
+    "ocr": "Quaelibet concessio fortissime contra doaatorum iuterpretanda est (Co. Litt. 183 a).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0486",
+    "ocr": "Quse non valeant singula juncta juTant . . . 588",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0487",
+    "ocr": "Qui alterius jure utitur eodem jure uti debet 473",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0488",
+    "ocr": "Quicquid demonstrate rei additur satis demonstrate frustra est . 630",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0489",
+    "ocr": "Quicquid plantatur solo solo cedit, 401, 403, 417, 425, 431",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0490",
+    "ocr": "Quicquid solvitur, solvitur secundum modum solTentis ; quicquid recipitur, recipitur secundum modum recipientis . . . 810",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0491",
+    "ocr": "Qui cum alio contrahit, vel est, vel debet esse non ignarus conditionis ejus (D. 50. 17. 19).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0492",
+    "ocr": "Qui doit inheriter al p4re doit inheriter al fitz . . . .517",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0493",
+    "ocr": "Qui ex damnato coitu nascuntur inter liberos non computentur . 519",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0494",
+    "ocr": "Qui facit per alium facit per se, . 818, 819, 820, 826, 827, 831, 839, 844, 846, 851, 853, 856, 865",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0495",
+    "ocr": "Qui hseret in liters haeret in cortice 685",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0496",
+    "ocr": "Qui in jus dominiumve alterius succedit jure ejus uti debet . 473, 478",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0497",
+    "ocr": "Qui jure suo utitur neminem laedit 379",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0498",
+    "ocr": "Qui jussu judicis aliquod fecerit non videtur dolo malo fecisse, quia parere necesse est . . 93",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0499",
+    "ocr": "Quilibet potest renunciare juri pro se introducto . . . 699, 705",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0500",
+    "ocr": "Qui non liabet in sere luat in corpore (2 Inst. 172).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0501",
+    "ocr": "Qui non prohibet quod prohibere potest assentire videtur (2 Inst. 305) (a).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0502",
+    "ocr": "Qui peccat ebrius luat sobrius . 17",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0503",
+    "ocr": "Qui per alium facit per seipsum facere ridatur . . . .817",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0504",
+    "ocr": "Qui prior est tempore, potior est jure . 353, 355, 357, n., 359, 362",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0505",
+    "ocr": "Qui rationem in omnibus quaerunt rationem subvertunt . . .157",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0506",
+    "ocr": "Qui sentit commodum sentire debet etonus . 706,707,710,712,713",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0507",
+    "ocr": "Qui sentit onus sentire debet et commodum . . 712, 713, n.",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0508",
+    "ocr": "Qui tacet consentire videtur . 138, 787",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0509",
+    "ocr": "Qui vult decipi decipiatur . 782, n.",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0510",
+    "ocr": "Quod k quoquo posufe nomine exactum est id eidem restituere nemo cogitur (D. 50. 17. 46).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0511",
+    "ocr": "Quod ab initio non valet in tractu temporis non convalescit . . 178",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0512",
+    "ocr": "Quod aedificatur in are^legatfl, cedit legato 424",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0513",
+    "ocr": "Quod approbo non reprobo . .712",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0514",
+    "ocr": "Quod contra legem fit pro infecto habetur (G. 405).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0515",
+    "ocr": "Quod contra rationem juris receptum est, non est producendum ad coHsequentias (D. 50. 17. 141) (6).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0516",
+    "ocr": "Quod dubitas ne feceris . 326, n.",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0517",
+    "ocr": "Quod fieri debet facile prtesumitur (H. 153).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0518",
+    "ocr": "Quod fieri non debet factum valet, 182, 183, 297",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0519",
+    "ocr": "Quod initio vitiosum est non potest tractu temporis convalescere (D. 50. 17. 29) 178",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0520",
+    "ocr": "Quod meum est sine facto meo vel defectu meo amitti vel in alium transferri non potest . . . 465",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0521",
+    "ocr": "Quod non apparet non est . . 164",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0522",
+    "ocr": "Quod non habet principium non habet finem .... 180",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0523",
+    "ocr": "Quod nullius est, est domini regis . 354",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0524",
+    "ocr": "Quod nullius est id ratione natural! occupanti conceditur . . 353",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0525",
+    "ocr": "Quod remedio destituitur ipsS. re valet si culpa absit , . .212",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0526",
+    "ocr": "Quod aemel aut bis existit prsetereunt legislatores . . .46",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0527",
+    "ocr": "Quod semel meum est ampliua meum esse non potest . 465, u.",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0528",
+    "ocr": "Quod semel placuit in electionibus amplius displicere non potest . 295",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0529",
+    "ocr": "Quod sub certfl, formfi, concessum vel reservatum est non trahitur ad valorem vel compensationem 464",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0530",
+    "ocr": "Quod subintelligitur non deest (2 Ld. Kaym. 832).",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0531",
+    "ocr": "Quod ver6 contra rationem juris receptum est, non est procducendum ad consequentias . .158",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0532",
+    "ocr": "QuodquEe dissolvitur eodem ligamine quo ligatur . . . 881",
+    "pdf_page": 33,
+    "end_pdf_page": 33,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0533",
+    "ocr": "Quotiens dubia interpretatio libertatis est, secundum libertatem respondendum est (D. 50. 17. 20).",
+    "pdf_page": 33,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0534",
+    "ocr": "Quotiens idem sermo duas sententias exprimit ; ea potissimum excipiatur, quae rei generandse' aptior est (D. 50. 17. 67).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0535",
+    "ocr": "Quoties in stipulationibus ambigua oratio est, commodissimum est id accipi quo res de qu& agitur in tuto sit (D. 41. 1. 80, and 50, 16. 219).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0536",
+    "ocr": "Quoties in verbis nulla est ambiguitas, ibi nulla expositio contra verba fienda est . . . .619",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0537",
+    "ocr": "Quum principalis causa non consistit ne ea quidem quae Sequuntur locum habent . . . 496",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0538",
+    "ocr": "Ratihaeitio mandate comparatur . 867",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0539",
+    "ocr": "Receditur a placitis juris potius quim injurise et delicta maneant impunita . . . . .10",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0540",
+    "ocr": "Begula est, juris quidem ignorantiam cuique nocere, facti vero ignorantiam non nocere . . 253",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0541",
+    "ocr": "Remote impedimento emergit actio (W. 20).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0542",
+    "ocr": "Res accessoria sequitur rem principalem 491",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0543",
+    "ocr": "Res inter alios acta alteri nocere non debet .... 954, 967",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0544",
+    "ocr": "Res ipsa loquitur (a).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0545",
+    "ocr": "Res judicata pro veritate accipitur, 328, 333, 945",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0546",
+    "ocr": "Resoluto jure concedentis resolvitur jus concessum . . . 467",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0547",
+    "ocr": "Res perit suo domino . . . 238",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0548",
+    "ocr": "Respondeat superior, 7, 62, 268, 369, n., 843, 844, 848, 856, 864, 865",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0549",
+    "ocr": "Res sua nemini servit (i).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0550",
+    "ocr": "Rex non debet e,sse sub liomine sed sub Deo et lege . . . 47,117",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0551",
+    "ocr": "Rex non potest fallere neo falli (G. 438).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0552",
+    "ocr": "Rex non potest peccare . . .52",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0553",
+    "ocr": "Rex nunquam moritur . . .50",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0554",
+    "ocr": "Roy n'est lie per ascun statute, si il ne soit expressement nosme . 72",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0555",
+    "ocr": "Salus populi supremalex, 1, 10, 187, n.",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0556",
+    "ocr": "Salus reipublicas suprema lex . 366",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0557",
+    "ocr": "Scientia utrinque par pares contrahentes facit \" . . 772, 792, n.",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0558",
+    "ocr": "Scribere est agere . . . 312,967",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0559",
+    "ocr": "Secundum naturam est, commoda cujusque rei eum sequi, qnem sequuntur incommoda (D. 50. 17. 10).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0560",
+    "ocr": "Seisina facit stipitem . . 525, 528",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0561",
+    "ocr": "Semper in dubiis benigniora prseferenda (c).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0562",
+    "ocr": "Semper in obscuris, quod minimum est sequimur . . 687, u.",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0563",
+    "ocr": "Semper prsesumitur pro negante",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0564",
+    "ocr": "Semper w- specialia generalibus insunt (D. 50. 17. 147).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0565",
+    "ocr": "Sententia contra matrimonium nunquam transit in rem judicatam (7 Rep. 43).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0566",
+    "ocr": "Sententia interlocutoria revocari potest deiinitiva non potest (Bac. Max. reg. 20).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0567",
+    "ocr": "Sic utere tuo ut alienum non Isedas, 268, 365, 366, 371, 378, 383, 400, 862",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0568",
+    "ocr": "Simplex commendatio non obligat 781",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0569",
+    "ocr": "Si quidem in nomine, cognomine, prsenomine legatarii testator erraverit, cum de person^ constat, nihilominus valet legatum . 645",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0570",
+    "ocr": "Si quid universitati debetur singulis non debetur nee quod debet universitas singuli debent (D. 3. 4. 7. 1.) (.).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0571",
+    "ocr": "Sive tota res evincatur, sive pars, habet regressum emptor in venditorem 768",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0572",
+    "ocr": "Socii mei socius, meus socius non est (D. 50. 17. 47).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0573",
+    "ocr": "Solutio pretii emptionis loco habetur (Jenk. Cent. 56).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0574",
+    "ocr": "Specialia generalibus derogant (/).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0575",
+    "ocr": "Spoliatus debet ante omnia restitui (2 lust. 714) {g).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0576",
+    "ocr": "Stabit prsesumptio donee probetur in contrarium .... 949",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0577",
+    "ocr": "Statutum afBrmativum non derogat communi legi (Jen]£. Cent. 24).",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0578",
+    "ocr": "Sublato principali tollitur adjunctum 180, u.",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0579",
+    "ocr": "Summa ratio est qute pro religione facit 19",
+    "pdf_page": 34,
+    "end_pdf_page": 34,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0580",
+    "ocr": "Summum jus, summa injuria (Hob. 125) (G. 464).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0581",
+    "ocr": "Surplusagium non nocet . . 627",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0582",
+    "ocr": "Talis interpretatio semper fienda est, ut evitetur absurdum et incouveniens, et ne judicium sit illusorium (1 Rep. 52).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0583",
+    "ocr": "Tenor est qui legem datfeudo . 459",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0584",
+    "ocr": "Traditio loqui facit chartam (6 Rep.",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0585",
+    "ocr": "Transit terra cum onere . . 495, 706",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0586",
+    "ocr": "Tutius semper est errare in acquietando qu^m inpuniendo, ex parte misericordiae, qukm ex parte justitiEe 326",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0587",
+    "ocr": "Ubi aliquid conceditur, conceditur et id sine quo res ipsa esse non potest 483",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0588",
+    "ocr": "TJbicessat remedium ordinarium ibi decurritur ad eitraordinarium et nunquam decurritur ad extraordinariura ubi valet ordinarium (G. 491).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0589",
+    "ocr": "Ubi damna dantur, victus victori in expensis condemnari debet (2 Inst. 289) (i).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0590",
+    "ocr": "Ubi eadem ratio ibi idem jus 103, u, 153, 155",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0591",
+    "ocr": "Ubi jus ibi remedium, . 191,192,204",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0592",
+    "ocr": "Ubi nullum matrimonium ibi nulla dos (Co. Litt. 32).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0593",
+    "ocr": "Ubi verba conjunctanon sunt sufBcit alterutrum esse factum (D. 50. 17. 110. g 3).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0594",
+    "ocr": "Ultima Toluntas testatoris est perimplenda secundum veram intentionem suam .... 566",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "left"
+  },
+  {
+    "id": "broom-alpha-0595",
+    "ocr": "Unumquodque dissolvitur eodem ligamine quo ligatur . . . 884",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0596",
+    "ocr": "Unumquodque eodem modo quo coUigatum est dissolvitur . . 891",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0597",
+    "ocr": "Dsucapio constituta est ut aliquis litium finis esset . . . 894 n.",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0598",
+    "ocr": "Utile per inutile non vitiatur . 627, 628",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0599",
+    "ocr": "Uxor non est sui juris sed sub potestate viri (3 Inst. 108).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0600",
+    "ocr": "Vani timores sunt asstimandi qui non cadunt in constantem virem (7 Rep. 27).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0601",
+    "ocr": "Verba accipienda sunt secundum subjectam materiem (6 Rep. 62).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0602",
+    "ocr": "Verba chartarum fortius accipiuntur contra proferentem . . 594",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0603",
+    "ocr": "Verba cum effectu accipienda sunt (Bac. Max. reg. 3).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0604",
+    "ocr": "Verba generalia restringuntur ad habilitatem rei vel personam . 646",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0605",
+    "ocr": "Verba illata inesse videntur . 674, 677",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0606",
+    "ocr": "Verba ita sunt intelligenda ut res magis valeat quJim pereat (Bac. Max. reg. 3).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0607",
+    "ocr": "Verba posteriora propter certitudinem addita ad priora quee certitudine indigent suns referenda . 586",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0608",
+    "ocr": "Verba relata hoc maxime operantur per referentiam ut in eis inesse videntur . . . . 673",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0609",
+    "ocr": "Veritas nominis tollit errorem demonstrationis . . 637, 641",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0610",
+    "ocr": "Via trita via tuta .... 134",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0611",
+    "ocr": "Vicarius non habet vicarium . . 839",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0612",
+    "ocr": "Vigilantibus et non dormientibus jura subveniunt . . 65, 772, 892",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0613",
+    "ocr": "Volenti noufitinjuria . 268, 269,n.,271, 395",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0614",
+    "ocr": "Voluntas donatoris, in charta doni sui mauifeste expressa, observetur (Co. Litt. 21 a).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0615",
+    "ocr": "Voluntas facit quod in testamento scriptum valeat (D. 30. 1. 12. g 3).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0616",
+    "ocr": "Voluntas reputatur pro facto . .311",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0617",
+    "ocr": "Voluntas testatoris est ambulatoria usque ad extremum vitse exitum (4 Rep. 61 b).",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  },
+  {
+    "id": "broom-alpha-0618",
+    "ocr": "Vox emissa volat — litera scripta manet 666",
+    "pdf_page": 35,
+    "end_pdf_page": 35,
+    "column": "right"
+  }
+]

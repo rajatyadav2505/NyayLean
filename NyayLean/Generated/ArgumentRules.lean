@@ -31,6 +31,12 @@ def rule_pleadings : Expr := .via "pleadings" (Expr.both (Expr.both (Expr.both (
 
 def rule_identity : Expr := .via "identity" (Expr.both rule_pleadings (Expr.either (Expr.fact "unnamed") (Expr.fact "unjoined")))
 
+def rule_retrospectiveConviction : Expr := .via "retrospectiveConviction" (Expr.fact "noOffence")
+
+def rule_retrospectivePenalty : Expr := .via "retrospectivePenalty" (Expr.fact "higherPenalty")
+
+def rule_timingObjection : Expr := .via "timingObjection" (Expr.either rule_retrospectiveConviction rule_retrospectivePenalty)
+
 def rulebook : List (String × Expr) := [
   ("disclose", rule_disclose),
   ("adjust", rule_adjust),
@@ -45,7 +51,10 @@ def rulebook : List (String × Expr) := [
   ("sentenceState", rule_sentenceState),
   ("distinguishState", rule_distinguishState),
   ("pleadings", rule_pleadings),
-  ("identity", rule_identity)
+  ("identity", rule_identity),
+  ("retrospectiveConviction", rule_retrospectiveConviction),
+  ("retrospectivePenalty", rule_retrospectivePenalty),
+  ("timingObjection", rule_timingObjection)
 ]
 
 end NyayLean.Arguments

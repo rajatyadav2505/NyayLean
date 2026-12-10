@@ -18,7 +18,9 @@
       "facts": {
         "pending": "The same matter was pending immediately before 1 July 2024.",
         "named": "It was an appeal, application, trial, inquiry or investigation under the predecessor regime.",
-        "proceeding": "It was a proceeding within BSA s 170(2) to which the Indian Evidence Act applied."
+        "proceeding": "It was a proceeding within BSA s 170(2) to which the Indian Evidence Act applied.",
+        "noOffence": "The charged conduct violated no applicable offence-creating law in force when it occurred.",
+        "higherPenalty": "The proposed penalty exceeds the then-permissible maximum for the same offence, measured on a comparable basis."
       }
     },
     "remission": {
@@ -62,6 +64,10 @@
     "sanofi": {
       "title": "Sanofi India Ltd v CBI, 2026 INSC 957",
       "url": "https://www.sci.gov.in/view-pdf/?diary_no=133492019&from=latest_judgements_order&order_date=2026-09-07&type=j"
+    },
+    "constitution": {
+      "title": "Constitution of India",
+      "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
     }
   },
   "rules": {
@@ -349,6 +355,49 @@
       "pinpoint": "¶¶194–198",
       "counter": "Specific statutory requirements and other grounds for quashing remain open.",
       "evidence": "Identify the actual objection and confine the answer to this direct-liability screening question.",
+      "kind": "Direct application"
+    },
+    "retrospectiveConviction": {
+      "topic": "transition",
+      "title": "Object to conviction for conduct that was lawful when done",
+      "expr": {
+        "fact": "noOffence"
+      },
+      "source": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counter": "The opposing party may identify an earlier operative offence covering that conduct. The later provision’s number alone does not resolve this.",
+      "evidence": "Compare the dated conduct, territorial scope, operative law and offence elements.",
+      "kind": "Direct application"
+    },
+    "retrospectivePenalty": {
+      "topic": "transition",
+      "title": "Object to the increase in the proposed penalty",
+      "expr": {
+        "fact": "higherPenalty"
+      },
+      "source": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counter": "The penalties might not be comparable, or the earlier regime may already have permitted the proposed penalty.",
+      "evidence": "Produce both penalty texts and the legally relevant dates.",
+      "kind": "Direct application"
+    },
+    "timingObjection": {
+      "topic": "transition",
+      "title": "Raise the Article 20(1) temporal protection on an established ground",
+      "expr": {
+        "any": [
+          {
+            "use": "retrospectiveConviction"
+          },
+          {
+            "use": "retrospectivePenalty"
+          }
+        ]
+      },
+      "source": "constitution",
+      "pinpoint": "Article 20(1)",
+      "counter": "A change in procedure, without either constitutional predicate, does not support this particular objection.",
+      "evidence": "Specify which limb is engaged, and whether the issue concerns conviction or sentence.",
       "kind": "Direct application"
     }
   }

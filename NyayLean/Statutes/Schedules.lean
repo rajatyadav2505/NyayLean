@@ -187,9 +187,9 @@ def Schedule.effectiveDate : Schedule → String
   | .first2025 => "2025-12-20"
 
 def Schedule.rows : Schedule → List ScheduledAct
-  | .first2023 => first2023
-  | .second2023 => second2023
-  | .first2025 => first2025
+  | .first2023 => NyayLean.Statutes.first2023
+  | .second2023 => NyayLean.Statutes.second2023
+  | .first2025 => NyayLean.Statutes.first2025
 
 /-- A successful result identifies the schedule that expressly repeals the Act.
 A miss reports only the absence of evidence in these three schedules. -/

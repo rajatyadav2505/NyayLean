@@ -1,0 +1,41 @@
+{
+  "run_id": 48516558775,
+  "run_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48516558775",
+  "source_run": 48513121614,
+  "source_ledger_sha256": "6bc0e058a3c1e23b2978f1a47820be22d0ae3cb05a8684f7a5f19fe325be443b",
+  "inventory_sha256": "4793a4fde1d09254990f7ab5ecef34f91149853039c30be2eee9581b74dc79af",
+  "records": [
+    {
+      "previous_source_error": "<urlopen error _ssl.c:1063: The handshake operation timed out>",
+      "attempts": 1,
+      "item": "aa6e4ef4-2b51-420d-aeee-4165cc9174ff",
+      "result": {
+        "item": "aa6e4ef4-2b51-420d-aeee-4165cc9174ff",
+        "listed": [
+          {
+            "bitstream": "76667c36-1a13-44b2-8fd3-c0166fb30105",
+            "filename": "a1932-9.pdf",
+            "bytes": 425539,
+            "publisher_md5": "2e2de83f25dacefae2badd83bcac9e74",
+            "status": "no_mirror_candidate"
+          },
+          {
+            "bitstream": "d3368e7e-6f9f-457a-8495-21263ab1080c",
+            "filename": "h193209.pdf",
+            "bytes": 523570,
+            "publisher_md5": "b58a0be99d324f58e94cb35863afec56",
+            "status": "publisher_original_verified",
+            "sha256": "a8668c28f8eecf4d70406c346cb61bb692bd8f6c61d11ffae283f5f227dec0e7",
+            "mirror_path": "central/hindi/1932/09_The_Indian_Partnership_Act__1932/h193209.pdf",
+            "mirror_object": {
+              "lfs_sha256": "a8668c28f8eecf4d70406c346cb61bb692bd8f6c61d11ffae283f5f227dec0e7"
+            },
+            "text_sha256": "c8375d9f961c4d28d63229f64eea09d61a78b8ad8c0217cff50a776f6afa2353",
+            "pages": 14
+          }
+        ],
+        "source_error": null
+      }
+    }
+  ]
+}

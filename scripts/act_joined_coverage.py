@@ -21,7 +21,8 @@ def group_records(records, key):
     return grouped
 
 
-def report(inventory, sha, manifests, originals, publisher_manifest, audited_rows=None, repairs=None, retained=None):
+def report(inventory, sha, manifests, originals, publisher_manifest, audited_rows=None, repairs=None, retained=None,
+           alternates=()):
     ids = set(inventory)
     inputs = {}
     sets = {}
@@ -114,6 +115,29 @@ def report(inventory, sha, manifests, originals, publisher_manifest, audited_row
             match_listed(act, finding["bitstream"], finding["publisher_checksum"])
         inputs[key] = {"kind": "retained_rendition_review", "run_url": f"https://github.com/rajatyadav2505/NyayLean/actions/runs/{key}",
                        "reported_acts": len(retained["items"]), "acts_with_verified_pdf": len(sets[key])}
+    for metadata, editions in alternates:
+        key = str(metadata["run_id"])
+        if metadata["inventory_sha256"] != sha or key in sets:
+            raise ValueError("Official alternative edition inventory or run ID differs")
+        sets[key] = set()
+        for doc in editions:
+            if not doc.get("pdf_sha256"):
+                continue
+            act = doc["item"]
+            if (act not in inventory or doc["method"] != "official_alternative_edition"
+                    or doc.get("dspace_original_verified") is not False or not doc.get("page_evidence")
+                    or not doc.get("printed_title") or not doc.get("source_url", "").startswith("https://")
+                    or str(int(doc["act_number"])) != str(int(inventory[act]["act_number"]))
+                    or str(doc["enactment_year"]) != inventory[act]["act_year"]
+                    or doc["assent_date"] != inventory[act]["enactment_date_as_catalogued"]):
+                raise ValueError("Alternative Act edition lacks source, heading, and exact enactment identity")
+            sets[key].add(act)
+            count_doc(key, doc["pdf_sha256"], doc["pdf_bytes"], doc.get("text_sha256"))
+            # Alternate official editions add Act and PDF coverage only. They
+            # have no inferred correspondence with current DSpace bitstreams.
+        inputs[key] = {"kind": "official_alternative_edition", "run_url": f"https://github.com/rajatyadav2505/NyayLean/actions/runs/{key}",
+                       "reported_acts": len({d["item"] for d in editions}), "acts_with_verified_pdf": len(sets[key]),
+                       "editions_sha256": metadata["editions_sha256"]}
     unaudited = set()
     if audited_rows is not None:
         observed = {key: set() for key in sets if inputs[key]["kind"] == "official_renditions"}
@@ -184,6 +208,8 @@ def main():
     p.add_argument("--original-manifest", type=Path, required=True)
     p.add_argument("--original-repairs", type=Path, help="validated optional transient listing-repair observation")
     p.add_argument("--retained-review", type=Path, help="offline recheck receipts from the retained government renditions")
+    p.add_argument("--alternative-editions", nargs=2, action="append", type=Path, metavar=("COVERAGE", "EDITIONS"),
+                   help="coverage.json and editions.jsonl for a verified alternative-edition run")
     p.add_argument("--rendition-ledger", type=Path)
     p.add_argument("--rendition-ledger-url", help="immutable public URL for the audited rendition ledger")
     p.add_argument("--inventory", type=Path, default=ROOT / "data/india_code/central_acts.jsonl")
@@ -195,10 +221,16 @@ def main():
     if hashfile(a.originals) != pmanifest["ledger_sha256"]:
         raise ValueError("Publisher ledger digest mismatch")
     manifests = [json.loads(path.read_bytes()) for path in a.renditions]
+    alternates = []
+    for info, editions in a.alternative_editions or []:
+        metadata = json.loads(info.read_bytes())
+        if metadata["editions_sha256"] != hashfile(editions):
+            raise ValueError("Alternate edition ledger digest mismatch")
+        alternates.append((metadata, read_lines(editions)))
     summary, table_rows = report(inventory, hashfile(a.inventory), manifests, group_records(read_lines(a.originals), "item"),
                               pmanifest, group_records(read_lines(a.rendition_ledger), "item") if a.rendition_ledger else None,
                               json.loads(a.original_repairs.read_bytes()) if a.original_repairs else None,
-                              json.loads(a.retained_review.read_bytes()) if a.retained_review else None)
+                              json.loads(a.retained_review.read_bytes()) if a.retained_review else None, alternates)
     if a.original_repairs:
         summary["original_repair_receipt_sha256"] = hashfile(a.original_repairs)
     if a.retained_review:

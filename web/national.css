@@ -1,0 +1,18 @@
+.national-source { border-block: 1px solid var(--line); padding: 1rem 0; }
+.national-source > label, .national-filters label { color: var(--forest); font-weight: 600; }
+.national-source > p { margin: .65rem 0; max-width: 90ch; line-height: 1.45; }
+#publication { margin-left: .6rem; }
+#collection-report { max-height: 22rem; overflow: auto; margin-top: .75rem; }
+#collection-report p { margin: .45rem 0; line-height: 1.45; }
+.national-filters { display: grid; grid-template-columns: minmax(10rem, 2fr) minmax(12rem, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.national-filters input, .national-filters select, #publication { padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: var(--paper); }
+.national-filters input, .national-filters select { display: block; width: 100%; min-height: 2.7rem; margin-top: .35rem; }
+.national-list { list-style: none; padding: 0; margin: 0; }
+.national-list li { border-top: 1px solid var(--line); padding: .9rem 0; }
+.national-list h2 { margin: .2rem 0; font-size: clamp(1.12rem, 2vw, 1.4rem); color: var(--forest); }
+.national-list small { color: var(--muted); }
+.national-links, .national-paging { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; }
+.national-links { margin-top: .35rem; }
+.national-paging { padding: 1rem 0; }
+.national-paging button { border: 1px solid var(--line); padding: .5rem .8rem; }
+@media (max-width: 640px) { .national-filters { grid-template-columns: 1fr; } #publication { display: block; margin: .3rem 0; max-width: 100%; } }

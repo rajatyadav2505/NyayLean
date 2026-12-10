@@ -1,5 +1,9 @@
 name: Check NyayLean
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,5 +16,80 @@ jobs:
         with:
           auto-config: false
           build: true
-      - name: Verify catalogue and argument engine
+      - name: Verify sources, proofs and argument exports
         run: python3 scripts/check.py
+      - uses: actions/cache@v4
+        id: constitution-cache
+        with:
+          path: ~/_nyaylean/constitutional-references.json
+          key: constitution-${{ hashFiles('scripts/constitutional_references.py', 'data/constitution/*') }}
+      - name: Extract article references from the pinned official edition
+        if: steps.constitution-cache.outputs.cache-hit != 'true'
+        run: |
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          python3 scripts/constitutional_references.py --output "$HOME/_nyaylean/constitutional-references.json"
+      - name: Build the public explorer
+        run: python3 scripts/site.py --references "$HOME/_nyaylean/constitutional-references.json"
+      - name: Test the explorer on desktop and mobile Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser-env"
+          "$RUNNER_TEMP/browser-env/bin/pip" install 'playwright==1.56.0'
+          "$RUNNER_TEMP/browser-env/bin/python" tests/browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-screenshots
+          path: ${{ runner.temp }}/nyaylean-*.png
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyaylean-explorer
+          path: dist/
+          include-hidden-files: true
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nyaylean-static-branch
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nyaylean-explorer
+          path: dist
+      - name: Publish verified static site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: dist
+          publish_branch: gh-pages
+          enable_jekyll: false
+  pages:
+    needs: [check, publish]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check whether Pages is configured for Actions
+        id: settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          if [ -z "$build_type" ]; then
+            build_type=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq .build_type 2>/dev/null || true)
+          fi
+          echo "build_type=$build_type" >> "$GITHUB_OUTPUT"
+      - uses: actions/deploy-pages@v4
+        if: steps.settings.outputs.build_type == 'workflow'
+        id: deploy

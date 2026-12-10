@@ -26,7 +26,7 @@ inductive Subject where
 inductive Setting where
   | ordinary | reasonableDefamationLaw | unreasonableDefamationLaw
   | writtenRegisteredFamilyPromise | writtenUnregisteredFamilyPromise
-  deriving BEq, DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 structure Norm where
   issue : Issue
@@ -83,9 +83,11 @@ theorem reported_opposition_is_witnessed (a b : Norm) (day : Nat) (setting : Set
     · simp [compareNorms, hi, hu, hs, hd, hp] at h
     have out : Comparison.opposed (max a.startDay b.startDay) found = .opposed day setting := by
       simpa [compareNorms, hi, hu, hs, hd, hp] using h
+    have inRight : found ∈ b.circumstances :=
+      of_decide_eq_true (List.find?_some (p := fun s : Setting => decide (s ∈ b.circumstances)) hs)
     cases out
     have overlap : max a.startDay b.startDay ≤ min a.endDay b.endDay := by omega
-    exact ⟨hi, hu, hp, List.mem_of_find?_eq_some hs, of_decide_eq_true (List.find?_some hs),
+    exact ⟨hi, hu, hp, List.mem_of_find?_eq_some hs, inRight,
       Nat.le_max_left _ _, Nat.le_trans overlap (Nat.min_le_left _ _),
       Nat.le_max_right _ _, Nat.le_trans overlap (Nat.min_le_right _ _)⟩
 

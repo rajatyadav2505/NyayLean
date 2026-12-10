@@ -1,5 +1,6 @@
 """Smoke-test a built NyayLean site with Chromium. Run after scripts/site.py."""
 import os
+import re
 import shutil
 import threading
 from functools import partial
@@ -36,12 +37,28 @@ def desktop_checks(page, base):
     expect(page.locator("#record-count")).to_have_text("0 records")
     page.get_by_role("button", name="Archive", exact=True).click()
     page.locator("#search").fill("1950_1_88_334_EN.pdf")
+    expect(page.locator("#record-list .record-findings")).to_have_count(0)
+    expect(page.locator("#record-detail .record-status")).to_have_count(0)
     expect(page.get_by_role("link", name="Open individual PDF")).to_have_attribute(
         "href",
         "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1950/english/1950_1_88_334_EN.pdf",
     )
     page.locator("#search").fill("")
     page.get_by_role("button", name="All sources", exact=True).click()
+    page.locator("#search").fill("Conflicting source citations")
+    coal = page.locator("#record-list button").filter(has_text="Coal Mines (Conservation and Development)")
+    expect(coal.locator(".record-findings")).to_contain_text("2 findings")
+    expect(coal.locator(".record-findings")).to_contain_text("Conflicting source citations")
+    coal.click()
+    finding_links = page.locator("#record-detail .record-status a")
+    expect(finding_links).to_have_count(2)
+    expect(finding_links.nth(0)).to_have_attribute("href", base + "/web/status.html#entry/repeal-672")
+    expect(finding_links.nth(1)).to_have_attribute("href", base + "/web/status.html#entry/citation-672")
+    expect(page.get_by_role("link", name="Open individual PDF")).to_have_count(0)
+    finding_links.nth(1).click()
+    expect(page.locator("#status-list details[open]")).to_contain_text("Conflicting source citations")
+    expect(page.locator("#status-list details[open]")).to_contain_text("Act 37 of 2023")
+    page.goto(base + "/web/")
 
     page.locator("#nav-arguments").click()
     page.locator("#topic-select").select_option("maintenance")
@@ -81,6 +98,15 @@ def desktop_checks(page, base):
     expect(page.locator("#rule-twoDirections summary .badge")).to_have_text("Unknown")
     page.locator("#topic-select").select_option("remission")
     expect(page.locator("#rule-sentenceState")).to_be_visible()
+    expect(page.get_by_role("link", name="Research prior use", exact=True)).to_have_attribute(
+        "href", "./prior-use.html"
+    )
+    prior = page.locator("#rule-sentenceState").get_by_role("link", name="Research this ground")
+    expect(prior).to_have_attribute("href", base + "/web/prior-use.html?rule=sentenceState")
+    prior.click()
+    expect(page.locator("#prior-rule")).to_have_value("sentenceState")
+    expect(page.locator("#prior-results")).to_contain_text("Shobha Gupta")
+    page.goto(base + "/web/#arguments")
 
     page.locator("#nav-international").click()
     expect(page.get_by_role("heading", name="New Zealand")).to_be_visible()
@@ -125,7 +151,48 @@ def desktop_checks(page, base):
     expect(page.locator("#edge-list")).to_contain_text("Puttaswamy")
     page.get_by_role("link",name="Conflict checks",exact=True).click()
     expect(page.locator("#conflict-list article").first).to_be_visible()
+    pair = page.locator("#pair-result")
+    expect(pair.locator("h4")).to_have_text("Precedent overruled on a specified proposition")
+    page.locator("#pair-left").select_option("adr-purchases")
+    page.locator("#pair-right").select_option("example-no-purchase-report")
+    expect(pair.locator("h4")).to_have_text("Opposing propositions requiring review")
+    expect(pair).to_contain_text("2019-04-12")
+    page.locator("#pair-right").select_option("adr-purchases-before")
+    expect(pair.locator("h4")).to_have_text("Disjoint periods")
+    pair.locator("summary").click()
+    expect(pair.get_by_text("ADR · purchases before the first covered day", exact=True)).to_be_visible()
+    expect(pair.locator("a").first).to_have_attribute(
+        "href", "https://www.api.sci.gov.in/supremecourt/2024/17622/"
+        "17622_2024_1_30_54391_Order_02-Aug-2024.pdf#page=2"
+    )
     save_screenshot(page, "conflicts")
+
+    page.locator("#nav-status").click()
+    expect(page.locator("h1")).to_contain_text("Legal status")
+    page.locator('#status-categories [data-category="outdated"]').click()
+    expect(page.locator("#status-list details").first).to_be_visible()
+    page.get_by_role("link", name="Next →", exact=True).click()
+    expect(page.locator("#status-pages")).to_contain_text("Page 2 of")
+    page.locator("#status-search").fill("32A")
+    ndps = page.locator("#status-list details").filter(has_text="32A").first
+    expect(ndps).to_contain_text(re.compile("suspen", re.IGNORECASE))
+    ndps.get_by_role("link", name="Link to finding").click()
+    expect(page.locator("#status-count")).to_have_text("1 finding")
+    page.reload()
+    expect(page.locator("#status-list details[open]")).to_contain_text("32A")
+    page.locator('#status-categories [data-category="grey"]').click()
+    grey = page.locator('#status-list details[data-category="grey"]').first
+    expect(grey).to_be_visible()
+    expect(page.locator('#status-list details[data-category="outdated"]')).to_have_count(0)
+    expect(grey.locator("li a").first).to_have_attribute("href", re.compile(r"^https?://"))
+    kind = page.locator("#status-kind option").nth(1).get_attribute("value")
+    page.locator("#status-kind").select_option(kind)
+    expect(grey.locator("summary")).to_contain_text(kind)
+    page.locator("#status-search").fill("absent_qwerty123")
+    expect(page.locator("#status-count")).to_have_text("0 findings")
+    page.get_by_role("link", name="Browse all findings").click()
+    expect(page.locator("#status-list details").first).to_be_visible()
+    save_screenshot(page, "legal-status")
 
 
 def mobile_checks(page, base):
@@ -146,6 +213,9 @@ def mobile_checks(page, base):
     page.locator("#article-search").fill("Article 21A")
     expect(page.locator("#article-detail > h3")).to_have_text("Article 21A")
     expect(page).to_have_url(base + "/web/constitution.html#articles")
+    menu.locator("summary").click()
+    menu.get_by_role("link", name="Legal status", exact=True).click()
+    expect(page.locator("#status-list details").first).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Mobile horizontal overflow"
 
 

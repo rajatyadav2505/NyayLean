@@ -1,11 +1,69 @@
 # NyayLean
 
-An open research project for formalizing Indian statutes and Supreme Court decisions in Lean 4. Browse the source register, inspect the scope of each model, and explore arguments under explicit factual assumptions.
+Explore Indian law through reproducible source registers, conditional legal models and proofs checked by Lean 4.19.0. The explorer runs entirely in the browser. Research selections stay on the device.
+
+[Open the explorer](https://raw.githack.com/rajatyadav2505/NyayLean/gh-pages/web/index.html) · [Builds and downloadable site](https://github.com/rajatyadav2505/NyayLean/actions/workflows/check.yml)
+
+## What you can do
+
+- **Explore sources.** Search Act titles, landmark cases, orders, repeal records and archived Supreme Court Reports PDF filenames. Open the issuing authority's text, inspect a scoped Lean declaration where available, and see what the register establishes.
+- **Check legal status.** Filter the [legal status register](https://raw.githack.com/rajatyadav2505/NyayLean/gh-pages/web/status.html) for outdated law, grey areas or conflicts. Each finding identifies the affected provision, authority, reasons and limits. Browse the questions a bench referred or left open, or inspect which parts of a repealed Act may still apply.
+- **Test arguments.** Select a topic and mark each fact yes, no or unknown. The engine enumerates alternative proof paths, missing premises and contrary facts. Combine supported grounds to generate submissions beyond the prewritten examples. Open each path for authority, evidence to establish and the opposing argument.
+- **Check constitutional conflicts.** Browse the official Constitution, follow article references, and compare pairs of modeled legal propositions. The checker looks for the same issue, subject, factual setting and overlapping dates, then supplies a witness when the two answers differ. Judicial invalidation and express overruling require a separate, cited decision.
+- **Read legal maxims.** Browse Broom’s 1874 American edition, its chapter discussions and alphabetical register. Four Indian Supreme Court applications connect historical maxims with current questions about hearing, causation, statutory context and adverse inference.
+- **Compare other countries.** The International view explains how Catala models French benefits and selected US tax provisions, and how New Zealand’s Better Rules team worked with policymakers to express legislation in code. It identifies the method used in each example.
+
+## Coverage
+
+| Collection | What is included |
+| --- | --- |
+| Constitution of India | The complete official edition dated 10 September 2026, accessible at source. The local index contains 506 printed article headings, including omitted entries, and all twelve Schedules. The published build extracts literal article references with PDF locations. Selected constitutional rules and cases have substantive Lean models. |
+| India Code | Central Acts catalogue and all State/UT Act collection locators. The [source snapshot](data/india_code/coverage.json) states individual records captured and published denominators. The national acquisition workflow retrieves the larger State/UT inventory. |
+| Enactment and repeal | 860 chronological Central Act entries through the directory’s 2025 cutoff, 21 individually sourced assents for 2026 and 1,724 entries in the official 2014–2025 repeal directory. There are 147 enacted schedule entries, six replacement examples and selected savings and commencement rules. Collections overlap. |
+| SCI landmark and recent material | 126 entries across the official landmark series for 2017–2026, plus snapshots of 25 latest judgments and 25 latest orders. The public homepage panels rotate. Dates, document locators, acquisition scope and exclusions are recorded in [the SCI register](data/sci/coverage.json). |
+| Vanga / Dattam Labs | 43,590 English PDF member appearances in 77 annual partitions, 1950–2026. There are 38,410 distinct filenames. Archive membership alone does not establish case identity or a holding. [Attribution and snapshot](data/vanga/README.md) |
+| Broom | 105 principal chapter headwords and 618 entries from the separate alphabetical OCR register. The registers overlap. Each entry points back to the public scan. [Edition and Indian authorities](data/maxims/README.md) |
+
+The project contains selected substantive formalizations. Most national records supply metadata and links. Entry in a register alone does not determine current force, legal validity or the result of a dispute. For example, the official chronological directory and an enacted repeal schedule can disagree about the repealing Act. The [repeal audit](data/statute_examples_repeals.md) preserves three such citation differences. The [India Code reconciliation](data/india_code/README.md) identifies Acts the portal still lists after judicial invalidation.
+
+## Build and run
+
+Install a Lean toolchain manager such as Elan, Python 3.10+ and Node.js. Lake selects the pinned Lean release.
 
 ```sh
 git clone git@github.com:rajatyadav2505/NyayLean.git
 cd NyayLean
 lake build
+python3 scripts/check.py
+python3 scripts/site.py
+python3 -m http.server 8000 --directory dist
 ```
 
-The repository distinguishes source discovery, statutory status, formal models and proposed arguments. Each has a different evidential role.
+Open [the local explorer](http://localhost:8000/web/). For the extended cross-reference view, install Poppler and run the following. The extractor validates the official PDF’s SHA-256, distinguishes body pages from contents pages, and emits an audit of unmatched headings and located references.
+
+```sh
+python3 scripts/constitutional_references.py --output /tmp/nyaylean-constitutional-refs.json
+python3 scripts/site.py --references /tmp/nyaylean-constitutional-refs.json
+```
+
+## What Lean establishes
+
+The argument engine checks every branch of a finite rule expression under the specified premises. A proof of completeness establishes that every supported path in that language is enumerable. The conjunction theorem applies to any finite list of selected grounds. The source rule, its legal interpretation and the truth of litigant-supplied facts all have to be examined separately. A computed path carries no claim about how frequently advocates have advanced it. The only way to establish prior use is historical research, and an incomplete reporting corpus limits that inquiry.
+
+An example is *Rajnesh v Neha*. The earlier proceeding and the later proceeding support an application for disclosure. A relevant prior award adds a ground for considering adjustment. A dispute about an identifiable affidavit entry with relevant documents supplies a separate ground for seeking production. The tool can combine these requests and trace the evidence required for each. The court retains its discretion over the requests and the quantum.
+
+[Engine and completeness proof](NyayLean/Arguments.lean) · [Conjunctions](NyayLean/Combinations.lean) · [Rule register](data/arguments/rules.json) · [Judgments](NyayLean/Judgments.lean) · [Conflict checker](NyayLean/Conflicts.lean) · [Constitution](NyayLean/Constitution.lean) · [Statutes](NyayLean/Statutes.lean)
+
+## Reproduce or extend the sources
+
+Follow the individual collection instructions, or run the [national snapshot workflow](.github/workflows/national-snapshot.yml). Source retrieval records hashes and failures where available. Some government endpoints impose access limits. A date on a retrieval receipt is distinct from a decision date, assent, commencement, amendment or effective repeal.
+
+```sh
+python3 scripts/india_code.py --scope all --checkpoint /tmp/nyaylean-scope-cache --output /tmp/nyaylean-national
+python3 scripts/act_texts.py /tmp/nyaylean-bare-acts --inventory /tmp/nyaylean-national/central_acts.jsonl
+python3 scripts/sci.py index --out /tmp/nyaylean-sci-index
+python3 scripts/sci.py download --collection all --source data/sci --out /tmp/nyaylean-decisions
+python3 scripts/vanga.py check
+```
+
+To formalize another provision or holding, identify the operative clause or judicial proposition, record its primary text and pinpoint, and specify the affected parties, period, exceptions and unresolved findings. Encode the rule in a Lean module and test a boundary case. To expose it in the argument builder, add premises, authority, counterargument and evidence to the rule register, then run `python3 scripts/engine.py --write` and `python3 scripts/combinations.py --write`. Regenerate source fingerprints with `python3 scripts/catalogue.py --write` after reviewing a source change. The build checks the Lean outputs against the browser’s outputs.

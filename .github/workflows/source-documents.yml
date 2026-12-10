@@ -1,52 +1,125 @@
 name: Acquire official source documents
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Download every central Act across 12 shards
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - '.github/workflows/source-documents.yml'
-      - 'data/act_texts/selected_editions.jsonl'
+      - 'data/act_texts/**'
+      - 'data/india_code/central_acts.jsonl'
       - 'data/constitution/edition.json'
       - 'scripts/act_texts.py'
       - 'scripts/india_code.py'
 permissions:
   contents: read
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+      - name: Choose acquisition coverage
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          REQUEST_FULL: ${{ inputs.full }}
+        run: |
+          full=false
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            full="${REQUEST_FULL:-false}"
+          elif [[ "$BEFORE" =~ ^0+$ ]]; then
+            full=true
+          else
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            if ! git diff --quiet "$BEFORE" HEAD -- .github/workflows/source-documents.yml data/india_code/central_acts.jsonl; then
+              full=true
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+
   documents:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Retrieve the complete official Constitution edition
         run: |
-          mkdir -p receipts
+          mkdir -p "$RUNNER_TEMP/acts"
           url=$(python3 -c 'import json; print(json.load(open("data/constitution/edition.json"))["url"])')
           curl --fail --location --retry 2 --connect-timeout 15 --max-time 150 "$url" -o "$RUNNER_TEMP/constitution.pdf"
-          python3 - "$RUNNER_TEMP/constitution.pdf" <<'PY'
+          python3 - "$RUNNER_TEMP/constitution.pdf" "$RUNNER_TEMP/acts/constitution.json" <<'PY'
           import hashlib, json, pathlib, sys
-          f=pathlib.Path(sys.argv[1]); data=f.read_bytes()
-          assert data.startswith(b'%PDF-') and b'%%EOF' in data[-4096:]
-          result=dict(edition=json.load(open("data/constitution/edition.json")),bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
-          pathlib.Path("receipts/constitution.json").write_text(json.dumps(result, indent=2))
-          assert result['sha256'] == result['edition']['sha256']
+          data = pathlib.Path(sys.argv[1]).read_bytes()
+          assert data.startswith(b"%PDF-") and b"%%EOF" in data[-4096:]
+          edition = json.loads(pathlib.Path("data/constitution/edition.json").read_text())
+          result = dict(edition=edition, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(result, indent=2))
+          assert result["sha256"] == edition["sha256"]
           print(result)
           PY
-      - name: Verify sample official bare Act files
+      - name: Ensure Poppler is installed
         if: always()
-        run: python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory data/act_texts/selected_editions.jsonl
-      - name: Collect successful and failed Act receipts
+        run: command -v pdftotext || (sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils)
+      - name: Verify and extract selected official bare Acts
         if: always()
-        run: |
-          mkdir -p receipts/acts
-          for kind in records urls editions failures; do
-            if [[ -d "$RUNNER_TEMP/acts/$kind" ]]; then
-              cp -R "$RUNNER_TEMP/acts/$kind" receipts/acts/
-            fi
-          done
-      - name: Preserve verification receipts
+        run: python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory data/act_texts/selected_editions.jsonl --allow-official-renditions --extract-text
+      - name: Preserve selected editions and verification receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: official-source-receipts
-          path: receipts
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/acts/
+          if-no-files-found: error
+          retention-days: 5
+
+  central-acts:
+    needs: plan
+    if: needs.plan.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    name: Central Acts · shard ${{ matrix.shard }}/12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure Poppler is installed
+        run: command -v pdftotext || (sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils)
+      - name: Acquire and extract this shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/acts"
+          python3 scripts/act_texts.py "$RUNNER_TEMP/acts" --inventory data/india_code/central_acts.jsonl --part "$SHARD/12" --allow-official-renditions --extract-text --delay 0.4
+      - name: Summarize this shard
+        if: always()
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 - "$RUNNER_TEMP/acts" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import os, sys
+          from pathlib import Path
+          cache = Path(sys.argv[1])
+          print(f"### Central Acts shard {os.environ['SHARD']}/12\n")
+          for name, pattern in (("records", "*.json"), ("failures", "*.json"), ("pdf", "*.pdf"), ("text", "*.txt")):
+              print(f"- {name}: {sum(1 for _ in (cache / name).glob(pattern))}")
+          print("\nThe artifact contains the original files and acquisition receipts. Review summary.json and failures/ for missing sources or failed extraction.")
+          PY
+      - name: Preserve shard documents, extracted text and all receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-central-acts-${{ matrix.shard }}-of-12
+          path: ${{ runner.temp }}/acts/
+          if-no-files-found: error
+          retention-days: 5

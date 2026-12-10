@@ -1,0 +1,31 @@
+{
+  "publisher": "Legislative Department, Ministry of Law and Justice",
+  "title": "Chronological List of Central Acts",
+  "url": "https://www.legislative.gov.in/static/uploads/2025/06/2a31f28fa8868c99c1f27cf7cb570547.pdf",
+  "retrieval_date": "2026-12-10",
+  "pages_read": 21,
+  "serial_range": [1, 860],
+  "records": 860,
+  "years_printed": [1836, 2025],
+  "last_entry": "Repealing and Amending Act, 2025 (37 of 2025)",
+  "coverage": "All numbered entries in this edition of the directory. It is a historical listing with some spent, repealed and invalidated laws. The publisher does not assert that each entry remains operative or that all legislation through the retrieval date appears.",
+  "transcription": "The public document's rendered table rows were transcribed in printed order, preserving their page, wording and number. Footnote markers are represented as directory_annotation rather than as part of a title or Act number. Use the individual Act for its authoritative short title.",
+  "annotations": {
+    "unassessed": "No status conclusion has been drawn.",
+    "source_marks_spent": "The document marks this Act with its spent-Act asterisk. It does not give a separate date or mechanism for each entry. The precise operation of any time limit, repeal or savings requires the governing text.",
+    "source_notes_repeal": "The directory notes a repealing enactment.",
+    "source_notes_invalidation": "The directory reports the Act was struck down.",
+    "source_notes_partial_invalidation": "The judicial restriction concerns one provision to a stated extent."
+  },
+  "annotation_counts": {
+    "unassessed": 841, "source_marks_spent": 14, "source_notes_repeal": 1,
+    "source_notes_invalidation": 3, "source_notes_partial_invalidation": 1
+  },
+  "specific_notes": [
+    {"serial":296,"detail":"The directory records repeal of the Sugar Export Promotion Act by ordinance effective 15 January 1997. A parliamentary committee records the same date in paragraph 2.49.","authority_url":"https://eparlib.sansad.in/bitstream/123456789/56390/1/food_12_02_1998.pdf#page=32"},
+    {"serial":502,"detail":"The directory's footnote gives December 2006. The Supreme Court identifies 12 July 2005 as the date Sarbananda Sonowal I invalidated the 1983 IMDT Act. Use the judicial date.","authority_url":"https://api.sci.gov.in/supremecourt/2017/20674/20674_2017_16_1501_53580_Judgement_11-Jul-2024.pdf#page=33"},
+    {"serial":519,"detail":"Dadu v. State of Maharashtra constrains section 32A of the NDPS Act to the extent it bars a court from suspending a sentence. The remaining Act cannot be classified as invalid on this basis.","authority_url":"https://api.sci.gov.in/supremecourt/2024/10804/10804_2024_12_33_52663_Order_29-Apr-2024.pdf#page=4"},
+    {"serial":670,"detail":"The National Tax Tribunal Act was struck down in Madras Bar Association v. Union of India (2014) 10 SCC 1.","authority_url":"https://www.legislative.gov.in/static/uploads/2025/06/2a31f28fa8868c99c1f27cf7cb570547.pdf#page=16"},
+    {"serial":751,"detail":"The Supreme Court declared the National Judicial Appointments Commission Act, 2014 unconstitutional on 16 October 2015.","authority_url":"https://api.sci.gov.in/jonew/courtnic/or/2015/439/or_108399.pdf#page=1"}
+  ]
+}

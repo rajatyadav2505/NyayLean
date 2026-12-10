@@ -1,0 +1,22 @@
+{
+  "reviewed_on": "2026-12-10",
+  "source": "https://indiacode.gov.in",
+  "communities_endpoint": "https://indiacode.gov.in/server/api/core/communities/search/top?size=100",
+  "central_collection": "https://indiacode.gov.in/collections/69a0c1fb-7b22-4481-b16a-1dc59b5d02e6",
+  "central_source_records": 848,
+  "central_records": 848,
+  "jurisdictions": 37,
+  "state_ut_act_collections": 36,
+  "state_ut_reported_membership": 10615,
+  "state_ut_act_records": 108,
+  "central_coverage": "All 848 unique items in the portal's Central Acts collection at retrieval.",
+  "state_ut_coverage": "The first three items per State/UT Acts collection in descending portal-issued-date order (108 records across 36 collections), including the entire three-item Lakshadweep collection. The remaining 10,507 records are outside the checked-in capture.",
+  "selection": "Acquired Central item metadata by DSpace title browse and State/UT samples by DSpace discover. Ascending title pagination for Central was completed against the source's reported count. Duplicate portal UUIDs were checked across the respective datasets.",
+  "currency": "Source accessed 10 December 2026. Completeness is relative to the portal collection only. Legislative changes through that date are not independently certified.",
+  "legal_status": "unassessed",
+  "limitations": [
+    "Metadata only. Use the relevant Gazette, commencement notifications, later amendments, savings and binding judicial decisions for legal applicability.",
+    "Scope is exclusively collections named Acts. Other India Code collections, including Act Amendments, Acts Not Enforced, Repeal Acts and Notifications, require separate research. The four central 2026 items in this scope cannot stand for every Act Parliament enacted in 2026.",
+    "Do not add the Legislative Department chronological list or the repeal directory to the India Code totals as though they are disjoint Acts."
+  ]
+}

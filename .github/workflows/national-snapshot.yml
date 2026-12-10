@@ -5,40 +5,109 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/national-snapshot.yml'
+      - 'scripts/national_snapshot.py'
+      - 'scripts/india_code.py'
+      - 'scripts/sci.py'
+      - 'data/sci/*.json'
+      - 'data/sci/*.jsonl'
 permissions:
   contents: read
 jobs:
   acts:
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 65
+    permissions:
+      actions: read
+      contents: read
+    concurrency:
+      group: nyaylean-national-inventory
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - name: Collect Central and State and Union Territory Acts indexes
-        run: python3 scripts/india_code.py --scope all --page-size 100 --output snapshot/india-code
+      - name: Promote the inaugural completed capture when available
+        id: inaugural
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/contents/india-code/latest-complete.json?ref=source-snapshots" >/dev/null 2>&1; then
+            exit 0
+          fi
+          archive="$RUNNER_TEMP/india-code-inaugural.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16382186947/zip" > "$archive"
+          echo "9f806742c821b3a1a8559f05766a764ef89ef3232533b18c4096689ac972f678  $archive" | sha256sum --check
+          unzip -q "$archive" -d "$RUNNER_TEMP/india-code-inaugural"
+          python3 scripts/national_snapshot.py restore "$RUNNER_TEMP/india-code-inaugural" restored --source-run 48503662839
+          mv restored capture
+          echo "restored=true" >> "$GITHUB_OUTPUT"
+      - name: Collect each Central and State or Union Territory Acts collection
+        if: steps.inaugural.outputs.restored != 'true'
+        timeout-minutes: 50
+        run: python3 scripts/national_snapshot.py collect capture
+      - name: Prepare completed collections, links and coverage
+        if: always() && hashFiles('capture/jurisdictions.json') != ''
+        run: python3 scripts/national_snapshot.py publish capture public --run "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --repository "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && hashFiles('public/india-code/latest-attempt.json') != ''
         with:
           name: india-code-national-inventory
-          path: snapshot/
+          path: public
+          if-no-files-found: error
+      - name: Preserve checkpoints and collection errors
+        uses: actions/upload-artifact@v4
+        if: always() && hashFiles('capture/jurisdictions.json') != ''
+        with:
+          name: india-code-retrieval-checkpoints
+          path: capture
           if-no-files-found: warn
-  judgments:
+  publish-acts:
+    needs: acts
+    if: always() && needs.acts.result != 'cancelled' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: nyaylean-national-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: india-code-national-inventory
+          path: public
+      - name: Publish run-specific data and update coverage pointers
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: source-snapshots
+          publish_dir: public
+          keep_files: true
+          enable_jekyll: false
+  sci-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Discover every year in the Court's landmark selector
+      - name: Discover the current landmark and latest judgment and order listings
         run: python3 scripts/sci.py index --out snapshot/sci
-      - name: Download official full decisions and identify unresolved records
-        if: always()
-        run: |
-          if [ -f snapshot/sci/landmarks.jsonl ]; then source_dir=snapshot/sci; else source_dir=data/sci; fi
-          python3 scripts/sci.py download --source "$source_dir" --out documents
-      - name: Save original judgments and retrieval receipts
-        if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: sci-landmark-judgments
-          path: |
-            snapshot/sci
-            documents
+          name: sci-live-listing
+          path: snapshot/sci
+          if-no-files-found: error
+  sci-documents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download every official original in the committed snapshot
+        timeout-minutes: 80
+        run: python3 scripts/sci.py download --source data/sci --collection all --out documents
+      - name: Upload PDFs and per-record retrieval results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sci-official-original-documents
+          path: documents
+          compression-level: 0
+          if-no-files-found: error
           retention-days: 14

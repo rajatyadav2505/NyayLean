@@ -64,6 +64,11 @@ class OfficialRenditions(unittest.TestCase):
                 acts.fetch_pdf(url, path, f, False, wrong)
             with self.assertRaisesRegex(ValueError, "do not verify"):
                 acts.fetch_pdf(url, path, f, False, wrong, {**identity, "act_number": 6})
+            with self.assertRaisesRegex(ValueError, "do not verify"):
+                acts.fetch_pdf(url, path, f, True, wrong, {**identity, "act_number": 6})
+            candidate = next((path / "review" / "receipts").rglob("*.json"))
+            self.assertEqual(json.loads(candidate.read_text())["verification"], "identity_unverified")
+            self.assertEqual((path / "review" / "pdf" / (observed + ".pdf")).read_bytes(), b)
             with self.assertRaisesRegex(ValueError, "consolidation date"):
                 acts.fetch_pdf(url, path, f, False, wrong, {**identity, "as_on": "2025-10-07"})
 
@@ -103,6 +108,28 @@ class OfficialRenditions(unittest.TestCase):
             acts.extract_text(dest, selected["id"], shutil.which("pdftotext"))
             self.assertEqual(len(list((dest/"text").glob("*.txt"))), 1)
         self.assertEqual(acts.parse_part("12/12"), (12, 12))
+
+    def test_prior_artifact_revalidates_identity_and_recovers_from_damaged_pdfs(self):
+        url = "https://indiacode.gov.in/server/api/core/bitstreams/00000000-0000-0000-0000-000000000005/content"
+        raw = pdf(["THE SAMPLE ACT, 2025", "ACT NO. 5 OF 2025"])
+        metadata = {"bytes": len(raw) + 4}
+        identity = {"title": "The Sample Act, 2025", "act_number": "5", "year": "2025"}
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = Path(tmp) / "old", Path(tmp) / "new"
+            first = acts.fetch_pdf(url, old, lambda u: Reply(raw, u), False, metadata, identity)
+            def offline(url):
+                self.fail("valid prior bytes should avoid a second HTTP transfer")
+            again = acts.fetch_pdf(url, new, offline, False, metadata, identity, prior_cache=old)
+            self.assertEqual(again["retrieved_at"], first["retrieved_at"])
+            self.assertEqual(again["identity"]["evidence"]["language"], "en")
+            self.assertIn("revalidated_at", again)
+            with self.assertRaisesRegex(ValueError, "do not verify"):
+                acts.fetch_pdf(url, Path(tmp) / "changed", lambda u: Reply(raw, u), False, metadata,
+                               {**identity, "act_number": "6"}, prior_cache=old)
+            (old / "pdf" / (first["sha256"] + ".pdf")).write_bytes(b"damaged")
+            restored = acts.fetch_pdf(url, Path(tmp) / "repair", lambda u: Reply(raw, u), False,
+                                      metadata, identity, prior_cache=old)
+            self.assertNotIn("revalidated_at", restored)
 
 
 if __name__ == "__main__":

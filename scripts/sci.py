@@ -50,10 +50,15 @@ def sci_url(value):
     )
 
 
-def read_url(url, limit):
+def read_url(url, limit, *, referer=None):
     if not sci_url(url):
         raise ValueError("Unrecognized document host: " + url)
-    req = Request(url, headers={"User-Agent": "NyayLean/1.0"})
+    headers = {"User-Agent": "NyayLean/1.0"}
+    if referer is not None:
+        if not sci_url(referer) or urlsplit(referer).netloc != urlsplit(url).netloc:
+            raise ValueError("Document referrer must be on the same official host")
+        headers["Referer"] = referer
+    req = Request(url, headers=headers)
     for attempt in range(3):
         try:
             with urlopen(req, timeout=45) as response:
@@ -330,15 +335,26 @@ def pdf_bytes(blob):
     return blob.startswith(b"%PDF-") and b"%%EOF" in blob[-4096:]
 
 
+def embedded_pdf_url(viewer):
+    parts = urlsplit(viewer)
+    if parts.path == "/view-pdf/" and parts.hostname in {"sci.gov.in", "www.sci.gov.in"}:
+        return parts._replace(path="/sci-get-pdf/").geturl()
+    return None
+
+
 def static_pdf(url, viewer):
-    # SCI's document endpoint accepts the same case keys as its HTML viewer.
-    if url == viewer and urlsplit(viewer).path == "/view-pdf/":
+    endpoint = embedded_pdf_url(viewer)
+    attempted = set()
+    failures = []
+    if url == viewer and endpoint:
+        attempted.add(endpoint)
         try:
-            resolved, data = read_url(viewer.replace("/view-pdf/", "/sci-get-pdf/", 1), MAX_PDF)
+            resolved, data = read_url(endpoint, MAX_PDF, referer=viewer)
             if pdf_bytes(data):
                 return resolved, data
-        except (OSError, ValueError):
-            pass
+            failures.append("Embedded endpoint returned a non-PDF response")
+        except (OSError, ValueError) as error:
+            failures.append(f"Embedded endpoint: {error}")
     resolved, data = read_url(url, MAX_PDF)
     if pdf_bytes(data):
         return resolved, data
@@ -349,11 +365,17 @@ def static_pdf(url, viewer):
         r"(view|download|open)\s+(the\s+)?(judg[e]?ment|pdf|order)", a["label"], re.I)]
     for value in links:
         target = urljoin(resolved, value)
-        if sci_url(target) and value and target != resolved:
+        if not value or not sci_url(target) or target == resolved or target in attempted:
+            continue
+        attempted.add(target)
+        try:
             final, body = read_url(target, MAX_PDF)
             if pdf_bytes(body):
                 return final, body
-    raise ValueError("Viewer returned HTML without a downloadable judgment")
+        except (OSError, ValueError) as error:
+            failures.append(f"Linked document: {error}")
+    failures.append("Viewer returned HTML without a downloadable judgment")
+    raise ValueError(". ".join(failures))
 
 
 def browser_pdf(viewer, browser):
@@ -389,7 +411,9 @@ def document_pdf(row, overrides, year_indexes, browser):
     viewer = row["url"]
     direct = overrides.get(row["id"]) or row.get("direct_pdf_url")
     index_only = row.get("document_url_status") == "index_only"
-    if direct and direct != viewer:
+    # Records for embedded documents already name the same URL the viewer
+    # will request with its case-specific Referer.
+    if direct and direct not in (viewer, embedded_pdf_url(viewer)):
         try:
             final, data = static_pdf(direct, viewer)
             return viewer, final, data

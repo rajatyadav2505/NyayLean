@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
@@ -20,11 +20,16 @@ from time import sleep
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.response import addinfourl
 from uuid import UUID
 
 if __package__:
+    from .act_identity import match_pages
+    from .act_ocr import extract_scan
     from .india_code import pages as dspace_pages
 else:
+    from act_identity import match_pages
+    from act_ocr import extract_scan
     from india_code import pages as dspace_pages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +52,10 @@ class OfficialRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         validate_official_url(newurl)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class NoOriginalPDF(ValueError):
+    """The completed official attachment listing had no matching PDF."""
 
 
 class Attachments(HTMLParser):
@@ -120,46 +129,68 @@ def valid_copy(cache, receipt):
     return path.is_file() and path.stat().st_size == receipt.get("bytes") and file_hash(path) == digest
 
 
-def title_words(text):
-    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+def check_title_page(path, identity, ocr_languages=None):
+    # Long amendment tables can push the enacting heading past the first dozen pages.
+    pages = subprocess.run(["pdftotext", "-f", "1", "-l", "60", "-enc", "UTF-8", str(path), "-"],
+                           check=True, capture_output=True, timeout=90).stdout.decode("utf-8", errors="replace")
+    try:
+        return {**match_pages(pages, identity), "method": "Poppler opening-page identity"}
+    except ValueError:
+        if not ocr_languages:
+            raise
+    # Render the opening pages afresh for scans and defective embedded fonts.
+    with tempfile.TemporaryDirectory() as folder:
+        target = Path(folder) / "heading.txt"
+        for first, last in ((1, 2), (3, 6)):
+            if first > 1 and source_pages <= 2:
+                break
+            info = extract_scan(path, target, ocr_languages, first_page=first, last_page=last)
+            source_pages = info["source_pages"]
+            try:
+                result = match_pages(target.read_text(encoding="utf-8"), identity)
+            except ValueError:
+                continue
+            return {**result, "matched_page": first + result["matched_page"] - 1,
+                    "method": "rasterized opening-page identity", "ocr": info}
+    raise ValueError(f"native and rasterized opening pages did not verify Act {identity['act_number']} of {identity['year']}")
 
 
-def check_title_page(path, identity):
-    # Read just the opening pages. Require the Act title and the numbered,
-    # dated enactment together, so a passing mention far away cannot count.
-    result = subprocess.run(["pdftotext", "-f", "1", "-l", "12", "-enc", "UTF-8", str(path), "-"],
-                            check=True, capture_output=True, timeout=90)
-    words = title_words(result.stdout.decode("utf-8", errors="replace"))
-    title = title_words(identity["title"]).removeprefix("the ")
-    title = re.sub(r" (?:18|19|20)\d{2}$", "", title)
-    number, year = str(identity["act_number"]), str(identity["year"])
-    if not title or not number.isdigit() or not re.fullmatch(r"\d{4}", year):
-        raise ValueError("insufficient identity data for this official rendition")
-    signature = re.compile(r"\b(?:(?:act|central act)(?: no)?|no) "
-                           + re.escape(number) + " of " + year + r"\b")
-    matched = any(title in words[max(0, m.start()-500):m.end()+500] for m in signature.finditer(words))
-    if not matched:
-        raise ValueError(f"opening pages do not verify the title and Act {number} of {year}")
-    if identity.get("as_on"):
-        d = date.fromisoformat(identity["as_on"])
-        month = d.strftime("%B").lower()
-        stamp = rf"\bas on (?:the )?0?{d.day}(?:st|nd|rd|th)? {month} {d.year}\b"
-        if not re.search(stamp, words):
-            raise ValueError(f"opening pages do not confirm the reviewed consolidation date {d}")
-    return {"title": identity["title"], "act_number": number, "year": year,
-            **({"as_on": identity["as_on"]} if identity.get("as_on") else {}),
-            "method": "Poppler opening pages, title plus nearby Act number and year"}
+def fetch_pdf(url, cache, fetch, refresh, expected=None, identity=None, gazette=False,
+              ocr_languages=None, prior_cache=None):
+    args = dict(expected=expected, identity=identity, gazette=gazette, ocr_languages=ocr_languages)
+    if prior_cache and not refresh:
+        previous = read_json(prior_cache / "urls" / (key_for(url) + ".json"))
+        if (previous.get("url") == url and previous.get("source_metadata", {}) == (expected or {})
+                and previous.get("retrieved_at") and valid_copy(prior_cache, previous)):
+            def restored(link):
+                # The same current attachment is being checked. Feed its pinned
+                # bytes through the full current format, checksum and identity checks.
+                saved = prior_cache / "pdf" / (previous["sha256"] + ".pdf")
+                return addinfourl(saved.open("rb"), {"Content-Length": str(saved.stat().st_size)},
+                                  validate_official_url(previous.get("final_url", link)))
+            try:
+                return receive_pdf(url, cache, restored, False, **args,
+                                   retrieved_at=previous["retrieved_at"])
+            except (ValueError, OSError, subprocess.SubprocessError):
+                pass
+    return receive_pdf(url, cache, fetch, refresh, **args)
 
 
-def fetch_pdf(url, cache, fetch, refresh, expected=None, identity=None, gazette=False):
+def receive_pdf(url, cache, fetch, refresh, expected=None, identity=None, gazette=False,
+                ocr_languages=None, retrieved_at=None):
     expected = expected or {}
     receipt_path = cache / "urls" / (key_for(url) + ".json")
     prior = read_json(receipt_path)
     if (not refresh and prior.get("url") == url and prior.get("source_metadata", {}) == expected
-            and valid_copy(cache, prior)
-            and (prior.get("identity") is None or identity is not None and
-                 all(str(prior["identity"].get(k, "")) == str(v) for k, v in identity.items()))):
-        return prior
+            and valid_copy(cache, prior)):
+        if prior.get("identity") is None:
+            return prior
+        if identity is not None:
+            if not all(str(prior["identity"].get(k, "")) == str(v) for k, v in identity.items()):
+                prior["identity"] = check_title_page(cache / "pdf" / (prior["sha256"] + ".pdf"),
+                                                     identity, ocr_languages)
+                save_json(receipt_path, prior)
+            return prior
     pdfs = cache / "pdf"
     pdfs.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=pdfs, delete=False) as out:
@@ -194,18 +225,32 @@ def fetch_pdf(url, cache, fetch, refresh, expected=None, identity=None, gazette=
             if differences and not identity:
                 raise ValueError(f"{url}: {'; '.join(differences)}")
             receipt = {"source_metadata": expected, "url": url, "final_url": response.geturl(), "sha256": sha.hexdigest(),
-                       "bytes": out.tell(), "retrieved_at": timestamp(),
+                       "bytes": out.tell(), "retrieved_at": retrieved_at or timestamp(),
+                       **({"revalidated_at": timestamp(), "retrieval": "prior artifact bytes"}
+                          if retrieved_at is not None else {}),
                        "verification": "publisher_checksum" if source_digest else "pdf_structure"}
         with pending.open("rb") as payload:
             payload.seek(max(0, receipt["bytes"] - 2048))
             if b"%%EOF" not in payload.read():
                 raise ValueError(f"missing PDF end marker: {url}")
+        if differences:
+            receipt["source_metadata_differences"] = differences
+            receipt["observed_source_checksum"] = actual_checksum
         if differences or gazette:
-            receipt["identity"] = check_title_page(pending, identity)
+            try:
+                receipt["identity"] = check_title_page(pending, identity, ocr_languages)
+            except (ValueError, subprocess.SubprocessError) as error:
+                # Preserve the exact delivered bytes for human inspection without
+                # attaching an unverified title or scan to the legal corpus.
+                review = cache / "review"
+                target = review / "pdf" / (receipt["sha256"] + ".pdf")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(pending, target)
+                receipt.update(verification="identity_unverified", expected_identity=identity,
+                               review_reason=str(error))
+                save_json(review / "receipts" / key_for(url) / (receipt["sha256"] + ".json"), receipt)
+                raise
             receipt["verification"] = "official_gazette_title_checked" if gazette else "official_rendition_title_checked"
-            if differences:
-                receipt["source_metadata_differences"] = differences
-                receipt["observed_source_checksum"] = actual_checksum
         os.replace(pending, pdfs / (receipt["sha256"] + ".pdf"))
         version = cache / "editions" / key_for(url) / (receipt["sha256"] + ".json")
         if not version.is_file():
@@ -296,7 +341,9 @@ def collect(row, cache, fetch, refresh):
         return "cached"
     attachments, discovery = discover(row, page, fetch)
     if not attachments:
-        raise ValueError("no matching original PDF found for the Act")
+        if paginated:
+            raise NoOriginalPDF("the completed Act attachment listing contains no original PDF")
+        raise ValueError("the legacy Act page contains no matching PDF link")
     documents = []
     for url, metadata in sorted(attachments.items()):
         receipt = fetch_pdf(url, cache, fetch, refresh, expected=metadata)
@@ -307,7 +354,7 @@ def collect(row, cache, fetch, refresh):
     return "downloaded"
 
 
-def collect_official(row, cache, fetch, refresh):
+def collect_official(row, cache, fetch, refresh, ocr_languages=None, prior_cache=None):
     """Keep a source-checked rendition distinct from a matching publisher checksum."""
     page = validate_official_url(row["url"])
     if item_id(page) is None:
@@ -323,6 +370,12 @@ def collect_official(row, cache, fetch, refresh):
     identity = {"title": gazette.get("title") or row["title"],
                 "act_number": gazette.get("act_number") or row.get("act_number", ""),
                 "year": gazette.get("year") or row.get("act_year", "")}
+    if row.get("enactment_date_as_catalogued"):
+        identity["enactment_date"] = row["enactment_date_as_catalogued"]
+    if row.get("hindi_title"):
+        identity["hindi_title"] = row["hindi_title"]
+    if reviewed:
+        identity["language"] = "en"
     if reviewed.get("as_on"):
         identity["as_on"] = reviewed["as_on"]
     attempts, unresolved, documents = [], [], []
@@ -344,6 +397,8 @@ def collect_official(row, cache, fetch, refresh):
             attempts.append({"url": page, "error": str(error)})
             unresolved.append(page)
             attachments, discovery = {}, "official item attachments unavailable"
+    if not attachments and not gazette:
+        raise NoOriginalPDF("the completed Act attachment listing contains no original PDF")
     for original, metadata in sorted(attachments.items()):
         stream_id = UUID(original.split("/")[-2])
         mirrors = [original, f"https://indiacode.gov.in/bitstreams/{stream_id}/download"]
@@ -353,7 +408,8 @@ def collect_official(row, cache, fetch, refresh):
             try:
                 # The legacy source can qualify as a mirror only if its bytes match.
                 allowed_identity = None if url == row.get("legacy_pdf_url") else identity
-                item = fetch_pdf(url, cache, fetch, refresh, metadata, identity=allowed_identity)
+                item = fetch_pdf(url, cache, fetch, refresh, metadata, identity=allowed_identity,
+                                 ocr_languages=ocr_languages, prior_cache=prior_cache)
                 documents.append({**item, "original_url": original})
                 break
             except errors as error:
@@ -368,7 +424,7 @@ def collect_official(row, cache, fetch, refresh):
             try:
                 if urlsplit(url).hostname not in GAZETTE_HOSTS:
                     raise ValueError("unrecognized Gazette publisher")
-                item = fetch_pdf(url, cache, fetch, refresh, identity=gazette_identity, gazette=True)
+                item = fetch_pdf(url, cache, fetch, refresh, identity=gazette_identity, gazette=True, prior_cache=prior_cache)
                 documents.append({**item, "edition": gazette["label"]})
                 discovery = "reviewed alternate official Gazette edition as enacted"
                 break
@@ -393,13 +449,15 @@ def parse_part(value):
     raise argparse.ArgumentTypeError("part must have the form 1/12 through 12/12")
 
 
-def extract_pdf_text(cache, source_hash, executable):
+def extract_pdf_text(cache, source_hash, executable, ocr_languages=None, force_ocr=False):
     destination = cache / "text"
     destination.mkdir(parents=True, exist_ok=True)
     target = destination / (source_hash + ".txt")
     receipt_path = target.with_suffix(".json")
     prior = read_json(receipt_path)
-    if (prior.get("pdf_sha256") == source_hash and target.is_file()
+    if (prior.get("pdf_sha256") == source_hash and "pages" in prior and target.is_file()
+            and (not force_ocr or prior.get("ocr"))
+            and (not ocr_languages or not prior.get("ocr") or prior["ocr"].get("languages") == ocr_languages)
             and prior.get("text_sha256") == file_hash(target)):
         return
     with tempfile.NamedTemporaryFile(dir=destination, delete=False) as handle:
@@ -408,17 +466,26 @@ def extract_pdf_text(cache, source_hash, executable):
         subprocess.run([executable, "-layout", "-enc", "UTF-8",
                         str(cache / "pdf" / (source_hash + ".pdf")), str(pending)],
                        check=True, capture_output=True)
-        if not pending.read_bytes().strip():
-            raise ValueError("no extractable text; OCR would require separate review")
+        method = {"method": "pdftotext -layout -enc UTF-8"}
+        if force_ocr or not pending.read_bytes().strip():
+            if not ocr_languages:
+                raise ValueError("no extractable text; OCR would require separate review")
+            method = {"method": "page-by-page OCR", "ocr": extract_scan(
+                cache / "pdf" / (source_hash + ".pdf"), pending, ocr_languages)}
+        pages = pending.read_text(encoding="utf-8").split("\f")
+        if pages and not pages[-1].strip():
+            pages.pop()
+        blank = [i for i, page in enumerate(pages, 1) if not page.strip()]
         receipt = {"pdf_sha256": source_hash, "text_sha256": file_hash(pending),
-                   "method": "pdftotext -layout -enc UTF-8", "generated_at": timestamp()}
+                   "pages": len(pages), "pages_with_text": len(pages) - len(blank),
+                   "pages_without_text": blank, **method, "generated_at": timestamp()}
         os.replace(pending, target)
         save_json(receipt_path, receipt)
     finally:
         pending.unlink(missing_ok=True)
 
 
-def extract_text(cache, record_id, executable):
+def extract_text(cache, record_id, executable, ocr_languages=None):
     """Try every attachment, even when one language edition needs OCR."""
     record = read_json(cache / "records" / (key_for(record_id) + ".json"))
     problems = []
@@ -426,7 +493,9 @@ def extract_text(cache, record_id, executable):
         digest = item["sha256"]
         failure = cache / "text_failures" / (digest + ".json")
         try:
-            extract_pdf_text(cache, digest, executable)
+            identity_ocr = item.get("identity", {}).get("ocr", {})
+            extract_pdf_text(cache, digest, executable, ocr_languages or identity_ocr.get("languages"),
+                             force_ocr=bool(identity_ocr))
             failure.unlink(missing_ok=True)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             problems.append(f"{digest}: {error}")
@@ -447,11 +516,29 @@ def main():
     parser.add_argument("--allow-official-renditions", action="store_true",
                         help="separately classify official renditions after independent title-page identity checks")
     parser.add_argument("--extract-text", action="store_true", help="also derive searchable, page-broken text with Poppler pdftotext")
+    parser.add_argument("--ocr-languages", metavar="LANGS",
+                        help="OCR image-only PDFs with available Tesseract packs, e.g. eng+hin (implies --extract-text)")
+    parser.add_argument("--prior-cache", type=Path, help="revalidate PDF bytes from a separate prior shard artifact")
+    parser.add_argument("--allow-source-gaps", action="store_true",
+                        help="allow a verified empty ORIGINAL listing in the exit status while counting the gap")
     parser.add_argument("--refresh", action="store_true", help="re-read sources and retain both editions if changed")
     parser.add_argument("--delay", type=float, default=0.5, help="seconds between HTTP requests")
     args = parser.parse_args()
     if (args.limit is not None and args.limit < 1) or args.delay < 0:
         parser.error("--limit must be positive and --delay nonnegative")
+    if args.prior_cache:
+        previous = read_json(args.prior_cache / "summary.json")
+        if (not args.allow_official_renditions or args.prior_cache.resolve() == args.cache.resolve()
+                or previous.get("inventory_sha256") != file_hash(args.inventory)
+                or previous.get("part") != f"{args.part[0]}/{args.part[1]}"):
+            parser.error("--prior-cache requires a separate matching inventory/shard and --allow-official-renditions")
+    if args.ocr_languages:
+        args.extract_text = True
+        if not all(re.fullmatch(r"(?:script/)?[A-Za-z0-9_][A-Za-z0-9_-]*", model)
+                   for model in args.ocr_languages.split("+")):
+            parser.error("invalid OCR language pack selection")
+        if not all(shutil.which(name) for name in ("pdfinfo", "pdftoppm", "tesseract")):
+            parser.error("OCR requires pdfinfo, pdftoppm and tesseract")
     extractor = shutil.which("pdftotext") if args.extract_text else None
     if (args.extract_text or args.allow_official_renditions) and not shutil.which("pdftotext"):
         parser.error("text extraction and official rendition review require Poppler pdftotext")
@@ -475,7 +562,7 @@ def main():
         gazettes = {entry["id"]: entry["gazette_edition"] for entry in
                     (json.loads(line) for line in seeds.read_text().splitlines()) if "gazette_edition" in entry}
     selected, observed = set(args.id or []), set()
-    downloaded = cached = partial = failed = text_failed = 0
+    downloaded = cached = partial = failed = text_failed = empty_listing = 0
     part, parts = args.part
     outcome_counts = {}
     with args.inventory.open(encoding="utf-8") as entries:
@@ -490,8 +577,10 @@ def main():
             observed.add(row["id"])
             failure = args.cache / "failures" / (key_for(row["id"]) + ".json")
             try:
-                collector = collect_official if args.allow_official_renditions else collect
-                result = collector(row, args.cache, fetch, args.refresh)
+                if args.allow_official_renditions:
+                    result = collect_official(row, args.cache, fetch, args.refresh, args.ocr_languages, args.prior_cache)
+                else:
+                    result = collect(row, args.cache, fetch, args.refresh)
                 cached += result == "cached"
                 downloaded += result == "downloaded"
                 partial += result == "partial"
@@ -502,13 +591,17 @@ def main():
                 failure.unlink(missing_ok=True)
                 if extractor:
                     try:
-                        extract_text(args.cache, row["id"], extractor)
+                        extract_text(args.cache, row["id"], extractor, args.ocr_languages)
                     except (OSError, ValueError, subprocess.SubprocessError) as error:
                         text_failed += 1
                         save_json(failure, {"source": row, "stage": "text", "at": timestamp(), "error": str(error)})
             except (OSError, ValueError, KeyError, HTTPException, subprocess.SubprocessError) as error:
                 failed += 1
-                save_json(failure, {"source": row, "stage": "pdf", "at": timestamp(), "error": str(error)})
+                no_attachment = isinstance(error, NoOriginalPDF)
+                empty_listing += int(no_attachment)
+                save_json(failure, {"source": row, "stage": "pdf",
+                                    "category": "empty_source_listing" if no_attachment else "retrieval_or_verification_failed",
+                                    "at": timestamp(), "error": str(error)})
                 print(f'{row["id"]}: {error}', file=sys.stderr)
             if args.limit and len(observed) >= args.limit:
                 break
@@ -516,15 +609,19 @@ def main():
         print(f"IDs not reached: {sorted(selected - observed)}", file=sys.stderr)
     pdfs = list((args.cache / "pdf").glob("*.pdf"))
     texts = list((args.cache / "text").glob("*.txt"))
+    review = list((args.cache / "review/pdf").glob("*.pdf"))
     summary = {"part": f"{part}/{parts}", "inventory_sha256": file_hash(args.inventory),
                "attempted_records": len(observed), "downloaded_records": downloaded, "cached_records": cached,
                "partially_downloaded_records": partial, "pdf_failures": failed, "text_failures": text_failed,
+               "records_with_empty_source_listing": empty_listing,
+               "review_only_pdf_objects": len(review), "review_only_pdf_bytes": sum(f.stat().st_size for f in review),
                "attachment_checks": outcome_counts, "unique_pdfs_in_cache": len(pdfs),
                "pdf_bytes_in_cache": sum(f.stat().st_size for f in pdfs), "texts_in_cache": len(texts),
                "text_bytes_in_cache": sum(f.stat().st_size for f in texts), "missing_selection": sorted(selected - observed)}
     save_json(args.cache / "summary.json", summary)
     print(json.dumps(summary, sort_keys=True))
-    return int(bool(failed or partial or text_failed or selected - observed))
+    blocking_failures = failed - empty_listing if args.allow_source_gaps else failed
+    return int(bool(blocking_failures or partial or text_failed or selected - observed))
 
 
 if __name__ == "__main__":

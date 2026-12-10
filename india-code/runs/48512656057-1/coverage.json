@@ -1,0 +1,18 @@
+{
+  "run": "48512656057-1",
+  "complete": true,
+  "jurisdictions_expected": 37,
+  "completed_collections": 37,
+  "state_ut_collections_complete": 36,
+  "central_records": 848,
+  "state_ut_membership_records": 10615,
+  "state_ut_unique_item_ids": 10615,
+  "definition": "A complete collection contains all unique items across its validated portal pages. Per-collection observation dates are in collections.jsonl. Legal status and consolidation require separate assessment.",
+  "urls": {
+    "state_acts.jsonl": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48512656057-1/state_acts.jsonl",
+    "central_acts.jsonl": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48512656057-1/central_acts.jsonl",
+    "collections.jsonl": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48512656057-1/collections.jsonl",
+    "jurisdictions.jsonl": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48512656057-1/jurisdictions.jsonl",
+    "coverage.json": "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/source-snapshots/india-code/runs/48512656057-1/coverage.json"
+  }
+}

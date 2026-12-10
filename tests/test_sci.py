@@ -64,6 +64,18 @@ class SciTests(unittest.TestCase):
         self.assertFalse(sci.pdf_bytes(b"%PDF-1.6 partial"))
         self.assertTrue(sci.pdf_bytes(b"%PDF-1.6\n%%EOF\n"))
 
+    def test_empty_judgment_page_preserves_orders(self):
+        order = (b'<a href="/view-pdf/?diary_no=12025&amp;type=o&amp;order_date=2025-01-02">'
+                 b'A VS. B - - Diary Number 1 / 2025 - 02-Jan-2025 (Uploaded On 03-01-2025 09:00:00)</a>')
+        pages = {sci.HOME: order, sci.HOME + "latest-judgements/": b"<p>No Documents found.</p>"}
+        rows, coverage = sci.latest_sources(lambda url, limit: (url, pages[url]))
+        self.assertEqual(len(rows["order"]), 1)
+        self.assertEqual(rows["judgment"], [])
+        self.assertEqual(coverage["judgment"]["status"], "court_reported_no_documents")
+        pages[sci.HOME + "latest-judgements/"] = b"<p>Loading...</p>"
+        with self.assertRaises(ValueError):
+            sci.latest_sources(lambda url, limit: (url, pages[url]))
+
     def test_embedded_original_precedes_rediscovery_of_index_only_row(self):
         direct = "https://api.sci.gov.in/supremecourt/case.pdf"
         row = dict(id="example", url=sci.LANDMARKS, document_url_status="index_only", direct_pdf_url=direct)

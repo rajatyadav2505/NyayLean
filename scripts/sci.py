@@ -149,10 +149,10 @@ def record(kind, title, day, case_number, url, source_url):
             "date": day, "case_number": case_number, "url": url, "source_url": source_url}
 
 
-def latest(parser):
+def latest(parser, source=HOME):
     news = {"judgment": [], "order": []}
     for anchor in parser.links:
-        href = urljoin(HOME, anchor["href"])
+        href = urljoin(source, anchor["href"])
         match = UPLOAD.search(anchor["label"])
         if match is None:
             if "/view-pdf/" in href and "Diary Number" in anchor["label"]:
@@ -164,12 +164,39 @@ def latest(parser):
         day = datetime.strptime(date, "%d-%b-%Y").date().isoformat()
         if not sci_url(href) or params["diary_no"] != [diary + year] or params["order_date"] != [day]:
             raise ValueError("Viewer disagrees with listing: " + href)
-        row = record(kind, title, day, case_number, href, HOME)
+        row = record(kind, title, day, case_number, href, source)
         row["uploaded_on"] = uploaded.strip()
         news[kind].append(row)
-    if not all(news.values()):
-        raise ValueError("One or both latest panels are empty")
     return news
+
+
+def latest_sources(fetch=read_url):
+    """Refresh each panel independently, including SCI's explicit no-document result."""
+    feeds = {"judgment": HOME + "latest-judgements/", "order": HOME + "latest-orders/"}
+    home = parse_page(fetch(HOME, 16_000_000)[1])
+    rows = latest(home)
+    provenance = {}
+    for kind, fallback in feeds.items():
+        source, status = HOME, "records"
+        if not rows[kind]:
+            source = fallback
+            page = parse_page(fetch(source, 16_000_000)[1])
+            rows[kind] = latest(page, source)[kind]
+            if not rows[kind]:
+                if not re.search(r"no\s+(?:documents?|records?)\s+found", clean(" ".join(page.text)), re.I):
+                    raise ValueError(f"Unrecognized {kind} index at {source} ({len(page.links)} links)")
+                status = "court_reported_no_documents"
+        documents = {}
+        for row in rows[kind]:
+            old = documents.setdefault(row["id"], row)
+            if old["url"] != row["url"]:
+                raise ValueError("Distinct official URLs for " + row["id"])
+            if old is not row and old["uploaded_on"] != row["uploaded_on"]:
+                old.setdefault("additional_upload_times", []).append(row["uploaded_on"])
+        provenance[kind] = dict(source_url=source, status=status, listing_rows=len(rows[kind]),
+                                document_links=len(documents))
+        rows[kind] = list(documents.values())
+    return rows, provenance
 
 
 def landmark_rows(parser, page, year):
@@ -213,7 +240,7 @@ def index(out):
     initial = parse_page(read_url(LANDMARKS, 32_000_000)[1])
     if not initial.years:
         raise ValueError("Cannot determine the SCI year selector")
-    rows = latest(parse_page(read_url(HOME, 16_000_000)[1]))
+    rows, feed_sources = latest_sources()
     prior = {entry_key(r): r["id"] for r in (
         json.loads(line) for line in (DATA / "landmarks.jsonl").read_text().splitlines())}
     pdf_map = DATA / "pdf_sources.json"
@@ -261,7 +288,8 @@ def index(out):
                 json.dumps(row, ensure_ascii=False) + "\n" for row in entries), encoding="utf-8")
         coverage = {"retrieved_at": datetime.now(timezone.utc).isoformat(), "landmark_year_counts": counts,
                     "counts": {kind: len(entries) for kind, entries in rows.items()},
-                    "latest_scope": "Listings on the SCI homepage at retrieval"}
+                    "latest_scope": "Official latest listings at retrieval; see the per-feed URL and source status.",
+                    "latest_sources": feed_sources}
         (stage / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n", encoding="utf-8")
         stage.rename(out)
 

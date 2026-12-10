@@ -1,16 +1,21 @@
 {
   "direct_run": "48511682377-1",
-  "repair_run": "48513986735-1",
+  "prior_repair_run": "48513986735-1",
+  "repair_run": "48514856969-2",
   "observed": "2026-12-10",
   "selection_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
   "direct_outcomes_sha256": "a7658f1b9d4632639a4af1483064750986ae1a3c86351cf7b4f0fbfed7c03b43",
-  "joined_sha256": "fd23c531da6eee0ff62da8a0baa69dce057441bed6ee962d0404a8d219e505dc",
+  "joined_sha256": "009728233780f1a46b937374d95a52228eda39acbd33300769942be6c155aa3d",
+  "original_receipts_sha256": "0933c25c508ecc8afe63eff2453d354a531447799d95b73791c8e3ab7831b95e",
   "selected": 49,
   "jurisdictions": 36,
-  "with_pdf": 29,
+  "jurisdictions_with_pdf": 23,
+  "with_pdf": 34,
   "direct_with_pdf": 16,
-  "pdf_objects": 32,
-  "text_objects": 32,
+  "prior_repair_with_pdf": 29,
+  "pdf_objects": 37,
+  "text_objects": 37,
+  "listing_errors": 0,
   "records": [
     {
       "id": "ceb9ace9-6763-4649-88e9-cbe7218b9ead",
@@ -23,7 +28,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Andaman_and_Nicobar_Islands/1988/46_The_Prevention_of_Illicit_Traffic_Narcotic_Drugs_a/actno._46_of_1988.pdf",
           "sha256": "e6808bb0b0ff1149c6dbc519f9292954c13a26d992ae334a8784ec04034e948c",
           "verification": "official_original_size_md5_and_pinned_git_blob",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L5",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -38,14 +45,18 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Andhra_Pradesh/2023/43_The_Andhra_Pradesh_Aadhaar__Targeted_and_Delivery_/pradesh_aadhaar.pdf",
           "sha256": "2d309182db9db4c35a25faa0fd89489cbb426a3c05cdb4c47c8c5160d4169a6e",
           "verification": "official_original_size_md5_and_pinned_git_blob",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L3",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         },
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/f35295d8-0da7-4108-ac3c-1a32b946d5d4/content",
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Andhra_Pradesh/2023/43_The_Andhra_Pradesh_Aadhaar__Targeted_and_Delivery_/2023_act_43.pdf",
           "sha256": "4dca4807d45f96059e69b1084e62a7b5d36bb65f8ed22447309f68368f8ff982",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L16",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -53,13 +64,15 @@
       "id": "a017f193-e697-485e-99e5-02cd4315d2cb",
       "jurisdiction": "Arunachal Pradesh",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/fd8f806f-c409-402d-9294-14188a635609/content",
           "sha256": "8431bb44f089bf2e257109917d7ea89073f40a83d7061ae2090e050555c4dae6",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L3",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
@@ -67,13 +80,15 @@
       "id": "b6878627-8140-4442-8277-12615aff337b",
       "jurisdiction": "Arunachal Pradesh",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/0795eb34-8666-4a9c-b6cf-d5068591eecc/content",
           "sha256": "2e1c4d3fd124d2712ea9a2656a1add6bd2404ca52e524d02a8918138e2d61ed8",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L4",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
@@ -81,20 +96,22 @@
       "id": "ded68c75-25db-4688-8035-0892b3cb7d8d",
       "jurisdiction": "Arunachal Pradesh",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/bc435cad-e59a-412b-bb6f-80eab64de7c2/content",
           "sha256": "bf532f19b5fba82dc3b6f3e7c407eb1cae3af64b165e3973aae1ccdca3bc8954",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L5",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
     {
       "id": "1e4c3b6e-f461-46f4-b000-34367e2b2028",
       "jurisdiction": "Assam",
-      "status": "listing_error",
+      "status": "none",
       "direct": "retrieval_or_verification_failed",
       "pdfs": []
     },
@@ -109,7 +126,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Bihar/2024/259_The_Bihar_Control_of_Crimes_Act__2024/638464597335287411_bihar_gajet.pdf",
           "sha256": "67ac6b7713f10fe532bd19052a5ce54f9d5f431158101ceb07dd8cee116dc54d",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L6",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -124,7 +143,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Bihar/2024/29_The_BIHAR_SETTLEMENT_OF_TAXATION_DISPUTES_ACT__202/251_2_2024.pdf%23page%3D1.pdf",
           "sha256": "580206b21d1957482aab22d294bb77760f9cfcf7a435f34ef0b681c56b8d51d3",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L11",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -139,7 +160,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Bihar/2024/1989_The_Bihar_State_Minorities_Commission_Amendment_AC/act_253_2_2024_%281%29_%281%29.pdf",
           "sha256": "a618b4b476cb80d4e251812d422e6d9ac0a6b1bda12e7873aed1d333ca36a0b8",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L12",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -168,7 +191,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Dadra_and_Nagar_Haveli_and_Daman_and_Diu/1976/43_The_Dadra_and_Nagar_Haveli_and_Damanand_Diu_Union_/extra_ordinary_no._43.pdf",
           "sha256": "a33e232fa129926c9fa8224c2630bfe46ea791e59227a620bab3e94bb5e1eee1",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L13",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -183,7 +208,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Delhi/2020/4_The_Delhi_Skill_and_Entrepreneurship_University_Ac/dsaeact.pdf",
           "sha256": "ed97927911fad1450cf010fa6ac6de475180487bcca3f33893f038b0635d0097",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L2",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -205,7 +232,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Gujarat/2025/9_The_Gujarat_Bovine_Breeding__Regulation__Act__2025/act_9_of_2025.pdf",
           "sha256": "9cacb65466175427eec8cb7abad43c482d5c7cf1755b33f62af1de118a800aac",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L15",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -220,7 +249,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Haryana/2025/17_The_Haryana_Horticulture_Nurseries_Act__2025/the_haryana_horticulture_nurseries_act_2025.pdf",
           "sha256": "9d3a920a1262b94404a6b5b5cff1b28aa2e5e7938d4a79f34547ca30940af18a",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L1",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -228,13 +259,15 @@
       "id": "b964df87-9334-4e0e-a92f-8a62e4ecbb64",
       "jurisdiction": "Himachal Pradesh",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/e748781d-d656-451e-a4e4-78de354542c4/content",
           "sha256": "1c79b5f05b27e84a4ab84c8fda52f217471f8401e62d1e3d66eb5d8dfdc46716",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L17",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
@@ -242,13 +275,15 @@
       "id": "c908e0c6-3363-4736-97f6-ccd4338407b1",
       "jurisdiction": "Jammu and Kashmir",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/3d59858c-cc65-4cb6-96bf-6d0a258c3954/content",
           "sha256": "a8750edcf9efb1afcc435121748a587ad4b69dfa0a5c3c369f8b3539b5b0a46b",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L18",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
@@ -256,13 +291,15 @@
       "id": "f3086350-e492-439d-a512-42ca3849e308",
       "jurisdiction": "Jammu and Kashmir",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/c79908bc-04a9-47aa-b4d2-b592b170f90f/content",
           "sha256": "b6db53f02155a73931b49411f67bef4a60d1a1666d43a979435fe90068b8827e",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L19",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
@@ -277,7 +314,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Jharkhand/2021/3_The_JHARKHAND_MOTOR_VEHICLE_TAXATION_AMENDMENT__AC/jharkhand_motor_vehicle_taxation%28amendment%29act_2021_e.pdf",
           "sha256": "5d922a1876723bc10645cc26bb1bb17288916eea539bf6c928fd04300827cdf4",
           "verification": "official_original_size_md5_and_pinned_git_blob",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L4",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -298,14 +337,18 @@
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/04a8e4bf-e72f-4bba-9e3b-2b358127ef03/content",
           "sha256": "07aafd6c4f175de906f43ed813a2b922563a65201584a89d0cda9dc93d63c375",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L22",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         },
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/ccb04d37-5f6a-4da5-ae71-c80ff3a62009/content",
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Kerala/2025/5_The_Kerala_State_Elderly_Commission_Act__2025/act5-2025mal.pdf",
           "sha256": "52e69fe62a693107bef1bfdefae2664988f859caffdd2a632fbb67c734a96900",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L14",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -313,13 +356,15 @@
       "id": "3d203f96-21cc-4916-940c-14769011f3af",
       "jurisdiction": "Ladakh",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/0b4f9f9a-f357-4f45-8f66-2c8ff8b9cc1e/content",
           "sha256": "6c22de4164ec341a3df7f74731a9d855917951c02c9c512712fbd6a34458e283",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L23",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
@@ -334,20 +379,22 @@
       "id": "55b72a45-1fcf-4ca4-bf98-8f07878ff9f4",
       "jurisdiction": "Madhya Pradesh",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/554a4ffa-4826-4eb3-af9d-cc3025e72bb8/content",
           "sha256": "8ed0eccb866cb9b64cce7aa6db4e349e32c767970025c64a26e6568481198be0",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L25",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
     {
       "id": "78d59d94-7f1c-41ff-b991-21a1ada22970",
       "jurisdiction": "Maharashtra",
-      "status": "listing_error",
+      "status": "none",
       "direct": "retrieval_or_verification_failed",
       "pdfs": []
     },
@@ -362,7 +409,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Manipur/2021/18_The_manipur_legislature__removal_of_disqualificati/the_manipur_legislature_removal_of_disqualifications_sixth_amendment_act_2021_%282%29.pdf",
           "sha256": "791bf9eb39862e72a2da06c76690ef8f0d9b7ee14cd98bce847e4be45c802975",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L10",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -391,7 +440,9 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Mizoram/2023/5_The_Mizoram_Land_Revenue_Act__2013/ex-225_the_mizoram_%28land_revenue%29_%28amendment%29_rules%2C_2023.pdf",
           "sha256": "b0de5ab67ae9e439740eeae9e0cccdeb19524c6f1717f34fb54c472e7c54b824",
           "verification": "official_original_size_md5_and_pinned_git_blob",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L8",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -399,13 +450,15 @@
       "id": "aafa57f2-a7fa-4470-875b-97b942619631",
       "jurisdiction": "Nagaland",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/3a3c2a13-f5e7-4713-8e41-fa868d396119/content",
           "sha256": "352c6e1d3106ef491188f2b856208bd23043496b358c55779ef94516f8736702",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L31",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
@@ -413,13 +466,15 @@
       "id": "d24c39f9-e6c8-4976-a69a-af52e09102ce",
       "jurisdiction": "Nagaland",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/979c79de-682b-41f8-b1ad-235dcc4ab125/content",
           "sha256": "a5a68ca5e00573487acda291be85d2d9a39e88cf0108b2763e21e7c0da20346e",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L32",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
@@ -434,14 +489,18 @@
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Odisha/2025/4_The_ODISHA_STATE_HIGHWAYS_AUTHORITY_ACT__2025/1097-law_dept_%284%29.pdf",
           "sha256": "ed5525912bf57381ebb6c510f82587f631c259adc4e796591f1d51ac84c95023",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L7",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         },
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/95960b52-1cdd-4dfe-b187-5df6358d512d/content",
           "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/Odisha/2025/4_The_ODISHA_STATE_HIGHWAYS_AUTHORITY_ACT__2025/rajya_rajyapath_prathikaran_aain_0001.pdf",
           "sha256": "10080ece6e7746f9f8ed673b2d70d3207a667c915b5d65eee855d5dcac717632",
           "verification": "official_original_size_md5_and_pinned_mirror_sha256",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48513986735-1/original-receipts.jsonl#L9",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513986735/artifacts/16387088430"
         }
       ]
     },
@@ -449,13 +508,15 @@
       "id": "10e9b593-2c1b-4b30-b6be-8c72c8f0a10f",
       "jurisdiction": "Puducherry",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/6babd8b2-c557-4d88-a005-a540297ebc7e/content",
           "sha256": "ec44ba93fe15f1c7b562f90bcfa8abf1c6a54567c2475ddf45b0d8f8e7175208",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L34",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
@@ -469,7 +530,7 @@
     {
       "id": "8d6b76bb-7d1c-4c87-be9c-94fb6c8592cc",
       "jurisdiction": "Rajasthan",
-      "status": "listing_error",
+      "status": "none",
       "direct": "retrieval_or_verification_failed",
       "pdfs": []
     },
@@ -477,13 +538,15 @@
       "id": "98b9bd30-b12b-4afa-87e4-91f6ad4f2c6c",
       "jurisdiction": "Sikkim",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/3b7dc55d-5a03-4864-b027-7f98e2c2d532/content",
           "sha256": "8d6efb70efc196230d4b03faca89817b8e96f8f48efa50df61f75a8ab04486f3",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L37",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16385782726"
         }
       ]
     },
@@ -491,13 +554,15 @@
       "id": "f53ff999-9bb2-4b3d-bf96-44807b02d984",
       "jurisdiction": "Sikkim",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/174d2394-0575-469f-b472-6fb866e71207/content",
           "sha256": "c1cd15466f5c37b797040cff9bbe566d1084edfd263ef4fddad7ec5f80788332",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L38",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
@@ -512,13 +577,15 @@
       "id": "fa5e77ca-36f5-4c17-9c2c-09f5ae0b125f",
       "jurisdiction": "Telangana",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/61524c39-b3b0-4e73-ae65-fb1330055d4c/content",
           "sha256": "ced58c880bf3aba6d2b91e7799a2b25da96a1ef06c222d3b69218c062fc9c88b",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L40",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
@@ -547,50 +614,102 @@
       "id": "b6526b4d-2a39-4737-9120-cb007a4a160c",
       "jurisdiction": "Uttarakhand",
       "status": "complete",
-      "direct": "downloaded_with_text",
+      "direct": "downloaded",
       "pdfs": [
         {
           "url": "https://indiacode.gov.in/server/api/core/bitstreams/005b08be-bdd9-4884-ac12-08927fc52d17/content",
           "sha256": "2e3727142069c08af5ba8c79959951c355e9384dabc9f1a31a97930a74a2e484",
           "verification": "official_rendition_title_checked",
-          "text": true
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/runs/48511682377-1/outcomes.jsonl#L44",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48511682377/artifacts/16387092086"
         }
       ]
     },
     {
       "id": "61cb7c20-0f9a-40ef-809a-1b9c7568b424",
       "jurisdiction": "West Bengal",
-      "status": "listing_error",
+      "status": "complete",
       "direct": "retrieval_or_verification_failed",
-      "pdfs": []
+      "pdfs": [
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/8cc11139-5a84-4593-ac86-a08a13276220/content",
+          "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/West_Bengal/2022/26_The_West_Bengal_Taxation_Tribunal__Amendment__Act_/xxvi_2022.pdf",
+          "sha256": "d1d888a65fd071b9fadfd0e992519664fb55ea44f0ddbfc8a648d6dea47f9066",
+          "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48514856969-2/original-receipts.jsonl#L10",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514856969/artifacts/16387983344"
+        }
+      ]
     },
     {
       "id": "8d492b49-6fe7-4b1e-9b75-c190fa814ed8",
       "jurisdiction": "West Bengal",
-      "status": "listing_error",
+      "status": "complete",
       "direct": "retrieval_or_verification_failed",
-      "pdfs": []
+      "pdfs": [
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/1dfcb3fe-ca6a-4a57-a6c4-271a4d9515bb/content",
+          "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/West_Bengal/2021/11_The_Howrah_Municipal_Corporation___Amendment__Act_/xi_2021.pdf",
+          "sha256": "38cdcb60b9dd6a543c9c8317482d39740a16f49dc096af1a39c8c57163572472",
+          "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48514856969-2/original-receipts.jsonl#L14",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514856969/artifacts/16387983344"
+        }
+      ]
     },
     {
       "id": "b2e3f214-050d-47ee-be3d-7ee401f6929e",
       "jurisdiction": "West Bengal",
-      "status": "listing_error",
+      "status": "complete",
       "direct": "retrieval_or_verification_failed",
-      "pdfs": []
+      "pdfs": [
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/5d365e4d-1c7f-41ef-8c99-1e15c95eeef4/content",
+          "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/West_Bengal/2022/25_The_West_Bengal_Land_Reforms_and_Tenancy_Tribunal_/xxv_2022.pdf",
+          "sha256": "2e42020dbf295ae76353b2f217752b2934191744074daa9f97685c7c8024b167",
+          "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48514856969-2/original-receipts.jsonl#L15",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514856969/artifacts/16387983344"
+        }
+      ]
     },
     {
       "id": "b3a7b67f-3fd3-4ca9-804e-b4c7f7825732",
       "jurisdiction": "West Bengal",
-      "status": "listing_error",
+      "status": "complete",
       "direct": "retrieval_or_verification_failed",
-      "pdfs": []
+      "pdfs": [
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/a14d1026-d2e0-4bf1-95a9-19eb2ab5ebab/content",
+          "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/West_Bengal/2018/33_The_West_Bengal_Commission_For_Backward_Classes__A/xxxiii_2018.pdf",
+          "sha256": "d14074723b0b2c03d07b0314569120fe24e97205244293f4fd5a93a20e0799e3",
+          "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48514856969-2/original-receipts.jsonl#L16",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514856969/artifacts/16387983344"
+        }
+      ]
     },
     {
       "id": "f545e004-2c9c-4561-bb65-5771fa24b431",
       "jurisdiction": "West Bengal",
-      "status": "listing_error",
+      "status": "complete",
       "direct": "retrieval_or_verification_failed",
-      "pdfs": []
+      "pdfs": [
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/bb26a2a4-acf6-4740-8634-9767c249512c/content",
+          "mirror": "https://huggingface.co/datasets/judicialmind/india-acts/resolve/e49e267b01ad38eda9e5fbb5b58e8504d5d2572a/state/english/West_Bengal/2023/18_The_West_Bengal_Town_And_Country__Planning_And_Dev/xviii_2023.pdf",
+          "sha256": "0faa0523f20e3fbc0db1ab04e59ea3a0c95864fe96a9b69fda364b9cc60341ea",
+          "verification": "official_original_size_md5_and_pinned_mirror_sha256",
+          "text": true,
+          "receipt_url": "https://github.com/rajatyadav2505/NyayLean/blob/source-snapshots/state-act-texts/repairs/48511682377-1/48514856969-2/original-receipts.jsonl#L20",
+          "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48514856969/artifacts/16387983344"
+        }
+      ]
     }
   ]
 }

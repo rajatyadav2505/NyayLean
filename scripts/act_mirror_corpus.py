@@ -44,16 +44,23 @@ def mirror_index(fetch):
             if path.parts[0] != "central" or ".." in path.parts or path in paths:
                 raise ValueError("The mirror tree returned an unexpected or duplicate file")
             paths.add(path)
+            size = entry.get("size")
+            if type(size) is not int or size < 0:
+                raise ValueError("The mirror returned an invalid PDF size")
             lfs = entry.get("lfs")
-            if not lfs:
-                if not re.fullmatch("[a-f0-9]{40}", entry["oid"]):
+            if lfs is None:
+                oid = entry.get("oid")
+                if not isinstance(oid, str) or not re.fullmatch("[a-f0-9]{40}", oid):
                     raise ValueError("The mirror returned invalid ordinary Git metadata")
                 ordinary_blobs += 1
-                index[path.name.casefold(), entry["size"]].append((str(path), "git_blob_sha1", entry["oid"]))
-                continue
-            if not re.fullmatch("[a-f0-9]{64}", lfs["oid"]) or lfs["size"] != entry["size"]:
-                raise ValueError("The mirror returned invalid LFS metadata")
-            index[path.name.casefold(), lfs["size"]].append((str(path), "lfs_sha256", lfs["oid"]))
+                candidate = (str(path), "git_blob_sha1", oid)
+            else:
+                if (not isinstance(lfs, dict) or not isinstance(lfs.get("oid"), str)
+                        or not re.fullmatch("[a-f0-9]{64}", lfs["oid"])
+                        or type(lfs.get("size")) is not int or lfs["size"] != size):
+                    raise ValueError("The mirror returned invalid LFS metadata")
+                candidate = (str(path), "lfs_sha256", lfs["oid"])
+            index[path.name.casefold(), size].append(candidate)
         next_link = re.search(r'<([^>]+)>;\s*rel="?next"?', link)
         url = next_link[1] if next_link else None
     if not index:

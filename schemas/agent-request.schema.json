@@ -125,7 +125,16 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/maintenanceFact"
+                          "enum": [
+                            "prior",
+                            "later",
+                            "award",
+                            "vary",
+                            "dispute",
+                            "material",
+                            "changed",
+                            "newInfo"
+                          ]
                         }
                       }
                     }
@@ -156,7 +165,13 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/transitionFact"
+                          "enum": [
+                            "pending",
+                            "named",
+                            "proceeding",
+                            "noOffence",
+                            "higherPenalty"
+                          ]
                         }
                       }
                     }
@@ -187,7 +202,12 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/remissionFact"
+                          "enum": [
+                            "crpc",
+                            "stateLimb",
+                            "sentencedElsewhere",
+                            "custodyElsewhere"
+                          ]
                         }
                       }
                     }
@@ -218,7 +238,14 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/corporateFact"
+                          "enum": [
+                            "direct",
+                            "acting",
+                            "offence",
+                            "mind",
+                            "unnamed",
+                            "unjoined"
+                          ]
                         }
                       }
                     }
@@ -249,7 +276,13 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/hearingFact"
+                          "enum": [
+                            "breach",
+                            "ordinary",
+                            "nonfutile",
+                            "actual",
+                            "likely"
+                          ]
                         }
                       }
                     }
@@ -280,7 +313,12 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/ownWrongFact"
+                          "enum": [
+                            "aware",
+                            "omittedReport",
+                            "caused",
+                            "benefit"
+                          ]
                         }
                       }
                     }
@@ -311,7 +349,13 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/miningFact"
+                          "enum": [
+                            "entry",
+                            "mine",
+                            "adjoining",
+                            "asMined",
+                            "noNew"
+                          ]
                         }
                       }
                     }
@@ -342,7 +386,14 @@
                     "items": {
                       "properties": {
                         "fact": {
-                          "$ref": "#/$defs/documentFact"
+                          "enum": [
+                            "oldEvidence",
+                            "relevant",
+                            "possession",
+                            "unexplained",
+                            "diligence",
+                            "support"
+                          ]
                         }
                       }
                     }
@@ -448,7 +499,6 @@
     },
     "case": {
       "type": "object",
-      "additionalProperties": false,
       "properties": {
         "asOf": {
           "type": "string",
@@ -456,33 +506,142 @@
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
         },
         "jurisdiction": {
-          "$ref": "#/$defs/reference"
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "posture": {
-          "$ref": "#/$defs/reference"
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "relief": {
-          "$ref": "#/$defs/reference"
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "parties": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/party"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "role"
+            ],
+            "additionalProperties": false
           }
         },
         "sources": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/source"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "locator"
+            ],
+            "additionalProperties": false
           }
         },
         "assertions": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/assertion"
+            "type": "object",
+            "properties": {
+              "fact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "evidenced",
+                  "alleged",
+                  "denied",
+                  "disputed",
+                  "unknown"
+                ]
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "uniqueItems": true
+              },
+              "partyId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "fact",
+              "statement",
+              "status",
+              "sourceIds"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "evidenced"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "sourceIds": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
-      }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "The evaluator additionally checks that party and source IDs are unique in their lists and that every reference resolves to a declared ID."
     },
     "maintenanceFact": {
       "enum": [

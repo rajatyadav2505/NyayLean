@@ -35,6 +35,16 @@ def rules_by_id(response):
     return {rule["id"]: rule for rule in response["rules"]}
 
 
+def enum_values(node):
+    """Read the vocabulary in an inline enum or a local schema definition."""
+    if "$ref" in node:
+        pointer = node["$ref"]
+        if not pointer.startswith("#/$defs/"):
+            raise AssertionError(f"Expected a local schema definition, got {pointer!r}")
+        node = SCHEMA["$defs"][pointer.removeprefix("#/$defs/")]
+    return set(node["enum"])
+
+
 def case_record():
     return {
         "asOf": "2024-02-29", "jurisdiction": "India, Maharashtra",
@@ -85,9 +95,8 @@ class AgentContract(unittest.TestCase):
                 self.assertEqual(set(found["rules"]), expected)
                 fact_names = scoped[topic]["facts"]["propertyNames"]
                 assertion_fact = scoped[topic]["case"]["properties"]["assertions"]["items"]["properties"]["fact"]
-                self.assertEqual(fact_names, assertion_fact)
-                vocabulary = SCHEMA["$defs"][fact_names["$ref"].split("/")[-1]]["enum"]
-                self.assertEqual(set(vocabulary), set(spec["facts"]))
+                self.assertEqual(enum_values(fact_names), set(spec["facts"]))
+                self.assertEqual(enum_values(assertion_fact), set(spec["facts"]))
 
     def test_all_registered_rules_and_same_topic_joint_grounds(self):
         # These uniform profiles cover the three statuses for each registered, positive-premise rule.

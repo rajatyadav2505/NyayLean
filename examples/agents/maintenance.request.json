@@ -60,5 +60,120 @@
         "E07 response, para 3 disputes possession"
       ]
     }
+  },
+  "case": {
+    "asOf": "2025-12-05",
+    "parties": [
+      {
+        "id": "P1",
+        "role": "Applicant in the later proceeding"
+      },
+      {
+        "id": "P2",
+        "role": "Respondent in the later proceeding"
+      }
+    ],
+    "sources": [
+      {
+        "id": "E01",
+        "label": "Joint case note",
+        "locator": "Paragraphs 2–3"
+      },
+      {
+        "id": "E02",
+        "label": "Earlier application filing receipt",
+        "locator": "Page 1"
+      },
+      {
+        "id": "E03",
+        "label": "Later application",
+        "locator": "Caption and paragraph 6"
+      },
+      {
+        "id": "E04",
+        "label": "Extract of the earlier order sheet",
+        "locator": "Page 2; operative directions missing"
+      },
+      {
+        "id": "E05",
+        "label": "Later prayer clause",
+        "locator": "Page 4"
+      },
+      {
+        "id": "E06",
+        "label": "Objections to the financial disclosure",
+        "locator": "Paragraph 5"
+      },
+      {
+        "id": "E07",
+        "label": "Response to the objections",
+        "locator": "Paragraph 3"
+      }
+    ],
+    "assertions": [
+      {
+        "fact": "prior",
+        "status": "evidenced",
+        "statement": "Earlier proceeding under another statute between the same parties concerns the same claim.",
+        "sourceIds": [
+          "E01",
+          "E02"
+        ]
+      },
+      {
+        "fact": "later",
+        "status": "evidenced",
+        "statement": "The later application has been filed.",
+        "sourceIds": [
+          "E03"
+        ]
+      },
+      {
+        "fact": "award",
+        "status": "alleged",
+        "partyId": "P1",
+        "statement": "An earlier award covers the later claim.",
+        "sourceIds": [
+          "E01",
+          "E04"
+        ]
+      },
+      {
+        "fact": "award",
+        "status": "disputed",
+        "partyId": "P2",
+        "statement": "The extract does not show a relevant award.",
+        "sourceIds": [
+          "E01",
+          "E04"
+        ]
+      },
+      {
+        "fact": "vary",
+        "status": "evidenced",
+        "statement": "The later prayer expressly disclaims variation.",
+        "sourceIds": [
+          "E05"
+        ]
+      },
+      {
+        "fact": "dispute",
+        "status": "evidenced",
+        "statement": "One identified declaration in the affidavit is disputed.",
+        "sourceIds": [
+          "E06"
+        ]
+      },
+      {
+        "fact": "material",
+        "status": "disputed",
+        "partyId": "P2",
+        "statement": "Possession of the requested payroll records is disputed.",
+        "sourceIds": [
+          "E06",
+          "E07"
+        ]
+      }
+    ]
   }
 }

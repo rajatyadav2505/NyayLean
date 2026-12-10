@@ -46,6 +46,15 @@ def duplicate_guard(pairs):
     return out
 
 
+def read_json_request(data):
+    def invalid_constant(name):
+        raise AgentError("invalid_request", "Invalid JSON number: " + name)
+    try:
+        return json.loads(data, object_pairs_hook=duplicate_guard, parse_constant=invalid_constant)
+    except (ValueError, RecursionError) as exc:
+        raise AgentError("invalid_request", "Request is not valid JSON.") from exc
+
+
 def text_ok(value, limit):
     return isinstance(value, str) and value.strip() and len(value) <= limit
 
@@ -283,20 +292,14 @@ def main():
     args = parser.parse_args()
     try:
         try:
-            data = sys.stdin.read() if args.request == "-" else Path(args.request).read_text()
+            data = sys.stdin.read() if args.request == "-" else Path(args.request).read_text(encoding="utf-8")
         except (OSError, UnicodeError) as exc:
             raise AgentError("input_unavailable", "The supplied request could not be read.") from exc
-        try:
-            def invalid_constant(name):
-                raise AgentError("invalid_request", "Invalid JSON number: " + name)
-            request = json.loads(data, object_pairs_hook=duplicate_guard, parse_constant=invalid_constant)
-        except (ValueError, RecursionError) as exc:
-            raise AgentError("invalid_request", "Request is not valid JSON.") from exc
-        result = handle(request, args.engine)
+        result = handle(read_json_request(data), args.engine)
     except (AgentError, OSError) as exc:
         code = exc.code if isinstance(exc, AgentError) else "engine_unavailable"
         result = {"schemaVersion": VERSION, "ok": False, "error": {"code": code, "message": str(exc)}}
-    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    print(json.dumps(result, separators=(",", ":")))
     return 0 if result["ok"] else 2
 
 

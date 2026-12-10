@@ -504,6 +504,26 @@
           "additionalProperties": {
             "$ref": "#/$defs/topicDefinition"
           }
+        },
+        "publishedData": {
+          "type": "object",
+          "properties": {
+            "rules": {
+              "type": "string"
+            },
+            "paths": {
+              "type": "string"
+            },
+            "jointPaths": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rules",
+            "paths",
+            "jointPaths"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -565,6 +585,131 @@
         },
         "caseContextUse": {
           "type": "string"
+        },
+        "case": {
+          "$ref": "#/$defs/case"
+        },
+        "assumptionNotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact": {
+                "type": "string"
+              },
+              "status": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fact",
+              "status",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "supportedRuleCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "supportedJointCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "supportedRequests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unresolved": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "minimumMissing": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "minimumMissing"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "contradicted": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "minimumChanges": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/minimumChange"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "minimumChanges"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "summary",
+            "supportedRuleCount",
+            "supportedJointCount",
+            "supportedRequests",
+            "unresolved",
+            "contradicted"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -576,7 +721,8 @@
         "facts",
         "rules",
         "jointArguments",
-        "sources"
+        "sources",
+        "analysis"
       ],
       "additionalProperties": true
     },
@@ -672,6 +818,152 @@
           }
         }
       }
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "posture": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "relief": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "parties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "locator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "evidenced",
+                  "alleged",
+                  "denied",
+                  "disputed",
+                  "unknown"
+                ]
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "uniqueItems": true
+              },
+              "partyId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "fact",
+              "statement",
+              "status",
+              "sourceIds"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "evidenced"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "sourceIds": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "The evaluator additionally checks that party and source IDs are unique in their lists and that every reference resolves to a declared ID."
     }
   }
 }

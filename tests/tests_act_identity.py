@@ -24,6 +24,16 @@ class EnactmentIdentity(unittest.TestCase):
         with self.assertRaises(ValueError):
             match_pages(source, identity)
 
+    def test_catalogue_title_year_and_enactment_year_can_differ(self):
+        identity = {"title": "The National Commission for Minority Educational Institutes Act, 2004",
+                    "act_number": "2", "year": "2005", "enactment_date": "2005-01-06"}
+        printed = ("THE NATIONAL COMMISSION FOR MINORITY EDUCATIONAL\nINSTITUTIONS ACT, 2004\n"
+                   "ACT NO. 2 OF 2005\n[6th January, 2005.]")
+        evidence = match_pages(printed, identity)["evidence"]
+        self.assertIn("A2005-2.pdf#page=3", evidence["title_source"])
+        with self.assertRaises(ValueError):
+            match_pages(printed.replace("2 OF 2005", "2 OF 2004"), identity)
+
     def test_hindi_requires_complete_title_from_record_or_verified_filename(self):
         identity = {"title": "The Sample Act, 1897", "act_number": "10", "year": "1897"}
         source = "नमूना अधिनियम, १८९७\n(१८९७ का अधिनियम संख्यांक १०)"

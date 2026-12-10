@@ -18,6 +18,7 @@ jobs:
           import json, re, urllib.request, urllib.parse
           from http.cookiejar import CookieJar
           from pathlib import Path
+          from scripts.sci import MAX_PDF, pdf_bytes
 
           row = json.loads(Path('data/sci/latest_orders.jsonl').read_text().splitlines()[0])
           parsed = urllib.parse.urlsplit(row['url'])
@@ -33,9 +34,12 @@ jobs:
                   headers['Referer'] = referrer
               try:
                   with fetch.open(urllib.request.Request(url, headers=headers),timeout=25) as resp:
-                      body = resp.read(1_000_000)
+                      body = resp.read(MAX_PDF + 1)
+                      if len(body) > MAX_PDF:
+                          print(label, 'response exceeds the document size limit')
+                          return False
                       print(label, resp.status, resp.geturl(), resp.headers.get('Content-Type'), len(body), repr(body[:140]))
-                      if body.startswith(b'%PDF-'):
+                      if pdf_bytes(body):
                           return True
                       html = body.decode('utf-8', 'replace')
                       if label == 'viewer':
@@ -52,4 +56,5 @@ jobs:
                      inspect('catalogue-with-referrer',row['direct_pdf_url'],row['url']),
                      inspect('ordered-with-home-referrer',endpoint,'https://www.sci.gov.in/')]
           print('PDF response observed:', any(results))
+          raise SystemExit(0 if any(results) else 1)
           PY

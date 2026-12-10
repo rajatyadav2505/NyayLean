@@ -107,6 +107,12 @@ jobs:
                   harsora = next(case for case in audit["cases"] if case["id"] == "harsora")
                   finding = next(f for f in harsora["findings"] if f["id"] == "harsora-male-joinder")
                   assert finding["proof"]["status"] == "counterexample" and finding["proof"]["witnesses"]
+                  review, kind = read("review.html")
+                  assert kind == "text/html" and b"NyayLean" in review
+                  reviews = json.loads(read("reviews.json")[0])["reviews"]
+                  assert len(reviews) >= 4
+                  logic = json.loads(read("reasoning.json")[0])
+                  assert len(logic["certificates"]) == 256
                   print(f"Verified {base}index.html and {len(statuses['entries'])} public legal status findings")
                   print(f"Verified judgment audit and counterexample at {release}judgments.html")
                   break

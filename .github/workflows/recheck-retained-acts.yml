@@ -1,0 +1,38 @@
+name: Recheck retained Act renditions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recheck-retained-acts.yml'
+      - 'scripts/act_retained_review.py'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF inspection tools
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y poppler-utils
+          fi
+      - name: Recheck the two retained PDFs against reviewed aliases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/act_retained_review.py "$RUNNER_TEMP/checked"
+      - name: Retain identity checks and reviewed renditions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-official-renditions
+          path: ${{ runner.temp }}/checked
+          if-no-files-found: error
+          retention-days: 90

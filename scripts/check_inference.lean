@@ -14,17 +14,17 @@ private inductive Formula where
   | disj (p q : Formula)
   | impl (p q : Formula)
 
-private def Formula.eval (world : Nat) : Formula → Bool
+private def evalFormula (world : Nat) : Formula → Bool
   | .atom i => world.testBit i
-  | .neg p => !(p.eval world)
-  | .conj p q => p.eval world && q.eval world
-  | .disj p q => p.eval world || q.eval world
-  | .impl p q => !(p.eval world) || q.eval world
+  | .neg p => !(evalFormula world p)
+  | .conj p q => evalFormula world p && evalFormula world q
+  | .disj p q => evalFormula world p || evalFormula world q
+  | .impl p q => !(evalFormula world p) || evalFormula world q
 
-private def Formula.nodes : Formula → Nat
+private def countNodes : Formula → Nat
   | .atom _ => 1
-  | .neg p => p.nodes + 1
-  | .conj p q | .disj p q | .impl p q => p.nodes + q.nodes + 1
+  | .neg p => countNodes p + 1
+  | .conj p q | .disj p q | .impl p q => countNodes p + countNodes q + 1
 
 private def parseFormula (atoms : List String) : Nat → Json → Except String Formula
   | 0, _ => throw "Formula exceeds depth 32"
@@ -60,8 +60,8 @@ private def audit (atoms : List String) (premises : List Formula) (conclusion : 
     let mut cMask := 0
     for i in List.range (min 8 (count - base)) do
       let world := base + i
-      if premises.all (fun p => p.eval world) then pMask := pMask + 2 ^ i
-      if conclusion.eval world then cMask := cMask + 2 ^ i
+      if premises.all (fun p => evalFormula world p) then pMask := pMask + 2 ^ i
+      if evalFormula world conclusion then cMask := cMask + 2 ^ i
     match verdict pMask cMask with
     | .inconsistent => pure ()
     | .entails => consistent := true
@@ -81,7 +81,7 @@ private def evaluateRequest (input : Input) : Except String Json := do
   if input.premises.length > 32 then throw "Too many premises"
   let premises ← input.premises.mapM (parseFormula atoms 32)
   let conclusion ← parseFormula atoms 32 input.conclusion
-  if (premises.map Formula.nodes).sum + conclusion.nodes > 512 then throw "Too many formula nodes"
+  if (premises.map countNodes).sum + countNodes conclusion > 512 then throw "Too many formula nodes"
   let (status, witness) := match audit atoms premises conclusion with
     | .inconsistent => ("inconsistentPremises", Json.null)
     | .entails => ("valid", Json.null)

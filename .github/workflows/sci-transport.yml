@@ -9,9 +9,17 @@ permissions:
 jobs:
   transport:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Install PDF metadata and text tools
+        run: |
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          pdfinfo -v
+          pdftotext -v
       - name: Inspect the Court's public viewer and original-document responses
         run: |
           python3 - <<'PY'
@@ -67,4 +75,86 @@ jobs:
                      inspect('ordered-with-home-referrer',endpoint,'https://www.sci.gov.in/')]
           print('PDF response observed:', any(results))
           raise SystemExit(0 if any(results) else 1)
+          PY
+      - name: Inspect reportable judgment and order for the same diary and date
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess
+          from http.client import IncompleteRead
+          from http.cookiejar import CookieJar
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+          from urllib.request import HTTPCookieProcessor, Request, build_opener
+          from scripts.sci import MAX_PDF, pdf_bytes, sci_url
+
+          diary, date = '604872026', '2026-12-02'
+          fetch = build_opener(HTTPCookieProcessor(CookieJar()))
+          neutral = re.compile(r'\b2026\s+INSC\s+1334\b', re.I)
+          title = re.compile(r'RECENT\s+RAPE\s+INCIDENTS\s+IN\s+DELHI[\s-]+N\.?\s*C\.?\s*R\b', re.I)
+          case = re.compile(r'(?:WRIT\s+PETITION\s*\(\s*CRIMINAL\s*\)|SMW\s*\(\s*CRL\.?\s*\))\s*(?:NO(?:\(S\))?\.?\s*)?0*6\s*(?:OF|/)\s*2026\b', re.I)
+          decided = re.compile(r'\b(?:DEC(?:EMBER)?\.?\s*0?2\s*,?\s*2026|0?2(?:ND)?[\s.-]+DEC(?:EMBER)?\.?[\s,.-]+2026|0?2[./-]12[./-]2026)\b', re.I)
+
+          def alternate(url):
+              p = urlsplit(url)
+              q = dict(parse_qsl(p.query))
+              return urlunsplit(p._replace(query=urlencode([(k, q[k]) for k in ('diary_no','type','order_date','from')])))
+
+          def inspect(label, url, referrer):
+              req = Request(url, headers={'User-Agent':'NyayLean/1.0', 'Accept':'application/pdf,text/html,*/*', 'Referer':referrer})
+              try:
+                  try:
+                      response = fetch.open(req, timeout=20)
+                  except HTTPError as err:
+                      response = err
+                  with response:
+                      try:
+                          data = response.read(MAX_PDF + 1)
+                          complete = True
+                      except IncompleteRead as err:
+                          data, complete = err.partial, False
+                      status, final = response.status, response.geturl()
+                      declared = response.headers.get('Content-Length')
+                      print(label, 'http=', status, 'final=', final, 'type=', response.headers.get('Content-Type'),
+                            'length=', len(data), 'declared=', declared, 'head=', repr(data[:120]), 'tail=', repr(data[-120:]), flush=True)
+              except OSError as error:
+                  print(label, 'transport error', type(error).__name__, str(error), flush=True)
+                  return False
+
+              if (not complete or not sci_url(final) or status != 200 or len(data) > MAX_PDF
+                      or (declared is not None and str(len(data)) != declared.strip()) or not pdf_bytes(data)):
+                  return False
+              digest = hashlib.sha256(data).hexdigest()
+              poppler = subprocess.run(['pdftotext','-layout','-enc','UTF-8','-','-'], input=data,
+                                       capture_output=True, timeout=45)
+              if poppler.returncode:
+                  print(label, 'PDF text extraction failed', digest, repr(poppler.stderr[:280]), flush=True)
+                  return False
+              text = poppler.stdout.decode('utf-8', 'replace')
+              front = text.split('\f', 1)[0]
+              # The record of proceedings can mention a signed order. Check the front page independently.
+              normalized = lambda s: ' '.join(s.split())
+              matches = {name: pattern.search(normalized(part)) for name, pattern, part in (
+                  ('citation', neutral, front), ('caption', title, front), ('case', case, front), ('decision_date', decided, text))}
+              reportable = bool(re.search(r'(?im)^\s*REPORTABLE\s*$', front))
+              proceedings = bool(re.search(r'RECORD\s+OF\s+PROCEEDINGS', front, re.I))
+              print(label, 'sha256=', digest, 'pages_with_text=', sum(bool(p.strip()) for p in text.split('\f')),
+                    'matched=', {k: m.group() if m else None for k, m in matches.items()},
+                    'reportable_heading=', reportable, 'record_of_proceedings=', proceedings, flush=True)
+              return all(matches.values()) and reportable and not proceedings
+
+          confirmed_judgment = False
+          for kind, filename in [('j', 'latest_judgments.jsonl'), ('o', 'latest_orders.jsonl')]:
+              rows = [json.loads(line) for line in (Path('data/sci') / filename).read_text().splitlines()]
+              row = next(r for r in rows if r['id'] == f"sci-{'judgment' if kind == 'j' else 'order'}-{diary}-{date}")
+              for query_order, viewer, original in [('catalogue', row['url'], row['direct_pdf_url']),
+                                                    ('court-order', alternate(row['url']), alternate(row['direct_pdf_url']))]:
+                  print(kind, query_order, row['case_number'], 'listed=', row['date'], 'uploaded=', row.get('uploaded_on'), flush=True)
+                  view_match = inspect(f'{kind}-{query_order}-viewer', viewer, 'https://www.sci.gov.in/')
+                  original_match = inspect(f'{kind}-{query_order}-document', original, viewer)
+                  if kind == 'j':
+                      confirmed_judgment |= view_match or original_match
+          print('Reportable 2026 INSC 1334 identified via a judgment route:', confirmed_judgment)
+          raise SystemExit(0 if confirmed_judgment else 1)
           PY

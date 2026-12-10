@@ -42,6 +42,46 @@
         "unnamed": "The individual has not been identified by name.",
         "unjoined": "The individual has not been arraigned."
       }
+    },
+    "hearing": {
+      "title": "Hearing & natural justice",
+      "facts": {
+        "breach": "A right to a hearing was breached.",
+        "ordinary": "The claim concerns an ordinary safeguard; the special mandatory public-interest branch has been excluded.",
+        "nonfutile": "The court has made no finding of an inevitable outcome without prejudice.",
+        "actual": "The breach caused actual prejudice.",
+        "likely": "There is a definite inference of likely prejudice."
+      }
+    },
+    "ownWrong": {
+      "title": "Abatement & reporting a death",
+      "facts": {
+        "aware": "The pleader came to know of the client's death while the suit was pending.",
+        "omittedReport": "The pleader failed to inform the court as required by Order XXII Rule 10A.",
+        "caused": "The reporting failure caused the abatement relied upon.",
+        "benefit": "The party now seeks the benefit of that abatement."
+      }
+    },
+    "mining": {
+      "title": "Interpretation of a mining tariff",
+      "facts": {
+        "entry": "The disputed provision is the specific Madhya Pradesh electricity-duty mining explanation considered in Manganese Ore India.",
+        "mine": "The work is carried out in the mine.",
+        "adjoining": "The work is carried out at an adjoining site.",
+        "asMined": "The work is linked to the marketability, sale or transport of the mineral as mined.",
+        "noNew": "The process does not create a distinct commercial article."
+      }
+    },
+    "document": {
+      "title": "Withheld documents & inference",
+      "facts": {
+        "oldEvidence": "The Evidence Act and CPC procedural setting in Ibrahim Uddin apply.",
+        "relevant": "The withheld document is material to a pleaded issue.",
+        "possession": "Possession by the party against whom inference is sought is shown.",
+        "unexplained": "The document was withheld without adequate explanation.",
+        "diligence": "Applicable steps for disclosure, notice and diligence have been satisfied.",
+        "support": "Supporting evidence for the underlying claim is available."
+      }
     }
   },
   "sources": {
@@ -68,6 +108,22 @@
     "constitution": {
       "title": "Constitution of India",
       "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    },
+    "hearing": {
+      "title": "Chairman, State Bank of India v. M.J. James (2021)",
+      "url": "https://api.sci.gov.in/supremecourt/2009/7703/7703_2009_13_1501_31329_Judgement_16-Nov-2021.pdf#page=21"
+    },
+    "ownWrong": {
+      "title": "Binod Pathak v. Shankar Choudhary, 2025 INSC 842",
+      "url": "https://api.sci.gov.in/supremecourt/2014/42007/42007_2014_9_1501_62294_Judgement_14-Jul-2025.pdf#page=26"
+    },
+    "mining": {
+      "title": "Manganese Ore India Ltd. v. State of M.P. (2016)",
+      "url": "https://api.sci.gov.in/supremecourt/2012/7560/7560_2012_Judgement_10-Nov-2016.pdf#page=20"
+    },
+    "document": {
+      "title": "Union of India v. Ibrahim Uddin (2012) 8 SCC 148",
+      "url": "https://api.sci.gov.in/jonew/judis/39412.pdf#page=13"
     }
   },
   "rules": {
@@ -399,6 +455,130 @@
       "counter": "A change in procedure, without either constitutional predicate, does not support this particular objection.",
       "evidence": "Specify which limb is engaged, and whether the issue concerns conviction or sentence.",
       "kind": "Direct application"
+    },
+    "hearingGround": {
+      "topic": "hearing",
+      "title": "Raise a prejudice-based hearing objection",
+      "expr": {
+        "all": [
+          {
+            "fact": "breach"
+          },
+          {
+            "fact": "ordinary"
+          },
+          {
+            "fact": "nonfutile"
+          },
+          {
+            "any": [
+              {
+                "fact": "actual"
+              },
+              {
+                "fact": "likely"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "hearing",
+      "pinpoint": "Paras 25–26, quoting Sudhir Kumar Singh, para 39(1)–(5)",
+      "evidence": "For an ordinary hearing violation, actual prejudice or a definite inference of its likelihood can support a challenge. A court can decline futile remand on admitted or indisputable facts admitting only one outcome.",
+      "counter": "The decision-maker who denied a hearing cannot make the judicial futility finding. Mandatory safeguards enacted in the public interest require a separate analysis. The model evaluates a ground for review.",
+      "kind": "Indian application of Audi alteram partem",
+      "maxim": "broom-p113"
+    },
+    "ownWrongGround": {
+      "topic": "ownWrong",
+      "title": "Object to obtaining an advantage from the causative reporting failure",
+      "expr": {
+        "all": [
+          {
+            "fact": "aware"
+          },
+          {
+            "fact": "omittedReport"
+          },
+          {
+            "fact": "caused"
+          },
+          {
+            "fact": "benefit"
+          }
+        ]
+      },
+      "source": "ownWrong",
+      "pinpoint": "Paras 49–52, especially para 51",
+      "evidence": "When a pleader fails to report the known death of the client under Order XXII Rule 10A CPC, the party relying on that failure cannot claim an abatement caused by it as an advantage.",
+      "counter": "The causal finding matters. This rule addresses an objection founded on the reporting failure. A separate ground of abatement or the ultimate substitution decision requires its own analysis.",
+      "kind": "Indian application of Nullus commodum capere potest de injuria sua propria",
+      "maxim": "broom-p279"
+    },
+    "miningGround": {
+      "topic": "mining",
+      "title": "Read processing in its mining context",
+      "expr": {
+        "all": [
+          {
+            "fact": "entry"
+          },
+          {
+            "any": [
+              {
+                "fact": "mine"
+              },
+              {
+                "fact": "adjoining"
+              }
+            ]
+          },
+          {
+            "fact": "asMined"
+          },
+          {
+            "fact": "noNew"
+          }
+        ]
+      },
+      "source": "mining",
+      "pinpoint": "Paras 17–20, especially para 20",
+      "evidence": "Within the Madhya Pradesh electricity-duty mining entry examined here, the surrounding words narrow processing to mine-linked work on minerals as mined. Making a distinct commercial product falls outside that sense.",
+      "counter": "Scope is the particular mining explanation in the judgment and its processing limb. Other tariffs and other statutes may use the term differently.",
+      "kind": "Indian application of Noscitur a sociis",
+      "maxim": "broom-p588"
+    },
+    "documentGround": {
+      "topic": "document",
+      "title": "Invite the court to consider a discretionary adverse inference",
+      "expr": {
+        "all": [
+          {
+            "fact": "oldEvidence"
+          },
+          {
+            "fact": "relevant"
+          },
+          {
+            "fact": "possession"
+          },
+          {
+            "fact": "unexplained"
+          },
+          {
+            "fact": "diligence"
+          },
+          {
+            "fact": "support"
+          }
+        ]
+      },
+      "source": "document",
+      "pinpoint": "Paras 6, 9, 14–16",
+      "evidence": "For a withheld document, the court weighs its relevance to the pleadings, possession, the explanation, procedural diligence and the available evidence before considering a discretionary adverse inference.",
+      "counter": "This is a contextual application of the principle underlying Broom’s heading. It does not require proof of intentional destruction. The old Evidence Act and the CPC procedure in the judgment identify the scope. A separate factual burden or remedy still requires proof.",
+      "kind": "Indian application of Omnia praesumuntur contra spoliatorem",
+      "maxim": "broom-p938"
     }
   }
 }

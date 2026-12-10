@@ -176,5 +176,57 @@
       "r:retrospectivePenalty",
       "r:timingObjection"
     ]
+  ],
+  "hearingGround": [
+    [
+      "f:breach",
+      "f:ordinary",
+      "f:nonfutile",
+      "f:actual",
+      "r:hearingGround"
+    ],
+    [
+      "f:breach",
+      "f:ordinary",
+      "f:nonfutile",
+      "f:likely",
+      "r:hearingGround"
+    ]
+  ],
+  "ownWrongGround": [
+    [
+      "f:aware",
+      "f:omittedReport",
+      "f:caused",
+      "f:benefit",
+      "r:ownWrongGround"
+    ]
+  ],
+  "miningGround": [
+    [
+      "f:entry",
+      "f:mine",
+      "f:asMined",
+      "f:noNew",
+      "r:miningGround"
+    ],
+    [
+      "f:entry",
+      "f:adjoining",
+      "f:asMined",
+      "f:noNew",
+      "r:miningGround"
+    ]
+  ],
+  "documentGround": [
+    [
+      "f:oldEvidence",
+      "f:relevant",
+      "f:possession",
+      "f:unexplained",
+      "f:diligence",
+      "f:support",
+      "r:documentGround"
+    ]
   ]
 }

@@ -37,6 +37,14 @@ def rule_retrospectivePenalty : Expr := .via "retrospectivePenalty" (Expr.fact "
 
 def rule_timingObjection : Expr := .via "timingObjection" (Expr.either rule_retrospectiveConviction rule_retrospectivePenalty)
 
+def rule_hearingGround : Expr := .via "hearingGround" (Expr.both (Expr.both (Expr.both (Expr.fact "breach") (Expr.fact "ordinary")) (Expr.fact "nonfutile")) (Expr.either (Expr.fact "actual") (Expr.fact "likely")))
+
+def rule_ownWrongGround : Expr := .via "ownWrongGround" (Expr.both (Expr.both (Expr.both (Expr.fact "aware") (Expr.fact "omittedReport")) (Expr.fact "caused")) (Expr.fact "benefit"))
+
+def rule_miningGround : Expr := .via "miningGround" (Expr.both (Expr.both (Expr.both (Expr.fact "entry") (Expr.either (Expr.fact "mine") (Expr.fact "adjoining"))) (Expr.fact "asMined")) (Expr.fact "noNew"))
+
+def rule_documentGround : Expr := .via "documentGround" (Expr.both (Expr.both (Expr.both (Expr.both (Expr.both (Expr.fact "oldEvidence") (Expr.fact "relevant")) (Expr.fact "possession")) (Expr.fact "unexplained")) (Expr.fact "diligence")) (Expr.fact "support"))
+
 def rulebook : List (String × Expr) := [
   ("disclose", rule_disclose),
   ("adjust", rule_adjust),
@@ -54,7 +62,11 @@ def rulebook : List (String × Expr) := [
   ("identity", rule_identity),
   ("retrospectiveConviction", rule_retrospectiveConviction),
   ("retrospectivePenalty", rule_retrospectivePenalty),
-  ("timingObjection", rule_timingObjection)
+  ("timingObjection", rule_timingObjection),
+  ("hearingGround", rule_hearingGround),
+  ("ownWrongGround", rule_ownWrongGround),
+  ("miningGround", rule_miningGround),
+  ("documentGround", rule_documentGround)
 ]
 
 end NyayLean.Arguments

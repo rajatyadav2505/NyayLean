@@ -14,6 +14,9 @@ on:
     paths:
       - '.github/workflows/state-act-texts.yml'
       - 'scripts/state_act_selection.py'
+      - 'scripts/act_identity.py'
+      - 'scripts/act_ocr.py'
+      - 'scripts/act_texts.py'
       - 'data/state_act_texts/**'
       - 'data/india_code/state_acts.jsonl'
       - 'data/india_code/coverage.json'

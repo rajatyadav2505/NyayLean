@@ -1,4 +1,4 @@
-"""Match the identity printed on an individual official Central Act rendition."""
+"""Match the identity printed on an individual official Act rendition."""
 import re
 import unicodedata
 from datetime import date
@@ -57,12 +57,12 @@ HINDI_TITLES = {
 }
 
 
-def heading_windows(page, normalize):
+def heading_windows(page, normalize, max_lines=7):
     # Keep physical line boundaries so a partial title or a statutory citation
     # in the middle of a sentence cannot stand in for an enactment heading.
     lines = [line for raw in page.splitlines() if (line := normalize(raw))]
     for start in range(len(lines)):
-        for end in range(start + 1, min(start + 7, len(lines)) + 1):
+        for end in range(start + 1, min(start + max_lines, len(lines)) + 1):
             window = " ".join(lines[start:end])
             if len(window) > 700:
                 break
@@ -105,6 +105,65 @@ def english_identity(page, title, number, year, enacted, title_year=None, *, cen
             if known_variant:
                 evidence["title_source"] = variant[2]
             return evidence
+    return None
+
+
+def state_gazette_identity(pages, raw_title, jurisdiction, number, year):
+    state = re.escape(title_words(jurisdiction))
+    if not state:
+        return None
+    # Meghalaya's catalogue repeats the identifier after the statutory title.
+    # Remove that suffix only when it agrees with both metadata fields.
+    title = re.sub(rf"\s*\(act no\.?\s+{number} of {year}\)\s*\.?$", "", raw_title, flags=re.I)
+    title = title_words(title).removeprefix("the ")
+    if not re.search(r" (?:18|19|20)\d{2}$", title):
+        title += " " + year
+    name = rf"(?:the )?{re.escape(title)}"
+    roman_number = roman(int(number))
+    numeral = rf"(?:0*{number}|{roman_number})" if roman_number else rf"0*{number}"
+    identifier = rf"(?:the )?{state} act (?:no ?)?{numeral} of {year}"
+    printed_date = (r"(?:the )?\d{1,2} ?(?:st|nd|rd|th)? (?:of )?(?:january|february|march|april|may|"
+                    r"june|july|august|september|october|november|december) \d{4}")
+    assent = (rf"(?:as passed by the {state} legislative assembly )?"
+              rf"received the assent of the (?:hon ble )?governor(?: of {state})? on {printed_date}"
+              rf"(?: published in the gazette of {state} extra ?ordinary issue dated {printed_date})?")
+    headings = [
+        re.compile(rf"(?P<title>{name}) (?P<identifier>{identifier})"),
+        re.compile(rf"(?P<identifier>{identifier})(?: {assent})? (?P<title>{name})"),
+    ]
+    for index, page in enumerate(pages[:6]):
+        words = title_words(page)
+        if "legislative supplement" in words and "contents" in words and "this act may be called" not in words:
+            continue
+        for block in heading_windows(page, title_words, max_lines=12):
+            for heading in headings:
+                if match := heading.fullmatch(block):
+                    return index + 1, {"language": "en", "matched": "State Gazette heading and State Act identifier",
+                                       "printed_identifier": match["identifier"], "printed_heading": match["title"]}
+
+        # Gujarat prints only the identifier on the opening sheet. The next
+        # sheet repeats the State Gazette masthead and gives the title in s. 1.
+        masthead = rf"\b{state} government gazette\b"
+        if index + 1 >= len(pages) or not re.search(masthead, words):
+            continue
+        signature = next((block for block in heading_windows(page, title_words)
+                          if re.fullmatch(identifier, block)), None)
+        if not signature:
+            continue
+        after = words.split(signature, 1)[1]
+        if not re.search(r"\b(?:it is hereby|be it) enacted\b.{0,150}\bas follows\b", after):
+            continue
+        following = title_words(pages[index + 1])[:1200]
+        short_title = re.search(
+            r"\bchapter (?:i|1) preliminary (?:short title(?: extent)?(?: application)?(?: and commencement)? )?"
+            rf"1 1 this act may be called (?P<title>{name})\b(?= 2 (?:it|this act)\b)", following)
+        if (not short_title or not re.search(masthead, following[:short_title.start()])
+                or re.search(r"\bact (?:no ?)?(?:[0-9]+|[ivxlcdm]+) of [0-9]{4}\b",
+                             after + " " + following[:short_title.start()])):
+            continue
+        return index + 1, {"language": "en", "matched": "State Gazette identifier and section 1 short title",
+                           "printed_identifier": signature, "printed_heading": short_title["title"],
+                           "short_title_location": "immediately following PDF page"}
     return None
 
 
@@ -166,9 +225,15 @@ def verify_opening_text(text, identity, *, official_filename=None):
         else:
             hindi_title = hindi_filename_title(official_filename or identity.get("official_filename"))
             source = "official ORIGINAL attachment filename"
-    for page_no, page in enumerate(text.split("\f"), 1):
+    pages = text.split("\f")
+    state_evidence = None
+    if not central and identity.get("language") != "hi":
+        state_evidence = state_gazette_identity(pages, identity["title"], identity["jurisdiction"], number, year)
+    for page_no, page in enumerate(pages, 1):
         evidence = None
-        if identity.get("language") != "hi":
+        if state_evidence and state_evidence[0] == page_no:
+            evidence = state_evidence[1]
+        elif identity.get("language") != "hi":
             evidence = english_identity(page, title, number, year, enacted,
                                         title_year.group().strip() if title_year else None, central=central)
         if not evidence and not identity.get("as_on") and identity.get("language") != "en":

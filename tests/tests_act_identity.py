@@ -7,6 +7,73 @@ from act_identity import match_pages
 
 
 class EnactmentIdentity(unittest.TestCase):
+    def test_state_gazette_headings_preserve_jurisdiction_and_amendments(self):
+        # Opening sheets of these India Code ORIGINAL bitstreams, retrieved 2026-12-10.
+        cases = [
+            ("5d365e4d-1c7f-41ef-8c99-1e15c95eeef4", "West Bengal", "West Bengal Act XXV of 2022",
+             "THE WEST BENGAL LAND REFORMS AND TENANCY\nTRIBUNAL (AMENDMENT) ACT, 2022.", 25, 2022),
+            ("1dfcb3fe-ca6a-4a57-a6c4-271a4d9515bb", "West Bengal", "West Bengal Act XI of 2021",
+             "THE HOWRAH MUNICIPAL CORPORATION (AMENDMENT) ACT, 2021.", 11, 2021),
+            ("abedc356-134f-45f0-96fc-86e8832d7d43", "Tripura", "THE TRIPURA ACT No. 04 of 2023.",
+             "THE TECHNO INDIA UNIVERSITY, TRIPURA ACT, 2023.", 4, 2023),
+            ("143d91a9-ead4-4713-a87a-2cd55b0347da", "Haryana", "HARYANA ACT NO. 17 OF 2025",
+             "THE HARYANA HORTICULTURE NURSERIES ACT, 2025", 17, 2025),
+        ]
+        for uuid, state, signature, title, number, year in cases:
+            with self.subTest(bitstream=uuid):
+                identity = {"title": title.replace("\n", " "), "act_number": number, "year": year,
+                            "jurisdiction": state}
+                printed = signature + "\n" + title
+                self.assertEqual(match_pages(printed, identity)["evidence"]["printed_identifier"],
+                                 signature.lower().replace(".", ""))
+                for wrong in ({**identity, "jurisdiction": "Punjab"}, {**identity, "year": year - 1},
+                              {**identity, "act_number": number + 1},
+                              {**identity, "title": title.replace("(AMENDMENT)", "(SECOND AMENDMENT)")
+                               if "(AMENDMENT)" in title else title.replace("ACT", "(AMENDMENT) ACT")}):
+                    with self.assertRaises(ValueError):
+                        match_pages(printed, wrong)
+                with self.assertRaises(ValueError):
+                    match_pages(signature + "\nfurther amends\n" + title, identity)
+
+    def test_assent_lines_can_intervene_between_state_number_and_heading(self):
+        # a7b03e04-9787-492f-b7cc-a0530e99dad4 and dd95df65-d709-4bb2-ab05-68973cf10727.
+        assam = {"title": "The Swami Vivekanand University Act, 2025", "act_number": 19, "year": 2025,
+                 "jurisdiction": "Assam", "enactment_date": "2025-06-02"}
+        heading = ("ASSAM ACT NO. XIX OF 2025\n(Received the assent of the Hon'ble Governor of Assam "
+                   "on 29th May, 2025)\nTHE SWAMI VIVEKANAND UNIVERSITY ACT, 2025")
+        self.assertIn("assam act no xix", match_pages(heading, assam)["evidence"]["printed_identifier"])
+        with self.assertRaises(ValueError):
+            match_pages(heading.replace("Governor of Assam", "Governor of Tripura"), assam)
+        title = "Meghalaya Private Colleges (Promotion and Regulation) Act, 2025"
+        meghalaya = {"title": title + " (Act No. 20 of 2025)", "jurisdiction": "Meghalaya",
+                     "act_number": 20, "year": 2025}
+        page = ("MEGHALAYA ACT NO. 20 OF 2025\n(As passed by the Meghalaya Legislative Assembly)\n"
+                "Received the assent of the Governor on the 28 th October, 2025.\n"
+                "Published in the Gazette of Meghalaya Extra-Ordinary issue dated 31 st October, 2025.\n" + title)
+        self.assertEqual(match_pages(page, meghalaya)["matched_page"], 1)
+        with self.assertRaises(ValueError):
+            match_pages(page, {**meghalaya, "title": title + " (Act No. 18 of 2025)"})
+
+    def test_gujarat_short_title_on_following_gazette_sheet(self):
+        # India Code Act 9 of 2025, bitstream d041f361-1284-4ac1-9f9a-eaab304309b2, pp. 1–2.
+        title = "Gujarat Bovine Breeding (Regulation) Act, 2025"
+        identity = {"title": title, "act_number": 9, "year": 2025, "jurisdiction": "Gujarat"}
+        number_page = ("The Gujarat Government Gazette\nGUJARAT ACT NO. 9 OF 2025.\nAN ACT\n"
+                       "It is hereby enacted in the Seventy-sixth Year of the Republic of India as follows: -")
+        title_page = ("GUJARAT GOVERNMENT GAZETTE, EX. 09-04-2025\nCHAPTER I\nPRELIMINARY\n"
+                      "Short title, extent,\n1. (1) This Act may be called the " + title +
+                      ".\n(2) It extends to the whole of the State of Gujarat.")
+        result = match_pages(number_page + "\f" + title_page, identity)
+        self.assertEqual(result["evidence"]["short_title_location"], "immediately following PDF page")
+        for wrong in (title_page, number_page, number_page + "\fAppendix\f" + title_page,
+                      number_page + "\nGUJARAT ACT NO. 10 OF 2025\f" + title_page,
+                      number_page + "\f" + title_page.replace("GUJARAT GOVERNMENT", "GOA GOVERNMENT"),
+                      number_page + "\f" + title_page.replace("This Act may be called", "the Act cited is"),
+                      number_page + "\f" + title_page.replace("(Regulation)", "(Amendment)"),
+                      number_page.replace("is hereby enacted", "was discussed") + "\f" + title_page):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                match_pages(wrong, identity)
+
     def test_roman_is_exact_and_title_must_be_a_heading(self):
         identity = {"title": "The Boundary-Marks, Bombay 1846", "act_number": "3", "year": "1846"}
         source = "THE BOUNDARY-MARKS, BOMBAY 1846\nACT NO. III OF 1846"

@@ -7,6 +7,36 @@ from act_joined_coverage import report
 
 
 class JoinedCoverage(unittest.TestCase):
+    def test_other_official_edition_adds_act_but_does_not_fill_the_dspace_listing(self):
+        sha = "a" * 64
+        inventory = {"a": {"title": "A", "act_number": "3", "act_year": "1900",
+                           "enactment_date_as_catalogued": "1900-02-02"}}
+        publisher = {"run_id": 1, "inventory_sha256": sha, "coverage": {"acts_with_verified_original": 0},
+                     "run_url": "run1"}
+        source = {"a": {"listed": [{"bitstream": "x", "status": "no_mirror_candidate"}]}}
+        summary = {"run_id": 2, "inventory_sha256": sha, "editions_sha256": "b" * 64,
+                   "requested": 1, "verified_acts": 1, "unresolved_items": [], "distinct_verified_pdf_objects": 1}
+        proof = {"page": 9, "printed_title": "A", "number": "III", "date": "2 February 1900",
+                 "provision_markers": ["opening"], "method": "Poppler"}
+        edition = {"item": "a", "title": "A", "printed_title": "A", "pdf_sha256": "1" * 64,
+                   "pdf_bytes": 100, "pdf_pages": 12, "act_page_range": [3, 12],
+                   "method": "official_alternative_edition", "dspace_original_verified": False,
+                   "source_url": "https://law.gov.in/a.pdf", "act_number": "3", "enactment_year": "1900",
+                   "assent_date": "1900-02-02", "page_evidence": [proof]}
+        def joined():
+            return report(inventory, sha, [], source, publisher, {"a": {"runs": {}}},
+                          alternates=[(summary, [edition])])
+        result, rows = joined()
+        self.assertEqual(result["coverage"]["unique_acts_with_verified_pdf"], 1)
+        self.assertEqual(rows["a"][3:8], [1, 0, 0, "none", "false"])
+        proof["page"] = 13
+        with self.assertRaisesRegex(ValueError, "heading"):
+            joined()
+        proof["page"] = 9
+        summary["unresolved_items"].append("a")
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            joined()
+
     def test_duplicate_act_and_duplicate_pdf_each_count_once(self):
         sha = "a"*64
         m = {"run_id": 1, "inventory_sha256": sha, "run_url": "run1",

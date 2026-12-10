@@ -54,6 +54,290 @@
           ]
         }
       ]
+    },
+    {
+      "item": "1e4c3b6e-f461-46f4-b000-34367e2b2028",
+      "jurisdiction": "Assam",
+      "selectedTitle": "The Swami Vivekanand University Act, 2025",
+      "kind": "state_gazette",
+      "scope": "Assam Gazette edition of the enacted university statute. The Governor assented on 29 May, the notification was dated 2 June and the Gazette appeared on 9 June 2025.",
+      "issuer": "Legislative Department, Government of Assam",
+      "identifier": "Assam Act XIX of 2025, Gazette Extraordinary No. 417",
+      "url": "https://legislative.assam.gov.in/sites/default/files/swf_utility_folder/departments/legislative_medhassu_in_oid_3/menu/document/act_no._xix_of_2025_the_swami_vivekanand_university_act_2025.pdf",
+      "indexUrl": "https://legislative.assam.gov.in/documents/assam-acts?page=5",
+      "pinpoint": "PDF p. 1, enactment and assent; p. 2, section 1(2) on territorial extent.",
+      "pages": [
+        {
+          "page": 1,
+          "markers": [
+            "ASSAM ACT NO XIX OF 2025",
+            "SWAMI VIVEKANAND UNIVERSITY ACT"
+          ]
+        },
+        {
+          "page": 2,
+          "markers": [
+            "It extends to the whole of Assam"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "5bfd33e9-7601-47e8-a8ff-c7ce79be677d",
+      "jurisdiction": "Goa",
+      "selectedTitle": "The Goa Hoardings (Regulations and Control) Act, 2025",
+      "kind": "state_gazette",
+      "scope": "State Gazette edition following passage on 8 August and assent on 11 October 2025.",
+      "issuer": "Government of Goa, Department of Law",
+      "identifier": "Goa Act 29 of 2025, Gazette Extraordinary, Series I No. 30, 24 October 2025",
+      "url": "https://goaprintingpress.gov.in/downloads/2526/2526-30-SI-EOG-1.pdf",
+      "indexUrl": "https://www.goa.gov.in/government/gazette/",
+      "pinpoint": "PDF p. 4, notification 7/33/2025-LA/162, enactment and section 1.",
+      "pages": [
+        {
+          "page": 4,
+          "markers": [
+            "Goa Act 29 of 2025",
+            "Goa Hoardings",
+            "It extends to the whole of the State of Goa"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "80d5c295-733e-4134-9e1e-92b056024c27",
+      "jurisdiction": "Meghalaya",
+      "selectedTitle": "The Meghalaya Private Medical Institution Including Institutes Under Private University (Regulation of Admission, Fixation of Fees and Reservation) Act, 2025 (Act No. 18 of 2025)",
+      "kind": "state_gazette",
+      "scope": "Enacted Act in a multi-issue Gazette PDF. The notification records assent on 28 October 2025. Section 1(1) retains the word ‘Bill’ in the published text.",
+      "issuer": "Government of Meghalaya, Law (B) Department",
+      "identifier": "Meghalaya Act 18 of 2025, extraordinary issue No. 192, 31 October 2025",
+      "url": "https://megpns.gov.in/gazette/2025/10/31-10-25-X.pdf",
+      "indexUrl": "https://megpns.gov.in/gazette/gazette_2025.html",
+      "pinpoint": "PDF pp. 1–2, publication and section 1(3).",
+      "pages": [
+        {
+          "page": 1,
+          "markers": [
+            "MEGHALAYA ACT NO 18 OF 2025",
+            "Regulation of Admission",
+            "Fixation of Fees and Reservation"
+          ]
+        },
+        {
+          "page": 2,
+          "markers": [
+            "come into force from the date of publication"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "d257b153-94f9-4b62-b276-e1a45ef67d30",
+      "jurisdiction": "Meghalaya",
+      "selectedTitle": "The Meghalaya Private Colleges (Promotion and Regulation) Act, 2025 (Act No. 20 of 2025)",
+      "kind": "state_gazette",
+      "scope": "Enacted Act in a multi-issue Gazette PDF. The notification records assent on 28 October 2025.",
+      "issuer": "Government of Meghalaya, Law (B) Department",
+      "identifier": "Meghalaya Act 20 of 2025, extraordinary issue No. 195, 31 October 2025",
+      "url": "https://megpns.gov.in/gazette/2025/10/31-10-25-X.pdf",
+      "indexUrl": "https://megpns.gov.in/gazette/gazette_2025.html",
+      "pinpoint": "PDF pp. 14–15, publication and section 1(2).",
+      "pages": [
+        {
+          "page": 14,
+          "markers": [
+            "MEGHALAYA ACT NO 20 OF 2025",
+            "MEGHALAYA PRIVATE COLLEGES"
+          ]
+        },
+        {
+          "page": 15,
+          "markers": [
+            "It shall extend to the whole of the State of Meghalaya"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "1bc00f2c-36e9-4f21-8777-acb260c843b8",
+      "jurisdiction": "Tripura",
+      "selectedTitle": "THE TECHNO INDIA UNIVERSITY, TRIPURA ACT, 2023.",
+      "kind": "department_gazette_copy",
+      "scope": "A Department of Higher Education copy of the enactment. The Gazette dated 4 May 2023 records assent on 24 April and notification on 2 May.",
+      "issuer": "Government of Tripura, Law Department",
+      "identifier": "Tripura Act 4 of 2023",
+      "url": "https://highereducation.tripura.gov.in/DHE/sites/default/files/the_techno_india_univesity_tripura_act_2023_%281%29_%281%29.pdf",
+      "indexUrl": "https://www.indiacode.nic.in/handle/123456789/19494?view_type=browse",
+      "pinpoint": "PDF p. 1, Act identity; p. 3, section 1(b) on appointment of the commencement date.",
+      "pages": [
+        {
+          "page": 1,
+          "markers": [
+            "TRIPURA ACT NO 4 of 2023",
+            "TECHNO INDIA UNIVERSITY"
+          ]
+        },
+        {
+          "page": 3,
+          "markers": [
+            "Short Title and Commencement",
+            "Tripura Gazette appoints"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "310f4264-3d9c-44e0-bfda-cade15e7ca22",
+      "jurisdiction": "Tripura",
+      "selectedTitle": "The Aryavart International University, Tripura Act, 2023",
+      "kind": "department_gazette_copy",
+      "scope": "A Department of Higher Education copy of the enactment. The Gazette dated 4 May 2023 records assent on 24 April and notification on 2 May.",
+      "issuer": "Government of Tripura, Law Department",
+      "identifier": "Tripura Act 3 of 2023",
+      "url": "https://highereducation.tripura.gov.in/DHE/sites/default/files/aryavart_n_u_act_23_%281%29_%281%29.pdf",
+      "indexUrl": "https://www.indiacode.nic.in/handle/123456789/19493",
+      "pinpoint": "PDF p. 1, Act identity; p. 7, sections 4 to 6 on territorial limits and starting the university.",
+      "pages": [
+        {
+          "page": 1,
+          "markers": [
+            "Tripura Act No 3 of 2023",
+            "ARYAVART INTERNATIONAL UNIVERSITY"
+          ]
+        },
+        {
+          "page": 7,
+          "markers": [
+            "Starting of the University",
+            "letter of authorisation"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "0aa7993d-8ea3-4779-a202-8ac047ff698b",
+      "jurisdiction": "Lakshadweep",
+      "selectedTitle": "The Waqf Act, 1995",
+      "kind": "union_gazette_as_enacted",
+      "scope": "Original parliamentary enactment under the 1995 title ‘Wakf Act’. The selected Lakshadweep catalogue record refers to this central Act. This edition establishes the historical text, and leaves subsequent amendments and territory-specific commencement for separate review.",
+      "issuer": "Government of India, Legislative Department, scan hosted by the Delhi Waqf Board",
+      "identifier": "Central Act 43 of 1995, Gazette of India, 22 November 1995",
+      "url": "https://waqfboard.delhi.gov.in/sites/default/files/Delhi%20Waqf%20Board/generic_multiple_files/annexure_11_a.pdf",
+      "indexUrl": "https://www.indiacode.nic.in/handle/123456789/1984",
+      "pinpoint": "PDF p. 1, Act number, historical title and section 1 on extent and commencement.",
+      "pages": [
+        {
+          "page": 1,
+          "markers": [
+            "No 43 of 1995",
+            "The Wakf Act 1995",
+            "It extends to the whole of India"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "9f3f258f-0d34-41bd-97e5-fdf2ddda4486",
+      "jurisdiction": "Tamil Nadu",
+      "selectedTitle": "Tamil Nadu Payment of Salaries Act",
+      "kind": "legacy_annotated_edition",
+      "scope": "Annotated Legislative Assembly Secretariat text of the 1951 Act incorporating later amendments. The printed introduction records first publication on 11 September 1951. This edition predates the 2026 changes and is evidence only of the wording reproduced.",
+      "issuer": "Tamil Nadu Legislative Assembly Secretariat, distributed by India Code",
+      "identifier": "Tamil Nadu Act XX of 1951",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/19642/1/1.tnpsa1951.pdf",
+      "indexUrl": "https://www.indiacode.nic.in/handle/123456789/19642",
+      "pinpoint": "PDF p. 1, enactment and sections 1 and 2; p. 2, section 3 on ministers’ salaries.",
+      "pages": [
+        {
+          "page": 1,
+          "markers": [
+            "Tamil Nadu Act XX of 1951",
+            "Payment of Salaries Act"
+          ]
+        },
+        {
+          "page": 2,
+          "markers": [
+            "There shall be paid to the Chief Minister"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "78d59d94-7f1c-41ff-b991-21a1ada22970",
+      "jurisdiction": "Maharashtra",
+      "selectedTitle": "The Maharashtra Freedom of  Religion Act, 2026.",
+      "kind": "high_court_gazette_copy",
+      "scope": "Bombay High Court legislative collection copy of the Maharashtra Gazette. The Gazette records assent on 17 July and first publication on 30 July 2026.",
+      "issuer": "Maharashtra Legislature, reproduced by Bombay High Court",
+      "identifier": "Maharashtra Act XLVII of 2026",
+      "url": "https://bombayhighcourt.gov.in/bhc/libweb/legislation/acts/2026.47.pdf",
+      "indexUrl": "https://bombayhighcourt.gov.in/",
+      "pinpoint": "PDF p. 3, Act number and section 1(1).",
+      "pages": [
+        {
+          "page": 3,
+          "markers": [
+            "Maharashtra Act No XLVII of 2026",
+            "Freedom of Religion Act 2026",
+            "This Act may be called"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "eb1db19c-aba4-4a73-9dda-4aa7f802885d",
+      "jurisdiction": "Punjab",
+      "selectedTitle": "The Punjab Prisons and Correctional Services Act, 2026",
+      "kind": "reproduced_state_act",
+      "sha256": "fa8453fe2f22b38efeed38e5007b9498fd5ccd800fd18d057b9dd9acca4e04ac",
+      "scope": "The appendix reproduces Punjab’s original notification and Act. The preceding Union notification sets out territorial modifications for Chandigarh separately.",
+      "issuer": "Ministry of Home Affairs, Government of India",
+      "identifier": "Punjab Act 9 of 2026, Punjab notification 10-Leg./2026, dated 21 May 2026",
+      "url": "https://mha.gov.in/files/notice_document/NotificationPujabPrisonsUT_12112026.pdf",
+      "indexUrl": "https://www.mha.gov.in/notifications/?page=0",
+      "pinpoint": "PDF pp. 34–35, original Punjab notification and section 1.",
+      "pages": [
+        {
+          "page": 34,
+          "markers": [
+            "GOVERNMENT OF PUNJAB",
+            "Punjab Act No.9 of 2026",
+            "PUNJAB PRISONS AND CORRECTIONAL SERVICES"
+          ]
+        },
+        {
+          "page": 34,
+          "throughPage": 35,
+          "markers": [
+            "short title",
+            "extent and commencement"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "12af7746-3fd2-448e-9ec0-5d204910ea48",
+      "jurisdiction": "Uttar Pradesh",
+      "selectedTitle": "THE UTTAR PRADESH FORESTRY AND HORTICULTURE UNIVERSITY ACT, 2026",
+      "kind": "state_gazette",
+      "scope": "Authorised English translation of the State enactment. The Gazette records assent on 14 August and publication on 17 August 2026.",
+      "issuer": "Government of Uttar Pradesh, Department of Printing and Stationery",
+      "identifier": "Uttar Pradesh Act 25 of 2026, Gazette Extraordinary, 17 August 2026",
+      "url": "https://dpsup.up.gov.in/app/writereaddata/UploadGazette/corrigendum/pdf/C_202609111334367810.pdf",
+      "indexUrl": "https://dpsup.up.gov.in/",
+      "pinpoint": "PDF p. 28, authorised translation and section 1(3) on deemed commencement.",
+      "pages": [
+        {
+          "page": 28,
+          "markers": [
+            "Forestry and Horticulture University",
+            "13th day of May",
+            "August 14 2026"
+          ]
+        }
+      ]
     }
   ]
 }

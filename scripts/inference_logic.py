@@ -22,7 +22,7 @@ def tables():
     return json.loads(payload)
 
 
-def compile_formulas(atoms, premises, conclusion):
+def compile_formulas(atoms, premises, conclusion, *, max_nodes=512, max_depth=32):
     if (not isinstance(atoms, list) or not 1 <= len(atoms) <= 10
             or any(not isinstance(i, str) or not i.strip() or len(i) > 128 for i in atoms)
             or len(set(atoms)) != len(atoms)):
@@ -34,8 +34,8 @@ def compile_formulas(atoms, premises, conclusion):
     def compile_node(node, depth):
         nonlocal nodes
         nodes += 1
-        if nodes > 512 or depth > 32:
-            raise ValueError("Formula size or depth limit exceeded.")
+        if nodes > max_nodes or depth > max_depth:
+            raise ValueError(f"Expressions exceed depth {max_depth} or the {max_nodes}-node budget.")
         if not isinstance(node, dict) or len(node) != 1:
             raise ValueError("Each formula needs exactly one operator.")
         op, value = next(iter(node.items()))

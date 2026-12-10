@@ -1,23 +1,43 @@
 """Check official alternate editions independently of the selected item's DSpace ORIGINAL."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import re
 import subprocess
 import tempfile
-from urllib.request import build_opener
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
 
 if __package__:
     from .act_ocr import extract_scan
-    from .act_texts import ROOT, OfficialRedirect, fetch_pdf, save_json, validate_official_url
+    from .act_texts import ROOT, fetch_pdf, save_json, validate_official_url
     from .state_mirror_repair import fetcher
 else:
     from act_ocr import extract_scan
-    from act_texts import ROOT, OfficialRedirect, fetch_pdf, save_json, validate_official_url
+    from act_texts import ROOT, fetch_pdf, save_json, validate_official_url
     from state_mirror_repair import fetcher
 
 REGISTER = ROOT / "data/state_act_texts/official_editions.json"
 SELECTION = ROOT / "data/state_act_texts/selection.jsonl"
+EDITION_HOSTS = {
+    "legislative.assam.gov.in", "goaprintingpress.gov.in", "www.goa.gov.in",
+    "megpns.gov.in", "highereducation.tripura.gov.in", "waqfboard.delhi.gov.in",
+    "bombayhighcourt.gov.in", "dpsup.up.gov.in",
+}
+
+
+def validate_edition_url(url):
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc in EDITION_HOSTS:
+        return url
+    return validate_official_url(url)
+
+
+class EditionRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        validate_edition_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def entries():
@@ -30,8 +50,8 @@ def entries():
         item = inventory[edition["item"]]
         if item["title"] != edition["selectedTitle"] or item["jurisdiction"] != edition["jurisdiction"]:
             raise ValueError("Edition is not bound to its selected item")
-        validate_official_url(edition["url"])
-        validate_official_url(edition["indexUrl"])
+        validate_edition_url(edition["url"])
+        validate_edition_url(edition["indexUrl"])
         if not edition["pages"] or not edition["scope"] or not edition["identifier"]:
             raise ValueError("Missing edition identification")
     return editions
@@ -87,14 +107,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
-    fetch = fetcher(build_opener(OfficialRedirect()), .4)
-    results = []
-    for edition in entries():
+    def check(edition):
         try:
-            result = verify(edition, args.destination, fetch)
+            fetch = fetcher(build_opener(EditionRedirect()), .4)
+            return verify(edition, args.destination, fetch)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
-            result = {"item": edition["item"], "url": edition["url"], "error": str(error)}
-        results.append(result)
+            return {"item": edition["item"], "url": edition["url"], "error": str(error)}
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(check, entries()))
+    for result in results:
         print(json.dumps(result, ensure_ascii=False), flush=True)
     save_json(args.destination / "summary.json", {"schemaVersion": 1, "editions": results})
     return int(any("error" in result for result in results))

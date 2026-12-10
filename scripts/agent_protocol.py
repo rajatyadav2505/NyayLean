@@ -238,32 +238,17 @@ def submitted_inference(request, mode):
                 "Invalid atom identifier or description: " + key)
     premises = request["legalPremises"]
     require(isinstance(premises, list) and 1 <= len(premises) <= 16, "Supply 1–16 cited legal premises.")
-    nodes = 0
-
-    def expression(node, depth=1):
-        nonlocal nodes
-        nodes += 1
-        require(depth <= 24 and nodes <= 256, "Expressions exceed depth 24 or the 256-node budget.")
-        require(isinstance(node, dict) and len(node) == 1, "Each expression needs exactly one operator.")
-        operator, argument = next(iter(node.items()))
-        if operator == "atom":
-            require(isinstance(argument, str) and argument in atoms, "Expression uses an undeclared atom.")
-        elif operator == "not":
-            expression(argument, depth + 1)
-        else:
-            require(operator in ("and", "or", "implies") and isinstance(argument, list) and len(argument) == 2,
-                    "Use a declared atom, not, or a two-operand and, or or implies expression.")
-            for operand in argument:
-                expression(operand, depth + 1)
-
     constraints = []
     for premise in premises:
         check_keys(premise, {"expression", "source", "pinpoint"})
         require(text_ok(premise["source"], 512) and text_ok(premise["pinpoint"], 256),
                 "Each legal premise requires a citation and specific pinpoint.")
-        expression(premise["expression"])
         constraints.append(premise["expression"])
-    expression(request["conclusion"])
+    from inference_logic import InferenceMismatch, check_inference, compile_formulas
+    try:
+        compile_formulas(list(atoms), constraints, request["conclusion"], max_nodes=256, max_depth=24)
+    except ValueError as exc:
+        raise AgentError("invalid_request", str(exc)) from exc
     states = validate_facts(request["facts"], atoms)
     for key, state in states.items():
         require(len(state["evidence"]) <= 8, "Use at most eight evidence references for " + key)
@@ -272,7 +257,6 @@ def submitted_inference(request, mode):
             atom = {"atom": key}
             constraints.append(atom if state["value"] else {"not": atom})
 
-    from inference_logic import InferenceMismatch, check_inference
     try:
         verdict = check_inference(list(atoms), constraints, request["conclusion"], mode=mode)
     except InferenceMismatch as exc:

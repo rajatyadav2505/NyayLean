@@ -84,6 +84,8 @@ def report(inventory, sha, manifests, originals, publisher_manifest, audited_row
             raise ValueError("One SHA-256 had two lengths")
         references[source] += 1
         if text_digest:
+            if not re.fullmatch(r"[a-f0-9]{64}", text_digest):
+                raise ValueError("Invalid searchable-text digest")
             text_sources.add(digest)
     for act, row in originals.items():
         per_act[act] = {}
@@ -119,15 +121,27 @@ def report(inventory, sha, manifests, originals, publisher_manifest, audited_row
         key = str(metadata["run_id"])
         if metadata["inventory_sha256"] != sha or key in sets:
             raise ValueError("Official alternative edition inventory or run ID differs")
+        requested = set(group_records(editions, "item"))
+        if not requested <= ids or metadata["requested"] != len(requested):
+            raise ValueError("Alternative edition ledger does not reconcile to its requested Acts")
         sets[key] = set()
         for doc in editions:
-            if not doc.get("pdf_sha256"):
+            if doc.get("method") == "unverified" and not doc.get("pdf_sha256"):
                 continue
             act = doc["item"]
-            if (act not in inventory or doc["method"] != "official_alternative_edition"
-                    or doc.get("dspace_original_verified") is not False or not doc.get("page_evidence")
+            pages = doc.get("pdf_pages")
+            first, last = doc["act_page_range"]
+            evidence = doc.get("page_evidence", [])
+            if (doc["method"] != "official_alternative_edition" or doc["title"] != inventory[act]["title"]
+                    or doc.get("dspace_original_verified") is not False
+                    or type(pages) is not int or type(first) is not int or type(last) is not int
+                    or not 1 <= first <= last <= pages or not evidence
+                    or any(type(p.get("page")) is not int or not first <= p["page"] <= last
+                           or p.get("printed_title") != doc["printed_title"]
+                           or not all(p.get(k) for k in ("number", "date", "provision_markers", "method"))
+                           for p in evidence)
                     or not doc.get("printed_title") or not doc.get("source_url", "").startswith("https://")
-                    or str(int(doc["act_number"])) != str(int(inventory[act]["act_number"]))
+                    or str(doc["act_number"]) != inventory[act]["act_number"]
                     or str(doc["enactment_year"]) != inventory[act]["act_year"]
                     or doc["assent_date"] != inventory[act]["enactment_date_as_catalogued"]):
                 raise ValueError("Alternative Act edition lacks source, heading, and exact enactment identity")
@@ -135,6 +149,10 @@ def report(inventory, sha, manifests, originals, publisher_manifest, audited_row
             count_doc(key, doc["pdf_sha256"], doc["pdf_bytes"], doc.get("text_sha256"))
             # Alternate official editions add Act and PDF coverage only. They
             # have no inferred correspondence with current DSpace bitstreams.
+        if (metadata["verified_acts"] != len(sets[key])
+                or set(metadata["unresolved_items"]) != requested - sets[key]
+                or metadata["distinct_verified_pdf_objects"] != len({d["pdf_sha256"] for d in editions if d.get("pdf_sha256")})):
+            raise ValueError("Alternative edition verified and unresolved counts differ from its ledger")
         inputs[key] = {"kind": "official_alternative_edition", "run_url": f"https://github.com/rajatyadav2505/NyayLean/actions/runs/{key}",
                        "reported_acts": len({d["item"] for d in editions}), "acts_with_verified_pdf": len(sets[key]),
                        "editions_sha256": metadata["editions_sha256"]}

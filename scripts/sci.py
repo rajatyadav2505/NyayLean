@@ -20,7 +20,7 @@ from html.parser import HTMLParser
 from http.client import IncompleteRead
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.parse import parse_qs, parse_qsl, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 HOME = "https://www.sci.gov.in/"
@@ -344,6 +344,14 @@ def pdf_bytes(blob):
 def embedded_pdf_url(viewer):
     parts = urlsplit(viewer)
     if parts.path == "/view-pdf/" and parts.hostname in {"sci.gov.in", "www.sci.gov.in"}:
+        pairs = parse_qsl(parts.query, keep_blank_values=True)
+        params = dict(pairs)
+        field_order = ("diary_no", "type", "order_date", "from")
+        # SCI's own viewer emits this order. The live provider can return an
+        # HTML error for the exact same values serialized in another order.
+        if (len(pairs) == len(field_order) and set(params) == set(field_order)
+                and params["from"] == "latest_judgements_order"):
+            parts = parts._replace(query=urlencode([(key, params[key]) for key in field_order]))
         return parts._replace(path="/sci-get-pdf/").geturl()
     return None
 
@@ -368,7 +376,8 @@ def static_pdf(url, viewer):
     if url == viewer and endpoint:
         attempted.add(endpoint)
         try:
-            resolved, data = read_url(endpoint, MAX_PDF, referer=viewer)
+            official_viewer = endpoint.replace("/sci-get-pdf/", "/view-pdf/", 1)
+            resolved, data = read_url(endpoint, MAX_PDF, referer=official_viewer)
             if pdf_bytes(data) and matching_embedded_document(resolved, viewer):
                 return resolved, data
             failures.append("Embedded endpoint returned a non-PDF response")
@@ -439,7 +448,7 @@ def document_pdf(row, overrides, year_indexes, browser):
     index_only = row.get("document_url_status") == "index_only"
     # Records for embedded documents already name the same URL the viewer
     # will request with its case-specific Referer.
-    if direct and direct not in (viewer, embedded_pdf_url(viewer)):
+    if direct and direct not in (viewer, embedded_pdf_url(viewer), viewer.replace("/view-pdf/", "/sci-get-pdf/", 1)):
         try:
             final, data = static_pdf(direct, viewer)
             return viewer, final, data

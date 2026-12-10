@@ -20,6 +20,8 @@ jobs:
           fi
           pdfinfo -v
           pdftotext -v
+      - name: Install the PDF inspection tools
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Inspect the Court's public viewer and original-document responses
         run: |
           python3 - <<'PY'
@@ -55,7 +57,13 @@ jobs:
                           with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
                               f.write(body); f.flush()
                               info = subprocess.run(['pdfinfo', f.name], capture_output=True, text=True)
-                              print('pdfinfo', info.returncode, info.stdout[:450], info.stderr[:450])
+                              print('pdfinfo:', info.returncode, info.stdout[:650], info.stderr[:220])
+                              text = subprocess.run(['pdftotext', '-f', '1', '-l', '1', f.name, '-'], capture_output=True, text=True)
+                              identity = ' '.join(text.stdout.split())
+                              if not re.search(r'Pages:\s+46\b', info.stdout) or not re.search(r'2026\s+INSC\s+1334', identity):
+                                  print('Unexpected official document identity or page count')
+                                  return False
+                              print('Verified 46 pages and neutral citation 2026 INSC 1334')
                       if pdf_bytes(body):
                           return True
                       report_html = 'html' in resp.headers.get('Content-Type', '').lower()

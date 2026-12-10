@@ -138,6 +138,16 @@ class SciTests(unittest.TestCase):
             self.assertEqual(sci.document_pdf(row, {}, {}, None), (viewer, endpoint, pdf))
             self.assertEqual([call.args[0] for call in read.call_args_list], [stale, endpoint])
 
+    def test_original_viewer_query_order_is_preserved_on_download(self):
+        viewer = sci.HOME + "view-pdf/?diary_no=604872026&from=latest_judgements_order&order_date=2026-12-02&type=j"
+        ordered = sci.HOME + "sci-get-pdf/?diary_no=604872026&type=j&order_date=2026-12-02&from=latest_judgements_order"
+        published = ordered.replace("/sci-get-pdf/", "/view-pdf/")
+        row = dict(id="case", url=viewer, direct_pdf_url=viewer.replace("/view-pdf/", "/sci-get-pdf/"))
+        body = b"\n" * 24 + b"%PDF-1.7\n%%EOF\n\n"
+        with patch.object(sci, "read_url", return_value=(ordered, body)) as fetch:
+            self.assertEqual(sci.document_pdf(row, {}, {}, None), (viewer, ordered, body))
+            fetch.assert_called_once_with(ordered, sci.MAX_PDF, referer=published)
+
     def test_transient_http_failure_retries_and_permanent_failure_propagates(self):
         url = sci.HOME + "original.pdf"
         data = b"%PDF-1.7\n%%EOF"

@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#fbf7f0">
   <title>Prior use of arguments · NyayLean</title>
   <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./constitution.css">
-  <script src="./prior-use.js" defer></script>
+  <script src="./prior-use.js" defer></script><script src="./sci-page-search.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -14,11 +14,28 @@
   <main id="main" tabindex="-1">
     <header class="page-title"><h1>Prior use of arguments<span>.</span></h1><p>Find who previously advanced a proposition, the paragraph recording it and how the Court dealt with it.</p></header>
     <section class="constitution-section">
+      <h2>Attributed submissions</h2>
       <div class="pair-fields"><label for="prior-rule">Candidate argument<select id="prior-rule" disabled></select></label>
         <label for="prior-terms">Words in the argument or case<input type="search" id="prior-terms" placeholder="e.g. Maharashtra, set-off, CITES" disabled></label></div>
       <p id="prior-scope"></p>
       <div id="prior-results" aria-live="polite">Loading attributed passages…</div>
       <details class="schedule-list"><summary>Instruments and passages reviewed</summary><ol id="prior-sources"></ol></details>
+    </section>
+    <section class="constitution-section" aria-labelledby="sci-search-title" id="phrase-search">
+      <h2 id="sci-search-title">Search Supreme Court PDF pages</h2>
+      <p>Find contiguous words on a single physical PDF page. Download the public index once for this session. Your phrase and document choice stay in this browser.</p>
+      <button type="button" class="link-button" id="sci-index-load">Load public search index</button>
+      <p id="sci-index-status" role="status"></p>
+      <div class="pair-fields"><label for="sci-phrase">Exact words in sequence<input type="search" id="sci-phrase" autocomplete="off" spellcheck="false" disabled></label>
+        <label for="sci-document">Search within<select id="sci-document" disabled><option value="">All indexed documents</option></select></label></div>
+      <button type="button" class="link-button" id="sci-phrase-search" disabled>Find matching pages</button>
+      <button type="button" class="link-button" id="sci-example" disabled>Try “right to privacy” in Puttaswamy</button>
+      <p>Capitalization and punctuation are ignored. A matching phrase can occur in a submission, a quotation or the Court’s own reasons.</p>
+      <div id="sci-page-results" aria-live="polite"></div><button type="button" class="link-button" id="sci-more" hidden>Show more matching pages</button>
+      <details class="schedule-list"><summary>Offline searches for agents</summary>
+        <p>Download the complete public index, then send a phrase through standard input to the local query command. Its JSON output identifies the official PDF, physical page, corpus coverage and extraction gaps.</p>
+        <a href="https://github.com/rajatyadav2505/NyayLean/blob/main/docs/private-sci-search.md" rel="noreferrer">Agent guide and commands ↗</a>
+      </details>
     </section>
   </main>
 </body></html>

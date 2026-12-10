@@ -14,8 +14,10 @@ def check_judgment_audit(page, base):
     result = page.locator("#audit-finding")
     expect(result).to_contain_text("Bombay High Court")
     expect(result).to_contain_text("Counterexample found")
-    expect(result.locator(".audit-scenario")).to_contain_text("The applicant has joined no adult male respondent.")
-    expect(result.locator(".audit-scenario")).to_contain_text("Denied in this scenario")
+    witness = result.locator(".audit-scenario").filter(has_text="Counterexample scenario")
+    expect(witness).to_have_count(1)
+    expect(witness).to_contain_text("The applicant has joined no adult male respondent.")
+    expect(witness).to_contain_text("Denied in this scenario")
     expect(result.get_by_role("link", name="Read the cited passage in the judgment")).to_have_attribute(
         "href", "https://api.sci.gov.in/jonew/judis/44159.pdf#page=54"
     )
@@ -33,5 +35,5 @@ def check_judgment_audit(page, base):
     expect(principles.first.get_by_role("link").first).to_have_attribute(
         "href", "https://archive.org/download/cu31924021652189/cu31924021652189.pdf#page=179"
     )
-    principles.first.locator("details > summary").click()
+    principles.first.locator(":scope > details > summary").click()
     expect(principles.first.locator("details .audit-scenario").first).to_be_visible()

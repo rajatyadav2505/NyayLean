@@ -52,6 +52,8 @@ An intake supplies registered fact IDs with `true`, `false` or `null` and option
 | Maxwell | The uploaded sixth edition (1920), with its 13 chapters, 20 page-linked interpretive principles and 12 Indian Supreme Court authorities. The register distinguishes Maxwell’s historical account from the Indian court’s use of a principle. [Interpretation register](data/interpretation/maxwell.json) |
 | Broom | 105 principal chapter headwords and 618 entries from the separate alphabetical OCR register. The registers overlap. Each entry points back to the public scan. [Edition and Indian authorities](data/maxims/README.md) |
 
+The nationwide baseline retrieved at least one verified India Code PDF for 722 of 848 Central Acts. It retrieved every advertised attachment for 142. The dated State and Union Territory selection tested 49 Acts and verified text for 16. Each receipt identifies the edition, verified files and outstanding items. [Central Act verification](data/act_texts/runs/48506179840.json) · [State and Union Territory results by Act](https://github.com/rajatyadav2505/NyayLean/tree/source-snapshots/state-act-texts/runs/48511682377-1)
+
 The project contains selected substantive formalizations. Most national records supply metadata and links. Entry in a register alone does not determine current force, legal validity or the result of a dispute. For example, the official chronological directory and an enacted repeal schedule can disagree about the repealing Act. The [repeal audit](data/statute_examples_repeals.md) preserves three such citation differences. The [India Code reconciliation](data/india_code/README.md) identifies Acts the portal still lists after judicial invalidation.
 
 ## Build and run
@@ -59,7 +61,7 @@ The project contains selected substantive formalizations. Most national records 
 Install a Lean toolchain manager such as Elan, Python 3.10+ and Node.js. Lake selects the pinned Lean release.
 
 ```sh
-git clone https://github.com/rajatyadav2505/NyayLean.git
+git clone git@github.com:rajatyadav2505/NyayLean.git
 cd NyayLean
 lake build
 python3 scripts/check.py

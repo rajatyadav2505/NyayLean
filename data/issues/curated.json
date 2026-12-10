@@ -1,0 +1,121 @@
+[
+  {
+    "id": "vaidya-injunction-discretion",
+    "category": "grey",
+    "kind": "Interpretation referred to a larger bench",
+    "title": "Must a proved breach of an interim injunction always attract attachment or civil detention?",
+    "provision": "Code of Civil Procedure, Order XXXIX rule 2A · Sathish N Vaidya v M P Noronha · SLP(C) Diary 58716/2026",
+    "summary": "The rule uses “may” twice. One reading lets the trial court accept an unconditional apology after proved disobedience. The competing reading treats a prescribed consequence as obligatory once disobedience is proved. The Supreme Court expressly referred both questions, explaining that Samee Khan addressed the relationship between attachment and detention without resolving this choice.",
+    "limits": "The order stayed the appellants’ detention and expressed a prima facie view about immediate imprisonment. The distinction between the two readings survives even if every case fact is stipulated. A 10 December 2026 search by parties, diary number and rule located the referral and subsequent reporting. A later merits determination was not located. The last verified judicial position here is the referral of 2 December.",
+    "timeline": [
+      [
+        "3 Nov 2022",
+        "The trial court ordered detention in civil prison."
+      ],
+      [
+        "25 Aug 2026",
+        "The Karnataka High Court affirmed that order."
+      ],
+      [
+        "2 Dec 2026",
+        "The Supreme Court granted leave, referred the interpretation and stayed this sentence."
+      ],
+      [
+        "10 Dec 2026",
+        "Later-disposition search completed. The referral is the last verified ruling on the question in this record."
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Supreme Court, 2 December 2026, paragraphs 3–8",
+        "url": "https://api.sci.gov.in/supremecourt/2026/58716/58716_2026_7_8_76684_Order_02-Dec-2026.pdf"
+      },
+      {
+        "title": "Later reporting check, 7 December 2026",
+        "url": "https://www.livelaw.in/sc-judgments/2026-livelaw-sc-1250-sathish-n-vaidya-ors-v-mp-noronha-561485"
+      }
+    ],
+    "related": "./constitution.html#conflicts"
+  },
+  {
+    "id": "arbitration-stamping-interplay",
+    "category": "conflict",
+    "kind": "Precedent expressly overruled",
+    "title": "Stamping an arbitration agreement and the referral court’s jurisdiction",
+    "provision": "Arbitration and Conciliation Act, sections 8 and 11 · Indian Stamp Act, section 35 · 2023 INSC 1066",
+    "summary": "The competing propositions concerned whether an unstamped underlying instrument made its arbitration agreement legally unenforceable at referral. Seven judges held that the stamp defect is curable and concerns evidentiary admissibility. The referral court examines prima facie existence. The arbitral tribunal deals with the stamping objection.",
+    "limits": "Paragraph 224 overruled N N Global 2 and SMS Tea Estates, and paragraphs 22 and 29 of Garware to the stated extent. Stamp duty obligations continue. This proposition concerns the referral stage.",
+    "timeline": [
+      [
+        "26 Sep 2023",
+        "A five-judge bench referred the correctness of the earlier majority ruling to seven judges."
+      ],
+      [
+        "13 Dec 2023",
+        "The seven-judge bench resolved the issue and specified the extent of overruling in paragraph 224."
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Supreme Court office report reproducing the referral order",
+        "url": "https://api.sci.gov.in/officereport/2022/40099/40099_2022_2023-10-11.pdf"
+      },
+      {
+        "title": "Seven-judge decision, paragraph 224",
+        "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf#page=129"
+      }
+    ],
+    "related": "./constitution.html#conflicts"
+  },
+  {
+    "id": "bnss-unknown-pendency",
+    "category": "review",
+    "kind": "Missing case fact",
+    "title": "Which procedure governs a proceeding straddling 1 July 2024?",
+    "provision": "Bharatiya Nagarik Suraksha Sanhita, section 531(2)(a)",
+    "summary": "A qualifying appeal, application, trial, inquiry or investigation pending immediately before commencement continues under the former Code. Where the description and filing date are missing, the specific saving cannot yet be applied to that matter.",
+    "limits": "Obtain the filing record and the order sheet identifying the same proceeding. New applications involving earlier events may raise additional issues. This entry tests only the express pending-proceeding limb.",
+    "timeline": [
+      [
+        "1 Jul 2024",
+        "The BNSS commenced subject to the exception in its commencement notification. Section 531 repealed the former Code and preserved specified pending matters."
+      ]
+    ],
+    "sources": [
+      {
+        "title": "BNSS section 531(2)(a)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=172"
+      },
+      {
+        "title": "Commencement notification S.O. 848(E)",
+        "url": "https://www.mha.gov.in/sites/default/files/BharatiyaNagarikSurakshaSanhita_24022024.pdf"
+      }
+    ],
+    "related": "./index.html#arguments"
+  },
+  {
+    "id": "age-is-not-policy-evidence",
+    "category": "review",
+    "kind": "Policy obsolescence requires evidence",
+    "title": "Does the age of the Indian Contract Act establish a need for reform?",
+    "provision": "Indian Contract Act, 1872 · policy assessment",
+    "summary": "The year establishes the Act’s age. A claim that one of its rules has outlived its purpose needs the precise rule, the purpose it serves, evidence of changed conditions and the treatment proposed. No such reform recommendation is established by this entry.",
+    "limits": "A Law Commission recommendation, committee report or explanatory memorandum could support a policy claim. A repeal, judicial invalidation or commencement requires its own authority. This example identifies a gap in a proposed inference.",
+    "timeline": [
+      [
+        "1872",
+        "The Legislative Department records the statute as Act 9 of 1872."
+      ],
+      [
+        "10 Dec 2026",
+        "Directory metadata reviewed. No policy conclusion is inferred from the enactment year."
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Legislative Department chronological directory, serial 46",
+        "url": "https://www.legislative.gov.in/static/uploads/2025/06/2a31f28fa8868c99c1f27cf7cb570547.pdf#page=1"
+      }
+    ]
+  }
+]

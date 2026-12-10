@@ -16,6 +16,7 @@ structure ChapterHeading where
   chapter : String
   gloss : String
   contents_leaf : Nat
+  text_leaf : Nat
   deriving Lean.FromJson
 
 structure AlphabeticalEntry where

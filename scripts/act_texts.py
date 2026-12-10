@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
@@ -30,13 +30,15 @@ ROOT = Path(__file__).resolve().parents[1]
 HANDLE = re.compile(r"(?:^|/)handle/(\d+/\d+)(?:/|$)")
 BITSTREAM = re.compile(r"(?:^|/)bitstream/(?:handle/)?(\d+/\d+)/.+\.pdf$", re.I)
 HOSTS = {"indiacode.nic.in", "www.indiacode.nic.in", "indiacode.gov.in", "www.indiacode.gov.in"}
+GAZETTE_HOSTS = {"egazette.gov.in", "www.egazette.gov.in", "www.mha.gov.in", "bprd.mha.gov.in",
+                 "www.cdtihyd.gov.in", "nsb.dgma.gov.in", "www.dgshipping.gov.in"}
 AGENT = "NyayLean/0.1 (public Act research; https://github.com/rajatyadav2505/NyayLean)"
 
 
 def validate_official_url(url):
     parts = urlsplit(url)
-    if parts.scheme != "https" or parts.hostname not in HOSTS or parts.username or parts.port not in (None, 443):
-        raise ValueError(f"unexpected India Code URL: {url}")
+    if parts.scheme != "https" or parts.hostname not in HOSTS | GAZETTE_HOSTS or parts.username or parts.port not in (None, 443):
+        raise ValueError(f"unexpected official Act URL: {url}")
     return url
 
 
@@ -117,12 +119,45 @@ def valid_copy(cache, receipt):
     return path.is_file() and path.stat().st_size == receipt.get("bytes") and file_hash(path) == digest
 
 
-def fetch_pdf(url, cache, fetch, refresh, expected=None):
+def title_words(text):
+    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def check_title_page(path, identity):
+    # Read just the opening pages. Require the Act title and the numbered,
+    # dated enactment together, so a passing mention far away cannot count.
+    result = subprocess.run(["pdftotext", "-f", "1", "-l", "12", "-enc", "UTF-8", str(path), "-"],
+                            check=True, capture_output=True, timeout=90)
+    words = title_words(result.stdout.decode("utf-8", errors="replace"))
+    title = title_words(identity["title"]).removeprefix("the ")
+    title = re.sub(r" (?:18|19|20)\d{2}$", "", title)
+    number, year = str(identity["act_number"]), str(identity["year"])
+    if not title or not number.isdigit() or not re.fullmatch(r"\d{4}", year):
+        raise ValueError("insufficient identity data for this official rendition")
+    signature = re.compile(r"\b(?:(?:act|central act)(?: no)?|no) "
+                           + re.escape(number) + " of " + year + r"\b")
+    matched = any(title in words[max(0, m.start()-500):m.end()+500] for m in signature.finditer(words))
+    if not matched:
+        raise ValueError(f"opening pages do not verify the title and Act {number} of {year}")
+    if identity.get("as_on"):
+        d = date.fromisoformat(identity["as_on"])
+        month = d.strftime("%B").lower()
+        stamp = rf"\bas on (?:the )?0?{d.day}(?:st|nd|rd|th)? {month} {d.year}\b"
+        if not re.search(stamp, words):
+            raise ValueError(f"opening pages do not confirm the reviewed consolidation date {d}")
+    return {"title": identity["title"], "act_number": number, "year": year,
+            **({"as_on": identity["as_on"]} if identity.get("as_on") else {}),
+            "method": "Poppler opening pages, title plus nearby Act number and year"}
+
+
+def fetch_pdf(url, cache, fetch, refresh, expected=None, identity=None, gazette=False):
     expected = expected or {}
     receipt_path = cache / "urls" / (key_for(url) + ".json")
     prior = read_json(receipt_path)
     if (not refresh and prior.get("url") == url and prior.get("source_metadata", {}) == expected
-            and valid_copy(cache, prior)):
+            and valid_copy(cache, prior)
+            and (prior.get("identity") is None or identity is not None and
+                 all(str(prior["identity"].get(k, "")) == str(v) for k, v in identity.items()))):
         return prior
     pdfs = cache / "pdf"
     pdfs.mkdir(parents=True, exist_ok=True)
@@ -149,16 +184,27 @@ def fetch_pdf(url, cache, fetch, refresh, expected=None):
             length = response.headers.get("Content-Length")
             if length is not None and out.tell() != int(length):
                 raise ValueError(f"truncated PDF: {url}")
+            differences = []
             if expected.get("bytes", out.tell()) != out.tell():
-                raise ValueError(f"DSpace size mismatch: {url}")
-            if source_digest and source_digest.hexdigest() != check["value"].lower():
-                raise ValueError(f"DSpace checksum mismatch: {url}")
+                differences.append(f"DSpace size mismatch: expected {expected['bytes']}, received {out.tell()}")
+            actual_checksum = source_digest.hexdigest() if source_digest else None
+            if source_digest and actual_checksum != check["value"].lower():
+                differences.append(f"DSpace checksum mismatch: expected {check['value']}, received {actual_checksum}")
+            if differences and not identity:
+                raise ValueError(f"{url}: {'; '.join(differences)}")
             receipt = {"source_metadata": expected, "url": url, "final_url": response.geturl(), "sha256": sha.hexdigest(),
-                       "bytes": out.tell(), "retrieved_at": timestamp()}
+                       "bytes": out.tell(), "retrieved_at": timestamp(),
+                       "verification": "publisher_checksum" if source_digest else "pdf_structure"}
         with pending.open("rb") as payload:
             payload.seek(max(0, receipt["bytes"] - 2048))
             if b"%%EOF" not in payload.read():
                 raise ValueError(f"missing PDF end marker: {url}")
+        if differences or gazette:
+            receipt["identity"] = check_title_page(pending, identity)
+            receipt["verification"] = "official_gazette_title_checked" if gazette else "official_rendition_title_checked"
+            if differences:
+                receipt["source_metadata_differences"] = differences
+                receipt["observed_source_checksum"] = actual_checksum
         os.replace(pending, pdfs / (receipt["sha256"] + ".pdf"))
         version = cache / "editions" / key_for(url) / (receipt["sha256"] + ".json")
         if not version.is_file():
@@ -207,7 +253,17 @@ def item_id(page):
 def discover(row, page, fetch):
     item = item_id(page)
     if item:
-        return dspace_attachments(item, fetch), "India Code item, ORIGINAL bundle and PDF bitstreams"
+        attachments = dspace_attachments(item, fetch)
+        edition = row.get("reviewed_edition")
+        if edition is None:
+            return attachments, "India Code item, ORIGINAL bundle and PDF bitstreams"
+        url = edition["pdf_url"]
+        if url not in attachments:
+            raise ValueError("reviewed edition is missing from the Act's ORIGINAL bundle")
+        metadata = attachments[url]
+        if metadata["bytes"] != edition["bytes"] or metadata["checksum"] != edition["checksum"]:
+            raise ValueError("the source metadata differs from the reviewed edition")
+        return {url: metadata}, "Reviewed PDF in the Act's ORIGINAL bundle"
     match = HANDLE.search(urlsplit(page).path)
     if not match:
         raise ValueError(f"no India Code Act handle or item UUID in {page}")
@@ -233,6 +289,7 @@ def collect(row, cache, fetch, refresh):
     # Earlier receipts can contain valid PDFs from an incomplete API page sequence.
     paginated = item_id(page) is not None
     if (not refresh and prior.get("source") == row and prior.get("attachments")
+            and not prior.get("allow_official_renditions")
             and (not paginated or prior.get("verified_pagination") is True)
             and all(valid_copy(cache, item) for item in prior["attachments"])):
         return "cached"

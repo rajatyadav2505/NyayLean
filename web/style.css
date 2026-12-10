@@ -909,7 +909,7 @@ footer {
 .maxim-application h3 { font-size: 22px; }
 .maxim-application p { line-height: 1.45; margin: 7px 0; }
 .maxim-application a { margin-right: 12px; }
-@media(max-width: 740px) {
+@media(max-width: 920px) {
   .masthead { display: flex; align-items: center; flex-wrap: nowrap; justify-content: space-between; position: relative; min-height: 55px; padding: 0 4px; }
   .masthead > nav { display: none; }
   .mobile-nav { display: block; }
@@ -931,3 +931,5 @@ footer {
 #joint-result h3 { font-size: 21px; }
 .joint-route h4 { font-size: 16px; margin: 12px 0 4px; }
 .joint-route summary { font-size: 17px; }
+
+.status-home-link { display:inline-block; margin-top:.8rem; font-weight:bold; }

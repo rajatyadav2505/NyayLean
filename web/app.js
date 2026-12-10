@@ -68,6 +68,9 @@ function renderFilters() {
   });
   $("filters").replaceChildren(...nodes);
 }
+function recordFindings(row) {
+  return row[0] !== "Archive" && Array.isArray(row[6]) ? row[6] : [];
+}
 function renderList() {
   const from = state.page * pageSize;
   const visible = state.filtered.slice(from, from + pageSize);
@@ -85,6 +88,12 @@ function renderList() {
     node.setAttribute("aria-pressed", String(index === state.selected));
     const body = element("span");
     body.append(element("span", row[1], "record-name"), element("span", row[0] + (row[2] ? " · " + row[2] : ""), "record-sub"));
+    const findings = recordFindings(row);
+    if (findings.length) {
+      const kinds = [...new Set(findings.map(([, kind]) => kind))];
+      const label = findings.length === 1 ? "1 finding" : findings.length + " findings";
+      body.append(element("span", label + " · " + kinds.join(" · "), "record-sub record-findings"));
+    }
     node.append(element("span", (from + n + 1) + ".", "record-number"), body, element("span", "→", "arrow"));
     item.append(node);
     return item;
@@ -148,12 +157,27 @@ function renderRecord() {
     detail.append(element("p", "No matching records. Try another term or source type.", "empty"));
     return;
   }
-  const [type, title, metadata, url, scope, model, individualPdf] = item.row;
+  const [type, title, metadata, url, scope, model, extra] = item.row;
   const head = element("div", undefined, "record-head");
   head.append(element("h2", title));
   if (url) head.append(link(type === "Archive" ? "Archive index ↗" : "Read source ↗", url, "link-button"));
   detail.append(head, element("p", type + (metadata ? " · " + metadata : ""), "record-lede"));
   if (scope) detail.append(element("p", scope, "scope"));
+  const findings = recordFindings(item.row);
+  if (findings.length) {
+    const section = element("section", undefined, "record-status");
+    section.append(element("h3", "Legal status findings"));
+    const list = element("ul");
+    findings.forEach(([id, kind, provision], index) => {
+      const label = provision ? kind + " · " + provision :
+        (findings.length > 1 ? kind + " · finding " + (index + 1) : kind);
+      const entry = element("li");
+      entry.append(link(label, "./status.html#entry/" + encodeURIComponent(id)));
+      list.append(entry);
+    });
+    section.append(list);
+    detail.append(section);
+  }
   if (model) {
     const host = element("div");
     const sourceLink = link("Read Lean source ↗", model, "code-source");
@@ -178,7 +202,7 @@ function renderRecord() {
     }).catch(() => {});
   }
   if (type === "Archive") {
-    if (individualPdf) detail.append(link("Open individual PDF ↗", individualPdf, "link-button"));
+    if (typeof extra === "string" && extra) detail.append(link("Open individual PDF ↗", extra, "link-button"));
     const credit = element("p", "Indian Supreme Court Judgments · Dattam Labs · ", "record-lede");
     credit.append(link("CC BY 4.0 ↗", "https://creativecommons.org/licenses/by/4.0/"));
     detail.append(credit);
@@ -275,6 +299,7 @@ function renderArguments() {
     field("Application", rule.kind);
     field("Evidence to identify", rule.evidence);
     field("Possible counterargument", rule.counter);
+    field("Prior use", link("Research this ground", "./prior-use.html?rule=" + encodeURIComponent(id)));
     card.append(info, renderMissingFacts(paths, topic));
     paths.forEach((path, n) => {
       const route = element("div", undefined, "path");
@@ -342,7 +367,11 @@ jsonFile("./records.json").then(catalogue => {
         "English PDF listed in the annual archive. The individual document supplies the case caption and court’s reasons.", "", pdf.href]);
     }
   }
-  state.records = records.map((row, index) => ({row, index, search: [row[0], row[1], row[2], row[4]].join(" ").toLocaleLowerCase()}));
+  state.records = records.map((row, index) => {
+    const terms = [row[0], row[1], row[2], row[4]];
+    for (const [, kind, provision] of recordFindings(row)) terms.push(kind, provision);
+    return {row, index, search: terms.join(" ").toLocaleLowerCase()};
+  });
   resetSearch();
 }).catch(() => {
   $("record-detail").replaceChildren(element("p", "The source catalogue could not be loaded. Refresh the page to try again.", "empty"));

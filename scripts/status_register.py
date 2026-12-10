@@ -1,0 +1,58 @@
+"""Join dated legal findings, adjudicated conflicts and source-register discrepancies."""
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from legal_conflicts import conflict_entries
+from legal_status import outdated_entries
+from issues import enrich
+
+
+ROOT = Path(__file__).resolve().parents[1]
+REVIEWED_ON = "2026-12-10"
+SCHEDULE = "https://www.indiacode.nic.in/bitstream/123456789/19719/1/A202337.pdf#page=3"
+DIRECTORY = "https://www.legislative.gov.in/static/uploads/2026/03/91680c7f82e4613a3ff0426aaab15d9b.pdf"
+
+
+def status_register(findings):
+    historical = outdated_entries()
+    by_id = {entry["id"]: entry for entry in historical}
+    grey = json.loads((ROOT / "data/status/grey_areas.json").read_text(encoding="utf-8"))
+    by_grey_id = {entry["id"]: entry for entry in grey}
+    privilege = by_grey_id["assembly-privilege-press-freedom"]
+    conflicts = conflict_entries(findings)
+    conflicts.append({
+        "id": "assembly-privilege-reference", "category": "conflict",
+        "kind": "Apparent tension identified by referring bench",
+        "title": "Legislative privilege and fundamental rights in reports of Assembly proceedings",
+        "provision": privilege["provision"],
+        "summary": "The 2004 referring bench identified an apparent tension between observations in M.S.M. Sharma and Special Reference No. 1 of 1964. It sought a larger bench’s answer on the interaction of legislative privilege and fundamental rights.",
+        "limits": privilege["limits"], "sources": privilege["sources"],
+        "related": "./status.html#entry/" + privilege["id"],
+    })
+    for serial in ("672", "733", "834"):
+        prior = by_id["repeal-" + serial]
+        conflicts.append({
+            "id": "citation-" + serial, "category": "conflict",
+            "kind": "Conflicting source citations", "title": prior["title"],
+            "provision": "Repealing and Amending Act, 2023, section 2 and First Schedule",
+            "summary": f"Directory row {serial} names Act 23 of 2023 as the repealer. The enacted First Schedule to Act 37 of 2023 lists this enactment.",
+            "limits": "The discrepancy concerns the identity of the repealing instrument. The enacted Schedule supplies the legal reference.",
+            "sources": [{"title": "Enacted First Schedule", "url": SCHEDULE},
+                        {"title": "Legislative Department repeal directory", "url": DIRECTORY}],
+            "related": "./status.html#entry/" + prior["id"],
+        })
+    entries = enrich(historical + grey + conflicts)
+    ids = set()
+    for row in entries:
+        if not all(isinstance(row.get(key), str) and row[key].strip()
+                   for key in ("id", "title", "kind", "provision", "summary", "limits")):
+            raise ValueError(f"Incomplete status finding: {row.get('id')}")
+        if row["id"] in ids or row["category"] not in {"outdated", "grey", "conflict", "review"}:
+            raise ValueError(f"Invalid status identity or category: {row['id']}")
+        ids.add(row["id"])
+        if not row.get("sources") or any(not s.get("title") or urlsplit(s["url"]).scheme != "https"
+                                         or not urlsplit(s["url"]).hostname for s in row["sources"]):
+            raise ValueError(f"Missing authority in {row['id']}")
+    return {"coverage": {"asOf": REVIEWED_ON, "repealDirectoryRows": 1724,
+                         "spentDirectoryRows": 14}, "entries": entries}

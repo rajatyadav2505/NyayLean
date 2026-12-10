@@ -18,7 +18,7 @@ class CoverageTests(unittest.TestCase):
         root_patch = patch.object(catalogue, "ROOT", self.root)
         root_patch.start()
         self.addCleanup(root_patch.stop)
-        row = dict(id="1", title="Example", date="2020-09-01", url="https://example.org/1")
+        row = dict(id="1", title="Example", date="2020-09-01", jurisdiction="Haryana", url="https://example.org/1")
         (self.root / "rows.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
 
     def count(self, name, coverage):
@@ -28,6 +28,11 @@ class CoverageTests(unittest.TestCase):
 
     def test_partial_capture_uses_acquired_record_count(self):
         self.assertEqual(self.count("india-code-central-acts", {"central_records": 1, "source_count": 848}), 1)
+
+    def test_state_capture_reads_both_manifest_versions(self):
+        for key in ("state_ut_records", "state_ut_act_records"):
+            with self.subTest(key=key):
+                self.assertEqual(self.count("india-code-state-acts", {key: 1}), 1)
 
     def test_rejects_wrong_total_with_valid_record(self):
         with self.assertRaisesRegex(ValueError, "read 1 rows, coverage reports 2"):

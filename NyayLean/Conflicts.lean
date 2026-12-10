@@ -26,7 +26,7 @@ inductive Subject where
 inductive Setting where
   | ordinary | reasonableDefamationLaw | unreasonableDefamationLaw
   | writtenRegisteredFamilyPromise | writtenUnregisteredFamilyPromise
-  deriving BEq, DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 structure Norm where
   issue : Issue

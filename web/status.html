@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="Find Indian provisions affected by repeal, judicial decisions and competing interpretations in the NyayLean register.">
+  <title>Legal status · NyayLean</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./status.css">
+  <script src="./status.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html#explorer" aria-label="NyayLean home"><span aria-hidden="true">§</span> NyayLean</a>
+    <nav aria-label="Main navigation">
+      <a id="nav-explorer" href="./index.html#explorer">Explorer</a>
+      <a id="nav-status" href="./status.html" aria-current="page">Legal status</a>
+      <a id="nav-arguments" href="./index.html#arguments">Arguments</a>
+      <a id="nav-constitution" href="./constitution.html">Constitution &amp; conflicts</a>
+      <a id="nav-maxims" href="./maxims.html">Maxims</a>
+      <a id="nav-international" href="./index.html#international">International</a>
+    </nav>
+    <details class="mobile-nav"><summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="./index.html#explorer" data-view="explorer">Explorer</a>
+        <a href="./status.html" aria-current="page">Legal status</a>
+        <a href="./index.html#arguments" data-view="arguments">Arguments</a>
+        <a href="./constitution.html">Constitution &amp; conflicts</a>
+        <a href="./maxims.html">Maxims</a>
+        <a href="./index.html#international" data-view="international">International</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-title">
+      <h1>Legal status<span>.</span></h1>
+      <p>Check which provisions have changed, where interpretation remains open, and how competing authorities have been treated.</p>
+    </header>
+    <p id="status-coverage" class="status-coverage">This register covers selected sources. A provision absent from it still needs review.</p>
+    <div id="status-categories" class="status-categories" role="group" aria-label="Filter by legal status">
+      <a href="#all" data-category="all">All findings</a>
+      <a href="#outdated" data-category="outdated">Outdated law</a>
+      <a href="#grey" data-category="grey">Grey areas</a>
+      <a href="#conflict" data-category="conflict">Conflicts</a>
+    </div>
+    <p id="status-description"></p>
+    <div class="status-controls">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true"></span>
+        <label for="status-search" class="sr">Search status findings</label>
+        <input type="search" id="status-search" placeholder="Search an Act, provision, case or authority…" autocomplete="off">
+      </div>
+      <label for="status-kind">Finding type
+        <select id="status-kind"><option value="">All types</option></select>
+      </label>
+    </div>
+    <p class="list-meta" id="status-count" role="status" tabindex="-1">Loading status findings…</p>
+    <section id="status-list" aria-label="Status findings"></section>
+    <div class="status-pages" id="status-pages" aria-label="Result pages"></div>
+    <noscript><p>Enable JavaScript to filter and read the status register.</p></noscript>
+  </main>
+  <footer><a href="https://github.com/rajatyadav2505/NyayLean">NyayLean on GitHub ↗</a><span>Indian law · Lean 4</span></footer>
+</body>
+</html>

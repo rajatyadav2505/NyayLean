@@ -52,6 +52,18 @@ class DirectoryTests(unittest.TestCase):
                 ic.collect(output, "central", size=1, fetch=self.fetch)
             self.assertFalse(output.exists())
 
+    def test_sample_keeps_source_denominator(self):
+        def search(url):
+            params = parse_qs(urlsplit(url).query)
+            self.assertEqual(params["sort"], ["dc.date.issued,DESC"])
+            self.assertEqual(params["scope"], [self.collection])
+            row = dict(uuid=self.ids[0], name="Act", handle="10/4", metadata={})
+            return {"_embedded": {"searchResult": {"page": {"totalElements": 900},
+                    "_embedded": {"objects": [{"_embedded": {"indexableObject": row}}]}}}}
+        rows, total = ic.sample_rows(self.collection, "Example State", 1, search)
+        self.assertEqual(total, 900)
+        self.assertEqual(rows[0]["jurisdiction"], "Example State")
+
 
 if __name__ == "__main__":
     unittest.main()

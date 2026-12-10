@@ -1,0 +1,43 @@
+{
+  "retrieval_date": "2026-12-10",
+  "sources": {
+    "landmark_index": "https://www.sci.gov.in/landmark-judgment-summaries/",
+    "latest_panels": "https://www.sci.gov.in/"
+  },
+  "counts": {
+    "landmark": 126,
+    "judgment": 25,
+    "order": 25
+  },
+  "landmark_year_counts": {
+    "2017": 2,
+    "2018": 7,
+    "2019": 3,
+    "2020": 1,
+    "2021": 2,
+    "2022": 7,
+    "2023": 28,
+    "2024": 42,
+    "2025": 28,
+    "2026": 6
+  },
+  "landmark_empty_years": {
+    "first": 1950,
+    "last": 2016
+  },
+  "landmark_scope": "Each judgment_year value from 1950 through 2026 was checked. Every consecutively numbered row in the year-filtered landmark tables was collected.",
+  "latest_scope": "The complete 25-entry judgment panel and 25-entry order panel on the official homepage at the snapshot time. The most recent judgment and order decision dates were 9 December. The order panel included uploads of 10 December.",
+  "document_scope": "Index entries and document links carry no proof of any legal holding. Direct PDF links identify official originals when independently verified. See downloads.jsonl from a download run for actual byte delivery.",
+  "landmark_original_documents": {
+    "identified_official_pdf_links": 126,
+    "api_sci_gov_in_files": 56,
+    "sci_gov_in_direct_pdf_endpoint": 70,
+    "unique_neutral_citations": 126,
+    "verification": "2024 and 2025 PDF neutral citations matched the index. The other PDF identities were checked by case and date; older originals predate the neutral citation scheme."
+  },
+  "recent_original_documents": {
+    "judgment": 25,
+    "order": 25,
+    "verification": "For every entry the official PDF text was checked against the listed parties or matter. SCI classifies the items into homepage panels."
+  }
+}

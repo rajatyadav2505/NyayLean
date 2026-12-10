@@ -1,6 +1,10 @@
+import NyayLean.Statutes
 import NyayLean.Judgments
+import NyayLean.Catalogue
+import NyayLean.Arguments
 import NyayLean.ArgumentLinks
 import NyayLean.Constitution
 import NyayLean.Maxims
 import NyayLean.Combinations
 import NyayLean.Conflicts
+import NyayLean.Issues

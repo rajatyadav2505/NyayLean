@@ -49,18 +49,30 @@ def initial_records():
     return [[*r[:5],model(r[5],r[6])] for r in rows]
 
 
-def register(preview=False):
+def register(preview=False, status_entries=()):
+    flags = {entry["id"]: [entry["kind"], entry["provision"]] for entry in status_entries}
+    def mark(row, *identifiers):
+        matches = [[key, *flags[key]] for key in identifiers if key in flags]
+        if matches:
+            row.append(matches)
+        return row
+
     rows = initial_records()
+    for row in rows:
+        if row[1] == "Association for Democratic Reforms v Union of India":
+            mark(row, "adr-information", "adr-equality")
     for r in read_table("data/statute_examples_repeals.tsv","\t"):
         detail = f"Directory no. {r['serial']} · {r['year']} {r['act_number']}"
         reason = "Directory identifies the repealing instrument as " + r["repealed_by"] + ". Consult commencement and savings."
         if r["serial"] in ("672","733","834"):
             reason += " The enacted First Schedule identifies Act 37 of 2023; the directory's citation disagrees."
-        rows.append(["Repeal",r["act_title"],detail,"https://www.legislative.gov.in/static/uploads/2026/03/91680c7f82e4613a3ff0426aaab15d9b.pdf",reason,""])
+        row = ["Repeal", r["act_title"], detail, "https://www.legislative.gov.in/static/uploads/2026/03/91680c7f82e4613a3ff0426aaab15d9b.pdf", reason, ""]
+        rows.append(mark(row, "repeal-" + r["serial"], "citation-" + r["serial"]))
     if not preview:
         from catalogue import INVENTORIES, normalize
         types = {
-            "centralAct": "Act", "centralAssent": "Act", "centralDirectoryEntry": "Act",
+            "centralAct": "Act", "stateOrUTAct": "Act", "centralAssent": "Act",
+            "centralDirectoryEntry": "Act",
             "recentOrderListing": "Order", "recentJudgmentListing": "Judgment",
             "landmarkListing": "Judgment",
         }
@@ -70,14 +82,17 @@ def register(preview=False):
             for rec in normalize(inventory):
                 meta = rec["metadata"]
                 date = (meta.get("date") or meta.get("enactment_date_as_catalogued") or
-                        meta.get("enactment_date") or meta.get("assent_date") or meta.get("year"))
-                details = [inventory.name.replace("-", " "), date, meta.get("case_number")]
+                        meta.get("enactment_date") or meta.get("assent_date") or meta.get("act_year") or meta.get("year"))
+                details = [inventory.name.replace("-", " "), meta.get("jurisdiction"), date, meta.get("case_number")]
                 annotation = meta.get("directory_annotation", "unassessed")
                 if annotation != "unassessed":
                     details.append(annotation.replace("_", " "))
                 detail = " · ".join(str(value) for value in details if value)
                 scope = inventory.scope + " This entry supplies a source locator. Its holdings or provisions require separate formalization."
-                rows.append([types[inventory.kind], rec["title"], detail, rec["url"], scope, ""])
+                row = [types[inventory.kind], rec["title"], detail, meta.get("direct_pdf_url") or rec["url"], scope, ""]
+                if inventory.kind == "centralDirectoryEntry":
+                    mark(row, "directory-" + rec["id"])
+                rows.append(row)
     partitions = {r["year"]: r["english_index_url"] for r in read_table("data/vanga/years.csv")}
     groups = {}
     for record in read_table("data/vanga/english_members.csv"):
@@ -87,18 +102,33 @@ def register(preview=False):
     return {"records": rows, "archives": archives}
 
 
-def build(dest,preview=False):
+def build(dest,preview=False,references=None):
+    from status_register import status_register
     dest.mkdir(parents=True,exist_ok=True)
     for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims"):
         if (ROOT/name).exists():
             shutil.copytree(ROOT/name,dest/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns("records.json"))
+    findings = []
     if not preview:
         for script, output in (("export_conflicts.lean","conflicts.json"), ("export_pairs.lean","conflict-pairs.json")):
             result = subprocess.run(["lake","env","lean","--run","scripts/"+script],cwd=ROOT,check=True,capture_output=True,text=True)
             data = json.loads(result.stdout)
             (dest/"web"/output).write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
-    (dest/"web/constitution.json").write_text(json.dumps(build_constitution(), ensure_ascii=False, separators=(",",":")))
-    (dest/"web/records.json").write_text(json.dumps(register(preview),ensure_ascii=False,separators=(",",":")))
+            if output == "conflicts.json":
+                findings = data
+    constitution = build_constitution()
+    if references:
+        extracted = json.loads(references.read_text())
+        if extracted["edition"]["sha256"] != COI["sha256"]:
+            raise ValueError("Cross-references belong to a different constitutional edition")
+        constitution["edges"].extend(extracted["edges"])
+        constitution["extraction"] = extracted["coverage"]
+        for row in constitution["articles"]:
+            row["text_page"] = extracted["coverage"]["matched_articles"].get(row["article"])
+    (dest/"web/constitution.json").write_text(json.dumps(constitution, ensure_ascii=False, separators=(",",":")))
+    status = status_register(findings)
+    (dest/"web/status.json").write_text(json.dumps(status, ensure_ascii=False, separators=(",",":")))
+    (dest/"web/records.json").write_text(json.dumps(register(preview, status["entries"]),ensure_ascii=False,separators=(",",":")))
     (dest/"index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=web/"><title>NyayLean</title><a href="web/">Open NyayLean</a></html>\n')
     (dest/".nojekyll").touch()
 
@@ -107,5 +137,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dest", type=Path,default=ROOT/"dist")
     parser.add_argument("--preview",action="store_true",help="preview during acquisition; skips SCI and India Code discovery rows")
+    parser.add_argument("--references", type=Path, help="Literal references extracted from the pinned Constitution edition")
     args=parser.parse_args()
-    build(args.dest,args.preview)
+    build(args.dest,args.preview,args.references)

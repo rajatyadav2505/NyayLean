@@ -1,0 +1,44 @@
+[
+  {
+    "id": "wildlife-appendix-i-import-review",
+    "category": "grey",
+    "kind": "Larger-bench reference",
+    "title": "Does a foreign export permit foreclose review of India's Appendix I import checks?",
+    "provision": "Wild Life (Protection) Act, 1972, section 49J(2)",
+    "summary": "In Karanartham Viramah Foundation v. Union of India, the Supreme Court asked whether paragraph 7 of its 15 September 2025 order prevents examination of India's statutory checks once a valid foreign export permit or re-export certificate is produced. These checks concern the proposed commercial use, the species' survival and the recipient's ability to care for a living specimen.",
+    "limits": "The 3 December 2026 order preserved the findings on transactions already examined by the Special Investigation Team. On 9 December a three-judge bench concluded arguments and reserved judgment or orders. It allowed written submissions through the evening of 10 December. The 9 December order gives no answer on the merits.",
+    "sources": [
+      {
+        "title": "Karanartham Viramah Foundation, 3 December 2026 order, paragraphs 7–9",
+        "url": "https://api.sci.gov.in/supremecourt/2026/32519/32519_2026_10_301_76890_Order_03-Dec-2026.pdf#page=7"
+      },
+      {
+        "title": "Gazette of India, conditions in section 49J(2), page 9",
+        "url": "https://ntca.gov.in/wp-content/uploads/2025/08/The-Wild-Life-Protection-Amendment-Act-2022_compressed.pdf#page=9"
+      },
+      {
+        "title": "Karanartham Viramah Foundation, three-judge order of 9 December 2026, paragraphs 3–5",
+        "url": "https://www.sci.gov.in/sci-get-pdf/?diary_no=325192026&from=latest_judgements_order&order_date=2026-12-09&type=o"
+      }
+    ]
+  },
+  {
+    "id": "assembly-privilege-press-freedom",
+    "category": "grey",
+    "kind": "Question left open on disposal",
+    "title": "How does legislative privilege interact with press freedom when an Assembly punishes reporting?",
+    "provision": "Constitution of India, Articles 194(3), 19(1)(a) and 21",
+    "summary": "In N. Ravi v. Speaker, Legislative Assembly, Chennai, journalists challenged an Assembly resolution imposing imprisonment for reports and commentary on its proceedings. A five-judge bench identified apparent tension between observations in M.S.M. Sharma and Special Reference No. 1 of 1964. It referred the constitutional question to seven judges in December 2004.",
+    "limits": "The Assembly had withdrawn its resolution. On 6 October 2026 the seven-judge bench disposed of the petitions as infructuous and expressly reserved the questions for a future case. This case is closed. Its order supplies no new rule giving either legislative privilege or press freedom priority.",
+    "sources": [
+      {
+        "title": "N. Ravi, seven-judge order of 6 October 2026, paragraphs 5–7 and 9–12",
+        "url": "https://api.sci.gov.in/supremecourt/2003/23338/23338_2003_1_701_75077_Order_06-Oct-2026.pdf#page=2"
+      },
+      {
+        "title": "N. Ravi, five-judge referral order of 8 December 2004",
+        "url": "https://api.sci.gov.in/jonew/bosir/orderpdf/211156.pdf"
+      }
+    ]
+  }
+]

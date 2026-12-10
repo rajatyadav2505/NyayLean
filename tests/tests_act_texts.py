@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from email.message import Message
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import act_texts
@@ -127,6 +128,36 @@ class ActTextsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, "does not match"):
             act_texts.collect({**ROW, "pdf_url": PDF.replace("/123/1", "/999/1")},
                               Path(tmp), None, False)
+
+    def test_only_the_reviewed_dspace_edition_satisfies_a_selection(self):
+        item = "1160b94f-e0b1-43a8-bdef-09578ac7b54d"
+        url = "https://indiacode.gov.in/server/api/core/bitstreams/1de388a0-2d01-4bd4-bb84-0de40714f5dc/content"
+        pdf = b"%PDF-1.5\nreviewed English edition\n%%EOF"
+        metadata = {"bytes": len(pdf), "checksum": {"checkSumAlgorithm": "MD5", "value": hashlib.md5(pdf).hexdigest()}}
+        row = {"id": item, "url": f"https://indiacode.gov.in/items/{item}",
+               "reviewed_edition": {"pdf_url": url, **metadata}}
+        editions = {url: {**metadata, "filename": "english.pdf"}, HINDI: {"filename": "hindi.pdf"}}
+        calls = []
+
+        def fetch(request):
+            calls.append(request)
+            return Response(pdf, request)
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(act_texts, "dspace_attachments", return_value=editions):
+            dest = Path(tmp)
+            self.assertEqual(act_texts.collect(row, dest, fetch, False), "downloaded")
+            self.assertEqual(calls, [url])
+            record_path = next((dest / "records").glob("*.json"))
+            verified = record_path.read_bytes()
+            self.assertEqual([a["url"] for a in json.loads(verified)["attachments"]], [url])
+            editions[url]["checksum"] = {"checkSumAlgorithm": "MD5", "value": "0" * 32}
+            with self.assertRaisesRegex(ValueError, "differs from the reviewed edition"):
+                act_texts.collect(row, dest, fetch, True)
+            del editions[url]
+            with self.assertRaisesRegex(ValueError, "missing from the Act"):
+                act_texts.collect(row, dest, fetch, True)
+            self.assertEqual(calls, [url])
+            self.assertEqual(record_path.read_bytes(), verified)
 
 
 if __name__ == "__main__":

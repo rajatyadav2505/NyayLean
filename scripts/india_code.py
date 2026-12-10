@@ -121,7 +121,18 @@ def act_rows(cid, jurisdiction_name, size, fetch, checkpoint):
     return rows, observed
 
 
-def collect(destination, scope, size=50, fetch=get_json, checkpoint=None):
+def sample_rows(cid, jurisdiction_name, limit, fetch):
+    params = urlencode(dict(scope=cid, sort="dc.date.issued,DESC", size=limit, page=0))
+    result = fetch(API + "/discover/search/objects?" + params)["_embedded"]["searchResult"]
+    total = result["page"]["totalElements"]
+    items = result.get("_embedded", {}).get("objects", [])
+    rows = [record(item["_embedded"]["indexableObject"], jurisdiction_name) for item in items]
+    if len(rows) != min(limit, total) or len({r["id"] for r in rows}) != len(rows):
+        raise ValueError(f"{jurisdiction_name}: unexpected sample cardinality")
+    return rows, total
+
+
+def collect(destination, scope, size=50, fetch=get_json, checkpoint=None, state_sample_size=0):
     if destination.exists():
         raise FileExistsError(f"choose a new snapshot directory: {destination}")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -142,21 +153,27 @@ def collect(destination, scope, size=50, fetch=get_json, checkpoint=None):
             if len(matches) != 1:
                 raise ValueError(f"{j['title']}: expected one Acts collection, received {len(matches)}")
             cid = str(UUID(matches[0]["uuid"]))
-            rows, observed = act_rows(cid, "central" if central else j["title"], size, fetch, checkpoint)
+            if not central and state_sample_size:
+                rows, total = sample_rows(cid, j["title"], state_sample_size, fetch)
+                observed = datetime.now(timezone.utc).isoformat()
+            else:
+                rows, observed = act_rows(cid, "central" if central else j["title"], size, fetch, checkpoint)
+                total = len(rows)
             if central:
                 write_rows(stage / "central_acts.jsonl", rows)
             else:
                 state_rows.extend(rows)
             counts.append(dict(id=cid, title=j["title"], community_id=j["id"],
                                url=f"{BASE}/collections/{cid}", source_url=BROWSE + "?" +
-                               urlencode(dict(scope=cid, size=1)), reported_records=len(rows), observed_utc=observed))
+                               urlencode(dict(scope=cid, size=1)), reported_records=total, observed_utc=observed))
         if scope == "all":
             write_rows(stage / "state_acts.jsonl", state_rows)
         write_rows(stage / "collections.jsonl", counts)
         report = dict(source=BASE, scope=scope, collected_utc=datetime.now(timezone.utc).isoformat(),
                       jurisdictions=len(jurisdictions), enumerated_collections=len(counts),
                       central_records=next(c["reported_records"] for c in counts if c["title"].upper() == "CENTRAL"),
-                      state_ut_records=len(state_rows), legal_status="unassessed",
+                      state_ut_reported_membership=sum(c["reported_records"] for c in counts if c["title"].upper() != "CENTRAL"),
+                      state_ut_act_records=len(state_rows), state_sample_size=state_sample_size, legal_status="unassessed",
                       limitation="An Act collection record identifies a portal item. It supplies no proof of commencement, continuing force, latest consolidation, or national completeness.")
         (stage / "coverage.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         os.rename(stage, destination)
@@ -171,8 +188,10 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True, help="new directory for this acquisition")
     parser.add_argument("--checkpoint", type=Path, help="reuse completed collections from an interrupted capture; each keeps its observation date")
     parser.add_argument("--page-size", type=int, choices=range(1, 101), metavar="1..100", default=50)
+    parser.add_argument("--state-sample-size", type=int, choices=range(0, 101), metavar="0..100", default=0,
+                        help="take this many items per State/UT by descending portal issue date; zero retrieves all")
     args = parser.parse_args()
     try:
-        collect(args.output, args.scope, args.page_size, checkpoint=args.checkpoint)
+        collect(args.output, args.scope, args.page_size, checkpoint=args.checkpoint, state_sample_size=args.state_sample_size)
     except (OSError, ValueError, KeyError) as err:
         sys.exit(str(err))

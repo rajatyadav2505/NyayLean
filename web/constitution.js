@@ -46,7 +46,19 @@ function needle(s){return s.trim().toLowerCase().replace(/\barticle\s+/g,"art ")
 function edges() {
   const q=needle(get("edge-filter").value);
   const found=book.edges.filter(e=>needle([e.source,e.target,e.kind,e.note].join(" ")).includes(q));
-  get("edge-list").replaceChildren(...(found.length?found.map(edgeCard):[elem("p","No indexed reference matches this query.")]));
+  const list = get("edge-list");
+  list.replaceChildren(elem("p",found.length+" indexed references","list-meta"));
+  let shown=0;
+  function appendPage(){
+    const next=found.slice(shown,shown+30);
+    for(const edge of next)list.append(edgeCard(edge));
+    shown+=next.length;
+    if(shown<found.length){
+      const button=elem("button","Show more references","article-choice");
+      button.onclick=()=>{button.remove();appendPage();};list.append(button);
+    }
+  }
+  appendPage();
 }
 function matchingArticles() {
   const q=needle(get("article-search").value).replace(/^art\s+/,"");
@@ -83,6 +95,7 @@ function articles(requested) {
   if (!selected){detail.append(elem("p",requested ? "This article is not listed in the edition. Search by article or subject." : "No matching article."));return;}
   detail.append(elem("small","PART "+selected.part+" · "+selected.index_status),elem("h3","Article "+article),elem("p",selected.heading),
     ref("Open the printed contents entry ↗",book.edition.url+"#page="+selected.contents_pdf_page));
+  if (selected.text_page) detail.append(elem("p"),ref("Read the article in the official text ↗",book.edition.url+"#page="+selected.text_page));
   const matches=book.edges.filter(e=>e.source==="Art "+article||e.target==="Art "+article);
   if (matches.length){detail.append(elem("h4","Related authorities"),...matches.map(edgeCard));}
 }

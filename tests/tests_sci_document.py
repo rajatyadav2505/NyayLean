@@ -70,6 +70,43 @@ class SciDocumentResolution(unittest.TestCase):
             sci.document_pdf({"id": "one", "url": self.viewer, "direct_pdf_url": endpoint}, {}, {}, None)
         self.assertEqual(hits, [endpoint, self.viewer])
 
+    def test_reportable_order_and_proceedings_have_independent_official_urls(self):
+        judgment_id = "sci-judgment-604872026-2026-12-02"
+        order_id = judgment_id.replace("judgment", "order")
+        sources = json.loads((sci.DATA / "latest_judgment_api_fallbacks.json").read_text())
+        def listed(filename, identifier):
+            return next(row for row in map(json.loads, (sci.DATA / filename).read_text().splitlines())
+                        if row["id"] == identifier)
+        judgment = listed("latest_judgments.jsonl", judgment_id)
+        order = listed("latest_orders.jsonl", order_id)
+        corrected = sources[judgment_id]
+        self.assertNotIn(order_id, sources)
+        self.assertTrue(sci.matching_embedded_document(corrected, judgment["url"]))
+        for wrong in (order["direct_pdf_url"], corrected.replace("604872026", "12342026"),
+                      corrected.replace("2026-12-02", "2026-12-03")):
+            self.assertFalse(sci.matching_embedded_document(wrong, judgment["url"]))
+        refs = {corrected: corrected.replace("/sci-get-pdf/", "/view-pdf/"),
+                order["direct_pdf_url"]: order["url"]}
+        def serve(url, limit, *, referer):
+            self.assertEqual(referer, refs[url])
+            return url, b"%PDF-1.7\n" + url.encode() + b"\n%%EOF"
+        with patch.object(sci, "read_url", side_effect=serve) as fetch:
+            self.assertEqual(sci.document_pdf(judgment, sources, {}, None)[1], corrected)
+            self.assertEqual(sci.document_pdf(order, {order_id: corrected}, {}, None)[1],
+                             order["direct_pdf_url"])
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_same_case_proceedings_are_rejected_on_redirect_and_in_viewer(self):
+        endpoint = sci.embedded_pdf_url(self.viewer)
+        wrong = endpoint.replace("type=j", "type=o")
+        def serve(url, limit, **kwargs):
+            if url == endpoint:
+                return wrong, b"%PDF-1.7\n%%EOF"
+            self.assertEqual(url, self.viewer)
+            return url, f'<iframe src="{wrong}"></iframe>'.encode()
+        with patch.object(sci, "read_url", side_effect=serve), self.assertRaises(ValueError):
+            sci.static_pdf(self.viewer, self.viewer)
+
     def test_a_failed_viewer_link_does_not_hide_a_second_official_pdf(self):
         endpoint = sci.embedded_pdf_url(self.viewer)
         first = sci.HOME + "missing.pdf"

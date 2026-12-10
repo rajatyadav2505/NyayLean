@@ -348,21 +348,39 @@ def embedded_pdf_url(viewer):
     return None
 
 
+def matching_embedded_document(url, viewer):
+    """A signed judgment and a record of proceedings may share the diary and date."""
+    endpoint = embedded_pdf_url(viewer)
+    target = urlsplit(url)
+    if not endpoint or target.path != "/sci-get-pdf/":
+        return True
+    expected = urlsplit(endpoint)
+    return (target.scheme, target.netloc, parse_qs(target.query, keep_blank_values=True)) == (
+        expected.scheme, expected.netloc, parse_qs(expected.query, keep_blank_values=True))
+
+
 def static_pdf(url, viewer):
     endpoint = embedded_pdf_url(viewer)
     attempted = set()
     failures = []
+    if not matching_embedded_document(url, viewer):
+        raise ValueError("Embedded endpoint identifies a different court document")
     if url == viewer and endpoint:
         attempted.add(endpoint)
         try:
             resolved, data = read_url(endpoint, MAX_PDF, referer=viewer)
-            if pdf_bytes(data):
+            if pdf_bytes(data) and matching_embedded_document(resolved, viewer):
                 return resolved, data
             failures.append("Embedded endpoint returned a non-PDF response")
         except (OSError, ValueError) as error:
             failures.append(f"Embedded endpoint: {error}")
-    resolved, data = read_url(url, MAX_PDF)
-    if pdf_bytes(data):
+    if endpoint and urlsplit(url).path == "/sci-get-pdf/":
+        # Preserve the query order used by SCI's published embedded document.
+        referer = urlsplit(url)._replace(path="/view-pdf/").geturl()
+        resolved, data = read_url(url, MAX_PDF, referer=referer)
+    else:
+        resolved, data = read_url(url, MAX_PDF)
+    if pdf_bytes(data) and matching_embedded_document(resolved, viewer):
         return resolved, data
     if url != viewer:
         raise ValueError("Expected PDF at original-document URL")
@@ -371,12 +389,13 @@ def static_pdf(url, viewer):
         r"(view|download|open)\s+(the\s+)?(judg[e]?ment|pdf|order)", a["label"], re.I)]
     for value in links:
         target = urljoin(resolved, value)
-        if not value or not sci_url(target) or target == resolved or target in attempted:
+        if (not value or not sci_url(target) or target == resolved or target in attempted
+                or not matching_embedded_document(target, viewer)):
             continue
         attempted.add(target)
         try:
             final, body = read_url(target, MAX_PDF)
-            if pdf_bytes(body):
+            if pdf_bytes(body) and matching_embedded_document(final, viewer):
                 return final, body
         except (OSError, ValueError) as error:
             failures.append(f"Linked document: {error}")
@@ -388,8 +407,9 @@ def browser_pdf(viewer, browser):
     page = browser.new_page()
     hits = {}
     def observe(response):
-        if sci_url(response.url) and (".pdf" in response.url.lower()
-                or "application/pdf" in response.headers.get("content-type", "")):
+        if not sci_url(response.url) or not matching_embedded_document(response.url, viewer):
+            return
+        if ".pdf" in response.url.lower() or "application/pdf" in response.headers.get("content-type", ""):
             try:
                 size = int(response.headers.get("content-length", "0"))
                 if size > MAX_PDF:
@@ -444,14 +464,45 @@ def document_pdf(row, overrides, year_indexes, browser):
     return viewer, final, data
 
 
-def download(source, out, overrides, browser=None, collection="landmark"):
+def cached_receipt(row, receipt, out):
+    if (not receipt or receipt.get("status") != "downloaded" or
+            receipt.get("viewer_url") != row["url"] or not sci_url(receipt.get("url", ""))):
+        return None
+    digest = receipt.get("sha256", "")
+    if not re.fullmatch(r"[0-9a-f]{64}", digest) or receipt.get("file") != digest + ".pdf":
+        return None
+    path = out / receipt["file"]
+    try:
+        if path.stat().st_size != receipt.get("bytes") or path.stat().st_size > MAX_PDF:
+            return None
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if (pdf_bytes(data) and hashlib.sha256(data).hexdigest() == digest
+            and receipt.get("pdf_header_offset") == data.find(b"%PDF-", 0, 1030)):
+        return {**receipt, "reused_verified_bytes": True}
+    return None
+
+
+def download(source, out, overrides, browser=None, collection="landmark", resume=False):
     out.mkdir(parents=True, exist_ok=True)
     kinds = list(NAMES) if collection == "all" else [collection]
     rows = [json.loads(line) for kind in kinds
             for line in (source / (NAMES[kind] + ".jsonl")).read_text().splitlines()]
     failures = 0
     year_indexes = {}
+    old = {}
+    previous = out / "downloads.jsonl"
+    if resume and previous.exists():
+        for line in previous.read_text().splitlines():
+            receipt = json.loads(line)
+            if receipt["id"] in old:
+                raise ValueError("Duplicate previous receipt ID")
+            old[receipt["id"]] = receipt
     def retrieve(row):
+        cached = cached_receipt(row, old.get(row["id"]), out)
+        if cached:
+            return cached
         outcome = {"id": row["id"], "viewer_url": row["url"]}
         try:
             viewer, url, data = document_pdf(row, overrides, year_indexes, browser)
@@ -497,6 +548,7 @@ def main():
     docs.add_argument("--collection", choices=[*NAMES, "all"], default="landmark")
     docs.add_argument("--overrides", type=Path, help="use this explicit document resolver map")
     docs.add_argument("--browser", action="store_true")
+    docs.add_argument("--resume", action="store_true", help="rehash saved PDFs and retry unresolved or invalid entries")
     opts = cli.parse_args()
     if opts.action == "index":
         index(opts.out)
@@ -512,11 +564,11 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             try:
-                failed = download(opts.source, opts.out, overrides, browser, opts.collection)
+                failed = download(opts.source, opts.out, overrides, browser, opts.collection, opts.resume)
             finally:
                 browser.close()
     else:
-        failed = download(opts.source, opts.out, overrides, collection=opts.collection)
+        failed = download(opts.source, opts.out, overrides, collection=opts.collection, resume=opts.resume)
     print(f"{failed} unresolved document(s); results in {opts.out / 'downloads.jsonl'}")
     return int(bool(failed))
 

@@ -97,11 +97,28 @@ jobs:
   sci-documents:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
+      - name: Restore and verify the earlier PDF archive for the identical source index
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=2f7357be98352e33458ca34bd8916e4e55f8b359
+          for name in landmarks latest_judgments latest_orders; do
+            file="data/sci/$name.jsonl"
+            test "$(git hash-object "$file")" = "$(gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$revision" --jq .sha)" || exit 0
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16386226397/zip" > "$RUNNER_TEMP/earlier-pdfs.zip"
+          echo "0787ab3aef432243a3040268f3da00c596a5595bd69056d3c5eba64ac5839bb1  $RUNNER_TEMP/earlier-pdfs.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/earlier-pdfs.zip" -d "$RUNNER_TEMP/verified-archive"
+          mv "$RUNNER_TEMP/verified-archive" documents
       - name: Download every official original in the committed snapshot
         timeout-minutes: 80
-        run: python3 scripts/sci.py download --source data/sci --collection all --out documents
+        run: python3 scripts/sci.py download --source data/sci --collection all --out documents --resume
       - name: Upload PDFs and per-record retrieval results
         uses: actions/upload-artifact@v4
         if: always()

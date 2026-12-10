@@ -5,7 +5,6 @@ import csv
 import json
 import re
 import shutil
-import subprocess
 from pathlib import Path
 from constitution import build as build_constitution
 
@@ -114,7 +113,7 @@ def register(preview=False, status_entries=()):
 
 def build(dest,preview=False,references=None):
     from status_register import status_register
-    from judgment_audit import build as build_judgment_audit
+    from judgment_audit import build as build_judgment_audit, lean_result
     dest.mkdir(parents=True,exist_ok=True)
     for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use","data/interpretation"):
         if (ROOT/name).exists():
@@ -123,14 +122,11 @@ def build(dest,preview=False,references=None):
     observations = None
     if not preview:
         for script, output in (("export_conflicts.lean","conflicts.json"), ("export_pairs.lean","conflict-pairs.json"), ("export_reasoning.lean","reasoning.json"), ("export_interpretation.lean","reviews.json")):
-            result = subprocess.run(["lake","env","lean","--run","scripts/"+script],cwd=ROOT,check=True,capture_output=True,text=True)
-            data = json.loads(result.stdout)
+            data = lean_result(script)
             (dest/"web"/output).write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
             if output == "conflicts.json":
                 findings = data
-        result = subprocess.run(["lake", "env", "lean", "--run", "scripts/export_issues.lean"],
-                                cwd=ROOT, check=True, capture_output=True, text=True)
-        observations = json.loads(result.stdout)
+        observations = lean_result("export_issues.lean")
     constitution = build_constitution()
     if references:
         extracted = json.loads(references.read_text())

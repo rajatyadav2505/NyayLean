@@ -14,7 +14,9 @@ def read_register(filename):
 
 def lean_result(script):
     result = subprocess.run(["lake", "env", "lean", "--run", "scripts/" + script],
-                            cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True)
+                            cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"{script} failed\n{result.stdout}{result.stderr}")
     return json.loads(result.stdout)
 
 

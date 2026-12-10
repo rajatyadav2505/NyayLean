@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from tests_audit_browser import check_judgment_audit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,11 +25,43 @@ def save_screenshot(page, name):
         page.screenshot(path=str(Path(target) / ("nyaylean-" + name + ".png")))
 
 
+def review_checks(page, base):
+    page.get_by_role("button", name="Judgments", exact=True).click()
+    page.locator("#search").fill("Bilkis Yakub Rasool")
+    reviewed = page.locator("#record-detail h2 a")
+    expect(reviewed).to_have_attribute("href", base + "/web/review.html#remission-transfer")
+    reviewed.click()
+    expect(page.locator("#review-title")).to_contain_text("Bilkis")
+    expect(page.locator("#review-errors")).to_contain_text("2022")
+    expect(page.locator("#review-outcome .scenario-result")).to_have_text("Maharashtra")
+    expect(page.locator("#review-primary a")).to_have_attribute("href", re.compile(r"^https://.*sci\.gov\.in/"))
+    page.locator("#review-scenario").select_option("trial-transfer-reading")
+    expect(page.locator("#review-outcome .scenario-result")).to_have_text("Gujarat")
+    expect(page).to_have_url(base + "/web/review.html#remission-transfer/trial-transfer-reading")
+    page.reload()
+    expect(page.locator("#review-scenario")).to_have_value("trial-transfer-reading")
+    expect(page.locator("#review-canons a").first).to_have_attribute("href", re.compile(r"^https://archive\.org/"))
+    expect(page.locator("#review-canons")).to_contain_text("PDF p")
+    expect(page.locator("#review-theorem")).to_contain_text("NyayLean.Interpretation.")
+    page.locator("#canon-register > summary").click()
+    expect(page.locator("#all-canons .canon-card")).to_have_count(20)
+    save_screenshot(page, "judgment-review")
+    page.locator("#review-case").select_option("audit/harsora")
+    expect(page.locator("#audit-title")).to_contain_text("Harsora")
+    expect(page.locator("#audit-analysis")).to_contain_text("Counterexample found")
+    expect(page.locator("#audit-analysis")).to_contain_text("Bombay High Court")
+    page.locator("#audit-finding").select_option("harsora-remedy")
+    expect(page.locator("#audit-analysis")).to_contain_text("Requires judicial assessment")
+    expect(page.get_by_role("link", name="Test your own reasoning")).to_have_attribute("href", "./logic.html")
+    page.goto(base + "/web/")
+
+
 def desktop_checks(page, base):
     page.goto(base + "/web/")
     expect(page.locator("#record-detail h2")).to_contain_text("Rajnesh")
     expect(page.locator("#record-detail pre code")).to_contain_text("theorem")
     save_screenshot(page, "explorer")
+    review_checks(page, base)
 
     page.get_by_role("button", name="Acts", exact=True).click()
     page.locator("#search").fill("transfer of requests")
@@ -234,7 +267,9 @@ def main():
                 for width, height, check in ((1440, 1024, desktop_checks), (390, 844, mobile_checks)):
                     page = browser.new_page(viewport={"width": width, "height": height})
                     page.on("pageerror", lambda error: errors.append(str(error)))
-                    check(page, "http://127.0.0.1:" + str(server.server_port))
+                    base = "http://127.0.0.1:" + str(server.server_port)
+                    check(page, base)
+                    check_judgment_audit(page, base)
                     page.close()
                 browser.close()
                 assert not errors, errors

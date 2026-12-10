@@ -1,0 +1,36 @@
+.review-selector, .review-test label { color: var(--forest); font-weight: 700; }
+.review-selector { border-block: 1px solid var(--rule); padding: 1rem 0; display: grid; grid-template-columns: auto minmax(0, 40rem); gap: 1rem; align-items: center; }
+.review-selector select, .review-test select { font: inherit; font-weight: 400; width: 100%; min-width: 0; padding: .65rem; border: 1px solid var(--line); border-radius: 4px; background-color: var(--paper); color: var(--ink); }
+#review-notice, #review-citation, #maxwell-edition { font-size: .95rem; color: var(--muted); }
+.case-title { padding: .4rem 0 1.15rem; border-bottom: 2px solid var(--rule); }
+.case-title p { margin: .2rem 0; }
+.case-title h2 { margin: .4rem 0 .6rem; }
+.review-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 4rem); }
+.review-layout > div > section, .review-canons { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+#review-casefile h3 { color: var(--forest); font-size: clamp(1.25rem, 2vw, 1.6rem); margin: 0 0 .6rem; }
+#review-casefile h4 { margin: 1rem 0 .4rem; }
+#review-casefile p, #review-casefile li { max-width: 78ch; line-height: 1.5; }
+#review-casefile section p { margin: .4rem 0 .7rem; }
+#review-casefile ul { padding-left: 1.25em; margin: .4rem 0 .7rem; }
+#review-casefile li + li { margin-top: .45rem; }
+.review-layout > div > .review-test { margin-top: 1.15rem; padding: clamp(.9rem, 2vw, 1.5rem); background: var(--pale); border: 1px solid var(--line); border-top: 3px solid var(--rust); }
+.review-test label { display: block; margin-top: 1rem; margin-bottom: .35rem; }
+#review-outcome .scenario-result { margin: .1rem 0; color: var(--forest); font-size: 1.3rem; font-weight: 700; }
+#review-theorem { border-top: 1px solid var(--line); padding-top: .7rem; margin-top: 1rem; }
+#review-theorem code { font-size: .8em; overflow-wrap: anywhere; }
+.review-canons { padding-bottom: 2rem; }
+.canon-card { border-left: 2px solid var(--line); margin: 1.2rem 0; padding: 0 1rem; }
+.canon-card > h4 { font-size: 1.15rem; }
+.canon-refs { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+#canon-register summary { cursor: pointer; font-weight: 700; color: var(--rust); padding: .6rem 0; }
+.review-canons a, #review-casefile a { overflow-wrap: anywhere; }
+#audit-analysis { max-width: 80ch; padding-bottom: 1rem; line-height: 1.5; }
+#audit-analysis h3 { color: var(--forest); }
+#audit-analysis details { margin: .9rem 0; padding: .7rem 0; border-top: 1px solid var(--line); }
+#audit-analysis summary { cursor: pointer; font-weight: 700; }
+#audit-analysis a { overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .review-selector { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .review-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .review-layout > div:nth-child(2) { grid-row: 1; }
+}

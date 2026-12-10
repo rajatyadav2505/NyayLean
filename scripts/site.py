@@ -115,13 +115,13 @@ def register(preview=False, status_entries=()):
 def build(dest,preview=False,references=None):
     from status_register import status_register
     dest.mkdir(parents=True,exist_ok=True)
-    for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use"):
+    for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use","data/interpretation"):
         if (ROOT/name).exists():
             shutil.copytree(ROOT/name,dest/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns("records.json"))
     findings = []
     observations = None
     if not preview:
-        for script, output in (("export_conflicts.lean","conflicts.json"), ("export_pairs.lean","conflict-pairs.json")):
+        for script, output in (("export_conflicts.lean","conflicts.json"), ("export_pairs.lean","conflict-pairs.json"), ("export_reasoning.lean","reasoning.json")):
             result = subprocess.run(["lake","env","lean","--run","scripts/"+script],cwd=ROOT,check=True,capture_output=True,text=True)
             data = json.loads(result.stdout)
             (dest/"web"/output).write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))

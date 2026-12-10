@@ -1,0 +1,15 @@
+.logic-main{max-width:66rem;margin:2.5rem auto;padding:0 clamp(1rem,4vw,3rem);color:#221e18}
+.logic-main h1{font:normal clamp(2.2rem,5vw,4.3rem)/1.08 Georgia,serif;margin:.45em 0 .18em}
+.logic-main h1 span{color:#a53e25}
+.logic-main p{line-height:1.6;max-width:78ch}
+.logic-main form{padding:1.3rem 0;border-block:1px solid #c4b9ab}
+.logic-main label,.logic-main legend{font-weight:600}
+.logic-main input,.logic-main select,.logic-main textarea{display:block;width:100%;font:inherit;padding:.65rem;border:1px solid #ab9d89;border-radius:4px;background:#fffdf8;color:#211c15;margin-top:.35rem}
+.logic-main fieldset{padding:1.1rem 0;border:0;margin:1.2rem 0 0}
+.states,.logic-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.logic-forms{grid-template-columns:2fr 1fr}
+.logic-main textarea,.logic-forms input{font:1rem/1.5 ui-monospace,monospace}
+.logic-main button{padding:.7rem 1.1rem;background:#78331f;color:white;border-radius:4px;border:0;cursor:pointer;font-weight:bold}
+#verdict{background:#f2eadf;padding:1rem 1.3rem;margin-top:1.3rem}#verdict h2{margin:0;font:1.7rem Georgia,serif}#verdict ul{padding-left:1.4rem}
+.logic-note{font-size:.94rem}
+@media(max-width:600px){.logic-main{margin:1.5rem auto}.states,.logic-forms{grid-template-columns:1fr}.masthead nav{display:flex!important;flex-wrap:wrap}.masthead{flex-wrap:wrap}}

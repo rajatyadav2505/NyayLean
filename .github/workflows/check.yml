@@ -30,6 +30,8 @@ jobs:
           python3 scripts/constitutional_references.py --output "$HOME/_nyaylean/constitutional-references.json"
       - name: Build the public explorer
         run: python3 scripts/site.py --references "$HOME/_nyaylean/constitutional-references.json"
+      - name: Replay the finite logic certificates
+        run: node tests/logic.cjs dist/web/reasoning.json
       - name: Test the explorer on desktop and mobile Chromium
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-env"
@@ -110,9 +112,16 @@ jobs:
         run: |
           build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
           if [ -z "$build_type" ]; then
-            build_type=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq .build_type 2>/dev/null || true)
+            if ! build_type=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq .build_type); then
+              build_type=unconfigured
+            fi
           fi
           echo "build_type=$build_type" >> "$GITHUB_OUTPUT"
+          if [ "$build_type" != workflow ]; then
+            echo "### Pages deployment skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Repository Pages configuration: \`$build_type\`. The verified site is available on the [gh-pages branch](https://github.com/$GITHUB_REPOSITORY/tree/gh-pages) and as the nyaylean-explorer artifact." >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::Pages configuration is $build_type. The static branch was published; this job did not deploy to GitHub Pages."
+          fi
       - uses: actions/deploy-pages@v4
         if: steps.settings.outputs.build_type == 'workflow'
         id: deploy

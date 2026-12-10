@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test a judgment’s reasoning · NyayLean</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./logic.css">
+<script defer src="./logic.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><a class="brand" href="./index.html"><span aria-hidden="true">§</span> NyayLean</a><nav aria-label="Research navigation"><a href="./review.html">Judgment review</a><a href="./index.html#arguments">Arguments</a><a href="./status.html">Legal status</a></nav></header>
+<main id="main" class="logic-main">
+<p><a href="./review.html">← Judgment review</a></p>
+<h1>Test a judgment’s reasoning<span>.</span></h1>
+<p>Translate one passage into premises and a conclusion. Lean’s truth table checks whether the conclusion follows under every assignment of the three propositions.</p>
+<form id="logic-form">
+<label for="example">Starting example</label>
+<select id="example"><option value="valid">Applying a conditional rule</option><option value="converse">Inferring a condition from its consequence</option><option value="clash">Contradictory premises</option></select>
+<fieldset><legend>Meaning of the propositions</legend>
+<div class="states"><label>P<input id="p-label" maxlength="180" value="The specified condition is met"></label><label>Q<input id="q-label" maxlength="180" value="The duty arises"></label><label>R<input id="r-label" maxlength="180" value="An exception applies"></label></div></fieldset>
+<div class="logic-forms"><label>Premises, one per line<textarea id="premises" rows="4" maxlength="1800" required>P -&gt; Q
+P</textarea></label>
+<label>Conclusion<input id="conclusion" maxlength="300" value="Q" required></label></div>
+<p>Use P, Q and R with <code>!</code> (negation), <code>&amp;</code> (and), <code>|</code> (or) and <code>-&gt;</code> (implies). Use parentheses to group terms.</p>
+<button id="check" type="submit" disabled>Check reasoning</button>
+</form>
+<section id="verdict" aria-live="polite" aria-atomic="true"><h2>Result</h2><p>Loading the Lean certificates…</p></section>
+<p class="logic-note">To apply a result to a judgment, compare your premises with the cited reasons, the statutory text and the facts found by the court. A counterexample identifies a gap in the supplied inference. Whether the court made that inference is a separate source question.</p>
+<p><a href="../NyayLean/Reasoning.lean">Read the Lean definitions and proofs ↗</a></p>
+</main></body></html>

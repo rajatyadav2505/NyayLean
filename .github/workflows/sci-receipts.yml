@@ -1,0 +1,72 @@
+name: Verify and publish Supreme Court PDF receipts
+on:
+  workflow_run:
+    workflows: ['National source snapshot']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'National source snapshot run ID'
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sci-receipts.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id || '48510044379' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain the pinned manifests and original GitHub Actions ZIP
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN")
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.head_repository.full_name == $repo and .head_branch == "main" and .name == "National source snapshot"' <<< "$run"
+          revision=$(jq -r .head_sha <<< "$run")
+          mkdir source
+          for name in landmarks latest_judgments latest_orders; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/data/sci/$name.jsonl?ref=$revision" > "source/$name.jsonl"
+          done
+          for attempt in $(seq 1 85); do
+            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "sci-official-original-documents" and (.expired | not)) | [.id,.digest] | @tsv')
+            if [ -n "$artifact" ]; then break; fi
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .status)" = completed ]; then break; fi
+            sleep 20
+          done
+          test -n "$artifact"
+          read -r id digest <<< "$artifact"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > originals.zip
+          python3 scripts/verify_sci_artifact.py originals.zip source "public/sci/runs/$SOURCE_RUN" --run "$SOURCE_RUN" --commit "$revision" --artifact "$id" --archive-sha256 "${digest#sha256:}" --repository "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-sci-receipts
+          path: public
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nyaylean-national-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-sci-receipts
+          path: public
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: source-snapshots
+          publish_dir: public
+          keep_files: true
+          enable_jekyll: false

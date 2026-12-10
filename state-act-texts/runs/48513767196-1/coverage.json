@@ -1,0 +1,137 @@
+{
+  "workflow": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48513767196",
+  "run_id": 48513767196,
+  "attempt": 1,
+  "source_head": "b71c8199f31f9e2472f5b3fbb99e62d903ffa3de",
+  "source_conclusion": "success",
+  "observation_date": "2026-12-10",
+  "selection_sha256": "6422cb926dfa392f97de542363504fd7e08ac92514e2b40d726ba537f7b7b218",
+  "selection_archive_digest": "sha256:abb72080625f8c014e5037665256135cec720fb549cca6556c58008e05a21464",
+  "selected_records": 49,
+  "jurisdiction_count": 36,
+  "outcomes": {
+    "capture_unavailable": 49
+  },
+  "records_with_verified_pdf": 0,
+  "unique_verified_pdfs": 0,
+  "unique_extracted_texts": 0,
+  "jurisdictions": {
+    "Andaman and Nicobar Islands": {
+      "capture_unavailable": 1
+    },
+    "Andhra Pradesh": {
+      "capture_unavailable": 1
+    },
+    "Arunachal Pradesh": {
+      "capture_unavailable": 3
+    },
+    "Assam": {
+      "capture_unavailable": 1
+    },
+    "Bihar": {
+      "capture_unavailable": 3
+    },
+    "Chandigarh": {
+      "capture_unavailable": 1
+    },
+    "Chhattisgarh": {
+      "capture_unavailable": 1
+    },
+    "Dadra and Nagar Haveli and Daman and Diu": {
+      "capture_unavailable": 1
+    },
+    "Delhi": {
+      "capture_unavailable": 1
+    },
+    "Goa": {
+      "capture_unavailable": 1
+    },
+    "Gujarat": {
+      "capture_unavailable": 1
+    },
+    "Haryana": {
+      "capture_unavailable": 1
+    },
+    "Himachal Pradesh": {
+      "capture_unavailable": 1
+    },
+    "Jammu and Kashmir": {
+      "capture_unavailable": 2
+    },
+    "Jharkhand": {
+      "capture_unavailable": 1
+    },
+    "Karnataka": {
+      "capture_unavailable": 1
+    },
+    "Kerala": {
+      "capture_unavailable": 1
+    },
+    "Ladakh": {
+      "capture_unavailable": 1
+    },
+    "Lakshadweep": {
+      "capture_unavailable": 1
+    },
+    "Madhya Pradesh": {
+      "capture_unavailable": 1
+    },
+    "Maharashtra": {
+      "capture_unavailable": 1
+    },
+    "Manipur": {
+      "capture_unavailable": 1
+    },
+    "Meghalaya": {
+      "capture_unavailable": 2
+    },
+    "Mizoram": {
+      "capture_unavailable": 1
+    },
+    "Nagaland": {
+      "capture_unavailable": 2
+    },
+    "Odisha": {
+      "capture_unavailable": 1
+    },
+    "Puducherry": {
+      "capture_unavailable": 1
+    },
+    "Punjab": {
+      "capture_unavailable": 1
+    },
+    "Rajasthan": {
+      "capture_unavailable": 1
+    },
+    "Sikkim": {
+      "capture_unavailable": 2
+    },
+    "Tamil Nadu": {
+      "capture_unavailable": 1
+    },
+    "Telangana": {
+      "capture_unavailable": 1
+    },
+    "Tripura": {
+      "capture_unavailable": 2
+    },
+    "Uttar Pradesh": {
+      "capture_unavailable": 1
+    },
+    "Uttarakhand": {
+      "capture_unavailable": 1
+    },
+    "West Bengal": {
+      "capture_unavailable": 5
+    }
+  },
+  "outcomes_sha256": "338462b13d8efcff4091810bcf67c6965f0dbd24d911fcb9b96ba02871c94c5d",
+  "batches": [
+    {
+      "part": "1/1",
+      "items_expected": 49,
+      "error": "missing audited artifact; no archive present"
+    }
+  ],
+  "notes": "Per-item outcomes distinguish no published original, retrieval or identity verification failure, incomplete capture, partial renditions and incomplete text. The official source dates are catalogue metadata."
+}

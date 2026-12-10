@@ -141,8 +141,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
-          if [ -z "$build_type" ]; then
+          if ! build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null); then
             if ! build_type=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq .build_type); then
               build_type=unconfigured
             fi

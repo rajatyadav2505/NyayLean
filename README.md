@@ -26,10 +26,10 @@ From the repository root, try the fictional case with Python alone. To rerun it 
 
 ```sh
 echo '{"schemaVersion":"1.0","operation":"discover"}' | python3 scripts/agent_protocol.py -
-python3 scripts/agent_protocol.py --engine snapshot examples/agent-intake.json
+python3 scripts/agent_protocol.py examples/agents/maintenance.request.json
 ```
 
-An intake supplies registered fact IDs with `true`, `false` or `null` and optional evidence references. The worked case records each side’s account of an earlier maintenance award. The model supports requesting disclosure. Adjustment depends on the missing order and what it covers. Keep case files and identity keys in a private directory outside this repository. [Agent guide](docs/agent-interface.md) · [Fictional intake](examples/agent-intake.json) · [Request schema](schemas/agent-request.schema.json) · [Response schema](schemas/agent-response.schema.json)
+An intake supplies registered fact IDs with `true`, `false` or `null` and optional evidence references. The worked case records each side’s account of an earlier maintenance award. The model supports requesting disclosure. Adjustment depends on the missing order and what it covers. Keep case files and identity keys in a private directory outside this repository. [Agent guide](docs/agent-interface.md) · [Fictional intake](examples/agents/maintenance.request.json) · [Request schema](schemas/agent-request.schema.json) · [Response schema](schemas/agent-response.schema.json)
 
 ## Coverage
 

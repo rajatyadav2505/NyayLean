@@ -393,33 +393,47 @@ def parse_part(value):
     raise argparse.ArgumentTypeError("part must have the form 1/12 through 12/12")
 
 
-def extract_text(cache, record_id, executable):
-    """Keep the page breaks and identify each extracted text by its source PDF hash."""
-    record = read_json(cache / "records" / (key_for(record_id) + ".json"))
+def extract_pdf_text(cache, source_hash, executable):
     destination = cache / "text"
     destination.mkdir(parents=True, exist_ok=True)
+    target = destination / (source_hash + ".txt")
+    receipt_path = target.with_suffix(".json")
+    prior = read_json(receipt_path)
+    if (prior.get("pdf_sha256") == source_hash and target.is_file()
+            and prior.get("text_sha256") == file_hash(target)):
+        return
+    with tempfile.NamedTemporaryFile(dir=destination, delete=False) as handle:
+        pending = Path(handle.name)
+    try:
+        subprocess.run([executable, "-layout", "-enc", "UTF-8",
+                        str(cache / "pdf" / (source_hash + ".pdf")), str(pending)],
+                       check=True, capture_output=True)
+        if not pending.read_bytes().strip():
+            raise ValueError("no extractable text; OCR would require separate review")
+        receipt = {"pdf_sha256": source_hash, "text_sha256": file_hash(pending),
+                   "method": "pdftotext -layout -enc UTF-8", "generated_at": timestamp()}
+        os.replace(pending, target)
+        save_json(receipt_path, receipt)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def extract_text(cache, record_id, executable):
+    """Try every attachment, even when one language edition needs OCR."""
+    record = read_json(cache / "records" / (key_for(record_id) + ".json"))
+    problems = []
     for item in record["attachments"]:
-        source_hash = item["sha256"]
-        target = destination / (source_hash + ".txt")
-        receipt_path = target.with_suffix(".json")
-        prior = read_json(receipt_path)
-        if (prior.get("pdf_sha256") == source_hash and target.is_file()
-                and prior.get("text_sha256") == file_hash(target)):
-            continue
-        with tempfile.NamedTemporaryFile(dir=destination, delete=False) as handle:
-            pending = Path(handle.name)
+        digest = item["sha256"]
+        failure = cache / "text_failures" / (digest + ".json")
         try:
-            subprocess.run([executable, "-layout", "-enc", "UTF-8",
-                            str(cache / "pdf" / (source_hash + ".pdf")), str(pending)],
-                           check=True, capture_output=True)
-            if not pending.read_bytes().strip():
-                raise ValueError(f"PDF {source_hash} has no extractable text; OCR would require separate review")
-            receipt = {"pdf_sha256": source_hash, "text_sha256": file_hash(pending),
-                       "method": "pdftotext -layout -enc UTF-8", "generated_at": timestamp()}
-            os.replace(pending, target)
-            save_json(receipt_path, receipt)
-        finally:
-            pending.unlink(missing_ok=True)
+            extract_pdf_text(cache, digest, executable)
+            failure.unlink(missing_ok=True)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            problems.append(f"{digest}: {error}")
+            save_json(failure, {"pdf_sha256": digest, "source_url": item.get("url"),
+                                "observed_at": timestamp(), "error": str(error)})
+    if problems:
+        raise ValueError(" | ".join(problems))
 
 
 def main():

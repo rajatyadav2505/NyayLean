@@ -7,7 +7,7 @@ private def tokenText : Token → String
   | .fact id => "f:" ++ id
   | .rule id => "r:" ++ id
 
-private def groupJson (groundGroup : List (String × Expr)) : Json :=
+private def groupJson (groundGroup : List (String × NyayLean.Arguments.Expr)) : Json :=
   let routes := jointRoutes (groundGroup.map Prod.snd)
   Json.mkObj [
     ("grounds", toJson (groundGroup.map Prod.fst)),
@@ -16,7 +16,7 @@ private def groupJson (groundGroup : List (String × Expr)) : Json :=
 
 private def exportTopics (data : Json) : Except String Json := do
   let definitions ← data.getObjVal? "rules"
-  let mut direct : List (String × (String × Expr)) := []
+  let mut direct : List (String × (String × NyayLean.Arguments.Expr)) := []
   for (id, e) in rulebook do
     let rule ← definitions.getObjVal? id
     let kind ← (← rule.getObjVal? "kind").getStr?

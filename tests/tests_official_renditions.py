@@ -67,6 +67,23 @@ class OfficialRenditions(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "consolidation date"):
                 acts.fetch_pdf(url, path, f, False, wrong, {**identity, "as_on": "2025-10-07"})
 
+    def test_scanned_attachment_does_not_prevent_other_language_extraction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            pdfs = dest / "pdf"
+            pdfs.mkdir()
+            docs = []
+            for lines in ([], ["The readable attachment"]):
+                b = pdf(lines)
+                digest = hashlib.sha256(b).hexdigest()
+                (pdfs / f"{digest}.pdf").write_bytes(b)
+                docs.append({"sha256": digest})
+            acts.save_json(dest / "records" / (acts.key_for("item") + ".json"), {"attachments": docs})
+            with self.assertRaisesRegex(ValueError, "no extractable text"):
+                acts.extract_text(dest, "item", shutil.which("pdftotext"))
+            self.assertTrue((dest / "text" / (docs[1]["sha256"] + ".txt")).is_file())
+            self.assertTrue((dest / "text_failures" / (docs[0]["sha256"] + ".json")).is_file())
+
     def test_gazette_recovery_label_and_shards(self):
         selected = json.loads((acts.ROOT/"data/act_texts/selected_editions.jsonl").read_text().splitlines()[0])
         g = selected["gazette_edition"]

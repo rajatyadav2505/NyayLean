@@ -29,9 +29,10 @@ class MirrorRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def retrieve(row, destination, official_fetch, mirror_fetch):
+def retrieve(row, destination, official_fetch, mirror_fetch, *, current=None):
     page = f"https://indiacode.gov.in/items/{UUID(row['item'])}"
-    current = dspace_attachments(row["item"], official_fetch)
+    if current is None:
+        current = dspace_attachments(row["item"], official_fetch)
     primary = f"https://indiacode.gov.in/server/api/core/bitstreams/{UUID(row['bitstream'])}/content"
     asset = current.get(primary)
     if not asset or not asset.get("checksum"):

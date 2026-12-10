@@ -1,0 +1,44 @@
+name: Verify Central Act originals by shard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-original-corpus.yml'
+      - 'scripts/act_mirror_corpus.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify shard ${{ matrix.shard }} of 12
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF text extraction tools
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y poppler-utils
+          fi
+      - name: Verify originals and extract available embedded text
+        run: python3 scripts/act_mirror_corpus.py "$RUNNER_TEMP/originals" --central-shard "$SHARD/12" --extract-text
+      - name: Retain verified PDFs, text and acquisition receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-originals-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/originals
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0

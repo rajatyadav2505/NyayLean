@@ -8,6 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from agent_case import case_annotations, validate_case
 from combinations import enumerate_groups
 from engine import MODEL, PATHS, SPEC, compile_rules
 from prior_use import PASSAGES
@@ -43,6 +44,15 @@ def duplicate_guard(pairs):
         require(key not in out, "Duplicate field: " + key)
         out[key] = value
     return out
+
+
+def read_json_request(data):
+    def invalid_constant(name):
+        raise AgentError("invalid_request", "Invalid JSON number: " + name)
+    try:
+        return json.loads(data, object_pairs_hook=duplicate_guard, parse_constant=invalid_constant)
+    except (ValueError, RecursionError) as exc:
+        raise AgentError("invalid_request", "Request is not valid JSON.") from exc
 
 
 def text_ok(value, limit):
@@ -233,8 +243,12 @@ def handle(request, mode="live"):
         check_keys(request, {"schemaVersion", "operation"})
         topics = {t: {**entry, "rules": [i for i, r in spec["rules"].items() if r["topic"] == t]}
                   for t, entry in spec["topics"].items()}
-        return {**base, "engine": metadata("registry"), "topics": topics}
-    check_keys(request, {"schemaVersion", "operation", "topic", "facts"}, {"caseId", "caseContext"})
+        public = "https://raw.githubusercontent.com/rajatyadav2505/NyayLean/gh-pages/"
+        return {**base, "engine": metadata("registry"), "topics": topics,
+                "publishedData": {"rules": public + "data/arguments/rules.json",
+                                  "paths": public + "web/paths.json",
+                                  "jointPaths": public + "web/combinations.json"}}
+    check_keys(request, {"schemaVersion", "operation", "topic", "facts"}, {"caseId", "caseContext", "case"})
     topic = request["topic"]
     require(isinstance(topic, str) and topic in spec["topics"], "Unknown topic ID.")
     if "caseId" in request:
@@ -245,6 +259,12 @@ def handle(request, mode="live"):
         base["caseContext"] = request["caseContext"]
         base["caseContextUse"] = "Supplied context is echoed. Only registered fact assignments affect derivability."
     facts = validate_facts(request["facts"], spec["topics"][topic]["facts"])
+    if "case" in request:
+        try:
+            validate_case(request["case"], spec["topics"][topic]["facts"])
+        except ValueError as error:
+            raise AgentError("invalid_request", str(error)) from error
+        base.update(case_annotations(request["case"], facts))
     selected = [i for i, r in spec["rules"].items() if r["topic"] == topic]
     direct = [i for i in selected if spec["rules"][i]["kind"] == "Direct application"]
     result = enumeration(spec, selected, topic, facts)
@@ -272,20 +292,14 @@ def main():
     args = parser.parse_args()
     try:
         try:
-            data = sys.stdin.read() if args.request == "-" else Path(args.request).read_text()
+            data = sys.stdin.read() if args.request == "-" else Path(args.request).read_text(encoding="utf-8")
         except (OSError, UnicodeError) as exc:
             raise AgentError("input_unavailable", "The supplied request could not be read.") from exc
-        try:
-            def invalid_constant(name):
-                raise AgentError("invalid_request", "Invalid JSON number: " + name)
-            request = json.loads(data, object_pairs_hook=duplicate_guard, parse_constant=invalid_constant)
-        except (ValueError, RecursionError) as exc:
-            raise AgentError("invalid_request", "Request is not valid JSON.") from exc
-        result = handle(request, args.engine)
+        result = handle(read_json_request(data), args.engine)
     except (AgentError, OSError) as exc:
         code = exc.code if isinstance(exc, AgentError) else "engine_unavailable"
         result = {"schemaVersion": VERSION, "ok": False, "error": {"code": code, "message": str(exc)}}
-    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    print(json.dumps(result, separators=(",", ":")))
     return 0 if result["ok"] else 2
 
 

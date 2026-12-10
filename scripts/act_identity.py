@@ -10,7 +10,7 @@ HINDI_MONTHS = (
 
 
 def title_words(text):
-    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+    return " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKC", text).lower()))
 
 
 def roman(number):
@@ -30,8 +30,22 @@ def hindi_text(text):
     return " ".join(text.translate(str.maketrans("०१२३४५६७८९", "0123456789")).split())
 
 
-# Documented publisher spelling, confined to this exact numbered enactment.
-BOMBAY_1852 = "https://www.indiacode.nic.in/bitstream/123456789/19027/1/a1852-11.pdf#page=1"
+# Each alternate printed heading is confined to one Act and a cited official
+# edition. These are observed discrepancies between the heading and the index.
+PRINTED_HEADINGS = {
+    ("bombay rent free estates act", "11", "1852"): (
+        "bomaby rent free estates act", "1852",
+        "https://www.indiacode.nic.in/bitstream/123456789/19027/1/a1852-11.pdf#page=1"),
+    ("national commission for minority educational institutes act", "2", "2005"): (
+        "national commission for minority educational institutions act", "2004",
+        "https://www.indiacode.nic.in/bitstream/123456789/1897/1/A2005-2.pdf#page=3"),
+    ("all india institutes of medical science act", "25", "1956"): (
+        "all india institutes of medical sciences act", "1956",
+        "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_12_13_00016_195625_1517807324129&filename=a1956-25.pdf&type=actfile#page=2"),
+    ("drugs and magic remedies objectionable advertisement act", "21", "1954"): (
+        "drugs and magic remedies objectionable advertisements act", "1954",
+        "https://www.indiacode.nic.in/indiacode/bitstream/123456789/1412/1/A1954-21.pdf#page=4"),
+}
 
 # Official bilingual headings for affected records whose captured inventories
 # contain only English. Record identity includes the English title and Act ID.
@@ -65,14 +79,14 @@ def english_identity(page, title, number, year, enacted, title_year=None):
     numeric = f"(?:0*{number}|{numeral})" if numeral else f"0*{number}"
     signature = re.compile(r"\b(?:(?:central )?act(?: no)?|no) " + numeric + " of " + year + r"(?P<note>[0-9]{0,2})(?![a-z0-9])")
     title_years = {title_year or year}
-    alias = title == "bombay rent free estates act" and (number, year) == ("11", "1852")
+    variant = PRINTED_HEADINGS.get((title, number, year))
     page_words = title_words(page)
     for block in heading_windows(page, title_words):
         for match in signature.finditer(block):
             before, after = block[:match.start()].strip(), block[match.end():].strip()
             heading = before or after
             exact = full_title(heading, title, title_years)
-            known_variant = alias and full_title(heading, "bomaby rent free estates act", {"1852"})
+            known_variant = variant and full_title(heading, variant[0], {variant[1]})
             if not exact and not known_variant:
                 continue
             evidence = {"language": "en", "matched": "Complete English heading and adjacent Act number and year",
@@ -89,7 +103,7 @@ def english_identity(page, title, number, year, enacted, title_year=None):
                     continue
                 evidence["enactment_date"] = enacted.isoformat()
             if known_variant:
-                evidence["title_source"] = BOMBAY_1852
+                evidence["title_source"] = variant[2]
             return evidence
     return None
 

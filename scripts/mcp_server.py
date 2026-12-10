@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from agent_protocol import AgentError, read_json_request
+
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 
@@ -103,8 +105,8 @@ def serve(stream, out, engine="live"):
         message = None
         try:
             try:
-                message = json.loads(line)
-            except ValueError:
+                message = read_json_request(line)
+            except AgentError:
                 raise RpcError(-32700, "Invalid JSON") from None
             if isinstance(message, dict):
                 request_id = message.get("id")
@@ -116,7 +118,7 @@ def serve(stream, out, engine="live"):
             if isinstance(message, dict) and "id" not in message and isinstance(message.get("method"), str):
                 continue
             packet = {"error": {"code": error.code, "message": str(error)}}
-        out.write(json.dumps({"jsonrpc": "2.0", "id": request_id, **packet}, ensure_ascii=False) + "\n")
+        out.write(json.dumps({"jsonrpc": "2.0", "id": request_id, **packet}) + "\n")
         out.flush()
 
 

@@ -142,6 +142,17 @@ def build(dest,preview=False,references=None):
     for name in ("web","NyayLean","data/arguments","data/constitution","data/maxims","data/india_code","data/prior_use","data/interpretation"):
         if (ROOT/name).exists():
             shutil.copytree(ROOT/name,dest/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns("records.json"))
+    sci_dir = Path("data/sci")
+    (dest / sci_dir / "receipts").mkdir(parents=True, exist_ok=True)
+    for name in ("landmarks.jsonl", "latest_judgments.jsonl", "latest_orders.jsonl",
+                 "receipts/coverage.json", "receipts/documents.jsonl"):
+        shutil.copyfile(ROOT / sci_dir / name, dest / sci_dir / name)
+    joined_dir = Path("data/act_texts/runs")
+    joined_files = (joined_dir / "joined-coverage.json", joined_dir / "joined-acts.tsv")
+    if all((ROOT / path).is_file() for path in joined_files):
+        (dest / joined_dir).mkdir(parents=True, exist_ok=True)
+        for path in joined_files:
+            shutil.copyfile(ROOT / path, dest / path)
     write_topics(dest / "web" / "agent-topics")
     findings = []
     observations = None

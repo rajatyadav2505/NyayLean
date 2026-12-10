@@ -85,15 +85,16 @@ class SciDocumentResolution(unittest.TestCase):
         for wrong in (order["direct_pdf_url"], corrected.replace("604872026", "12342026"),
                       corrected.replace("2026-12-02", "2026-12-03")):
             self.assertFalse(sci.matching_embedded_document(wrong, judgment["url"]))
-        refs = {corrected: corrected.replace("/sci-get-pdf/", "/view-pdf/"),
-                order["direct_pdf_url"]: order["url"]}
+        proceedings = corrected.replace("type=j", "type=o")
+        refs = {endpoint: endpoint.replace("/sci-get-pdf/", "/view-pdf/")
+                for endpoint in (corrected, proceedings)}
         def serve(url, limit, *, referer):
             self.assertEqual(referer, refs[url])
             return url, b"%PDF-1.7\n" + url.encode() + b"\n%%EOF"
         with patch.object(sci, "read_url", side_effect=serve) as fetch:
             self.assertEqual(sci.document_pdf(judgment, sources, {}, None)[1], corrected)
             self.assertEqual(sci.document_pdf(order, {order_id: corrected}, {}, None)[1],
-                             order["direct_pdf_url"])
+                             proceedings)
         self.assertEqual(fetch.call_count, 2)
 
     def test_same_case_proceedings_are_rejected_on_redirect_and_in_viewer(self):

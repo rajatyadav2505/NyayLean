@@ -516,12 +516,25 @@
             },
             "jointPaths": {
               "type": "string"
+            },
+            "topicIndex": {
+              "type": "string",
+              "format": "uri"
+            },
+            "topics": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "format": "uri"
+              }
             }
           },
           "required": [
             "rules",
             "paths",
-            "jointPaths"
+            "jointPaths",
+            "topicIndex",
+            "topics"
           ],
           "additionalProperties": false
         }

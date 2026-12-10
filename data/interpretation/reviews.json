@@ -1,0 +1,374 @@
+{
+  "cases": [
+    {
+      "id": "harsora",
+      "title": "Hiral P. Harsora v Kusum Narottamdas Harsora",
+      "citation": "Supreme Court of India · (2016) 10 SCC 165 · 6 October 2016",
+      "url": "https://api.sci.gov.in/jonew/judis/44159.pdf",
+      "summary": "A constitutional challenge to the definition of respondent under the Protection of Women from Domestic Violence Act, 2005. The Court distinguished severance from reading down."
+    },
+    {
+      "id": "peerless",
+      "title": "Reserve Bank of India v Peerless General Finance and Investment Co. Ltd.",
+      "citation": "Supreme Court of India · (1987) 1 SCC 424 · 22 January 1987",
+      "url": "https://api.sci.gov.in/jonew/judis/8832.pdf",
+      "summary": "The Court tested a proposed reading of the 1978 prize-chit ban against the features of a recurring-deposit scheme and the conduct Parliament targeted."
+    },
+    {
+      "id": "vatika",
+      "title": "Commissioner of Income Tax (Central)-I v Vatika Township Private Limited",
+      "citation": "Supreme Court of India, Constitution Bench · (2015) 1 SCC 1 · 15 September 2014",
+      "url": "https://gujarathighcourt.nic.in/hccms/sites/default/files/scgujaratijudgments/eng/SC_CA_8750_Of_2014.pdf",
+      "summary": "The Constitution Bench resolved whether the 2002 proviso to section 113 of the Income-tax Act, 1961 supported a surcharge on an earlier block assessment."
+    }
+  ],
+  "findings": [
+    {
+      "caseId": "harsora",
+      "id": "harsora-male-joinder",
+      "category": "error",
+      "title": "The co-respondent condition the Supreme Court set aside",
+      "proposition": "A woman in the qualifying domestic relationship could be proceeded against in the mother-or-sister example only if an adult male were also joined.",
+      "attribution": "Bombay High Court's construction, reproduced at paragraph 6 and set aside on appeal.",
+      "principleIds": [
+        "ordinary-meaning",
+        "whole-act"
+      ],
+      "pinpoint": "Paragraphs 4–6, 36, 43–46, especially paragraph 46 (PDF pp. 54–55).",
+      "explanation": "The High Court extended the proviso to the main definition while retaining a male-joinder condition. The Supreme Court held that the definite words could not bear that reading. It assessed their validity under Article 14, severed “adult male” and deleted the resulting redundant proviso.",
+      "limits": "The witness concerns who may be named. Paragraph 46 records that the two 2010 complaints would not be pursued and that nothing survived in them.",
+      "requires": [
+        "femaleRespondent",
+        "qualifyingRelationship",
+        "noMaleJoined"
+      ],
+      "conclusion": "maleJoinderRequired",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "female-relative-alone",
+          "label": "Hypothetical female relative after the declaration",
+          "established": [
+            "femaleRespondent",
+            "qualifyingRelationship",
+            "noMaleJoined"
+          ],
+          "denied": [
+            "maleJoinderRequired"
+          ],
+          "disputed": []
+        }
+      ],
+      "sourceUrl": "https://api.sci.gov.in/jonew/judis/44159.pdf#page=54"
+    },
+    {
+      "caseId": "harsora",
+      "id": "harsora-severance",
+      "category": "merit",
+      "title": "A remedy confined to the discriminatory words",
+      "proposition": "Deleting the gender restriction permits a woman in the relevant domestic relationship to be considered as a respondent.",
+      "attribution": "Supreme Court's comparison of the definition with the protection afforded under the Act and its operative declaration.",
+      "principleIds": [
+        "whole-act",
+        "ordinary-meaning"
+      ],
+      "pinpoint": "Paragraphs 18–20, 36–40 and 46.",
+      "explanation": "Section 3 describes conduct that a woman can commit against another woman. The Court used that feature in testing the rational connection between the exclusion and the statutory purpose. The operative definition retains the word “person”.",
+      "limits": "Article 14 supplies the legal ground for severance. The comparison with Maxwell concerns reading the definition in the scheme of the Act.",
+      "requires": [
+        "adultMaleSevered",
+        "femaleRespondent",
+        "qualifyingRelationship"
+      ],
+      "conclusion": "femaleEligible",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "respondent-class",
+          "label": "Respondent class after severance",
+          "established": [
+            "adultMaleSevered",
+            "femaleRespondent",
+            "qualifyingRelationship",
+            "femaleEligible"
+          ],
+          "denied": [],
+          "disputed": []
+        }
+      ],
+      "sourceUrl": "https://api.sci.gov.in/jonew/judis/44159.pdf#page=44"
+    },
+    {
+      "caseId": "harsora",
+      "id": "harsora-remedy",
+      "category": "issue",
+      "title": "Does the applicant prove a ground for the protection order?",
+      "proposition": "The court should grant the particular protection order against a female relative on the evidence in the new matter.",
+      "attribution": "Question for the court in a hypothetical later proceeding.",
+      "principleIds": [
+        "whole-act"
+      ],
+      "pinpoint": "Paragraphs 16–20 and 46; sections 3 and 18 as reproduced in the judgment.",
+      "explanation": "Resolving who can be a respondent removes one potential threshold objection. The later court still has to examine what occurred, the applicable statutory standard, and the terms of the order sought.",
+      "limits": "The 2016 appeal made a constitutional declaration. It did not adjudicate the alleged violence in the two abandoned complaints.",
+      "requires": [
+        "femaleEligible",
+        "specificConductProved"
+      ],
+      "conclusion": "protectionOrderDue",
+      "boundary": "judicialAssessment",
+      "scenarios": [
+        {
+          "id": "contested-conduct",
+          "label": "Hypothetical later protection-order application",
+          "established": [
+            "femaleEligible"
+          ],
+          "denied": [],
+          "disputed": [
+            "specificConductProved",
+            "protectionOrderDue"
+          ]
+        }
+      ],
+      "sourceUrl": "https://api.sci.gov.in/jonew/judis/44159.pdf#page=55"
+    },
+    {
+      "caseId": "peerless",
+      "id": "peerless-no-prize",
+      "category": "merit",
+      "title": "Read repayment alongside the prize element",
+      "proposition": "The described recurring-deposit scheme with no prize feature falls outside section 2(e) of the Prize Chits and Money Circulation Schemes (Banning) Act, 1978.",
+      "attribution": "Supreme Court's application to the Peerless Endowment Certificate Scheme.",
+      "principleIds": [
+        "whole-act",
+        "mischief"
+      ],
+      "pinpoint": "Official JUDIS PDF pp. 32–35, particularly pp. 33–34 on clauses (i) and (ii) and p. 35 on disposition; (1987) 1 SCC 424, para 33 on context.",
+      "explanation": "The Court treated prizes for selected subscribers and refunds as linked features of the targeted arrangement. It considered the conventional-chit exclusion, the study groups' descriptions, and the consequences of bringing ordinary subscribers within the penal scheme.",
+      "limits": "The decision concerned this statutory ban and these scheme terms. The Court expressly contemplated other lawful regulation of such businesses.",
+      "requires": [
+        "recurringRefund",
+        "noPrizeFeature"
+      ],
+      "conclusion": "outsidePrizeChitDefinition",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "peerless-endowment",
+          "label": "Peerless Endowment Certificate Scheme considered in the appeal",
+          "established": [
+            "recurringRefund",
+            "noPrizeFeature",
+            "outsidePrizeChitDefinition"
+          ],
+          "denied": [
+            "withinPrizeChitDefinition"
+          ],
+          "disputed": []
+        }
+      ],
+      "sourceUrl": "https://api.sci.gov.in/jonew/judis/8832.pdf#page=33"
+    },
+    {
+      "caseId": "peerless",
+      "id": "peerless-refund-alone",
+      "category": "error",
+      "title": "Repayment alone would sweep ordinary deposits into the ban",
+      "proposition": "A promise to return subscriptions by itself brings a scheme within the prize-chit definition.",
+      "attribution": "Submission advanced for the RBI and rejected by the Supreme Court. The appeals were dismissed.",
+      "principleIds": [
+        "whole-act",
+        "mischief"
+      ],
+      "pinpoint": "Official JUDIS PDF p. 29 (submission), pp. 33–35 (construction and result).",
+      "explanation": "The RBI's disjunctive reading of the two limbs reached schemes with no prize element. The Peerless contract examined by the Court supplied a concrete counterexample to that proposed construction.",
+      "limits": "This finding records a rejected party submission. The appellate judgment upheld the exclusion of this scheme from the ban.",
+      "requires": [
+        "recurringRefund"
+      ],
+      "conclusion": "withinPrizeChitDefinition",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "refund-without-prize",
+          "label": "The scheme actually examined by the Court",
+          "established": [
+            "recurringRefund",
+            "noPrizeFeature"
+          ],
+          "denied": [
+            "withinPrizeChitDefinition"
+          ],
+          "disputed": []
+        }
+      ],
+      "sourceUrl": "https://api.sci.gov.in/jonew/judis/8832.pdf#page=34"
+    },
+    {
+      "caseId": "peerless",
+      "id": "peerless-different-offer",
+      "category": "issue",
+      "title": "What if a different recurring scheme advertises a prize?",
+      "proposition": "A later promotion attached to a deposit scheme should be treated as a prohibited prize chit.",
+      "attribution": "Application question for a different scheme; the Court decided the Peerless scheme before it.",
+      "principleIds": [
+        "whole-act",
+        "mischief"
+      ],
+      "pinpoint": "Official JUDIS PDF pp. 33–35, on the features of prize schemes and the scope of the decision.",
+      "explanation": "The court would need the promotion terms, who can receive the prize, how subscription money is used and whether the arrangement meets section 2(e), including its statutory exclusion.",
+      "limits": "The presence of a promotional gift has to be assessed with the rest of the statutory definition and the facts.",
+      "requires": [
+        "recurringRefund",
+        "promotionOffersPrize"
+      ],
+      "conclusion": "judicialFindingOnOtherScheme",
+      "boundary": "judicialAssessment",
+      "scenarios": [
+        {
+          "id": "promotion-terms-unknown",
+          "label": "Hypothetical promotion whose funding and award terms are disputed",
+          "established": [
+            "recurringRefund"
+          ],
+          "denied": [],
+          "disputed": [
+            "promotionOffersPrize"
+          ]
+        }
+      ],
+      "sourceUrl": "https://api.sci.gov.in/jonew/judis/8832.pdf#page=35"
+    },
+    {
+      "caseId": "vatika",
+      "id": "vatika-effective-date",
+      "category": "merit",
+      "title": "Tie the surcharge to the amendment's specified start date",
+      "proposition": "The section 113 proviso did not authorise the disputed surcharge for the pre-June 2002 block assessment.",
+      "attribution": "Constitution Bench's reasoning and disposition of the block-assessment appeals.",
+      "principleIds": [
+        "retrospectivity"
+      ],
+      "pinpoint": "Paragraphs 2–5, 28–33 and 38–41; [2014] 12 SCR 1037, pp. 1069–1079.",
+      "explanation": "The Bench examined uncertainty about which year's surcharge rate could apply, Parliament's specified start date, comparable drafting choices in the same Finance Act, and the explanatory circular. It rejected the view that the proviso merely cured an existing charge.",
+      "limits": "The worked example uses a block running from 1 April 1989 to 10 February 2000. Other charging provisions and transition clauses require their own texts.",
+      "requires": [
+        "pre2002Block",
+        "provisoSetsJune2002"
+      ],
+      "conclusion": "surchargeDeleted",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "assessed-block",
+          "label": "The reported block assessment ending 10 February 2000",
+          "established": [
+            "pre2002Block",
+            "provisoSetsJune2002",
+            "surchargeDeleted"
+          ],
+          "denied": [
+            "surchargeForPriorBlock"
+          ],
+          "disputed": []
+        }
+      ],
+      "sourceUrl": "https://gujarathighcourt.nic.in/hccms/sites/default/files/scgujaratijudgments/eng/SC_CA_8750_Of_2014.pdf#page=33"
+    },
+    {
+      "caseId": "vatika",
+      "id": "vatika-earlier-construction",
+      "category": "error",
+      "title": "The earlier Supreme Court construction was reconsidered",
+      "proposition": "The proviso merely clarified the rate date and could supply the surcharge for the earlier block.",
+      "attribution": "The smaller Supreme Court bench's view in CIT v Suresh N. Gupta, considered and rejected by the Constitution Bench.",
+      "principleIds": [
+        "retrospectivity"
+      ],
+      "pinpoint": "Paragraphs 19–22 and 38–41, especially paragraphs 40–41.",
+      "explanation": "The Constitution Bench examined the legal position before insertion, the burden on the taxpayer and Parliament's chosen effective date. It dismissed the Revenue appeals and deleted the pre-June 2002 surcharge.",
+      "limits": "This is a correction of an earlier Supreme Court interpretation. The decision does not announce a general immunity from retrospective tax legislation.",
+      "requires": [
+        "pre2002Block",
+        "provisoSetsJune2002"
+      ],
+      "conclusion": "surchargeForPriorBlock",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "prior-search",
+          "label": "Block considered under the earlier-construction hypothesis",
+          "established": [
+            "pre2002Block",
+            "provisoSetsJune2002",
+            "surchargeDeleted"
+          ],
+          "denied": [
+            "surchargeForPriorBlock"
+          ],
+          "disputed": []
+        }
+      ],
+      "sourceUrl": "https://gujarathighcourt.nic.in/hccms/sites/default/files/scgujaratijudgments/eng/SC_CA_8750_Of_2014.pdf#page=43"
+    },
+    {
+      "caseId": "vatika",
+      "id": "vatika-later-explanation",
+      "category": "issue",
+      "title": "A later amendment calls itself an explanation",
+      "proposition": "Does the new provision govern transactions already completed before its enactment?",
+      "attribution": "Open application to a hypothetical later enactment, informed by the Constitution Bench's general discussion.",
+      "principleIds": [
+        "retrospectivity",
+        "ordinary-meaning"
+      ],
+      "pinpoint": "Paragraphs 28–35, particularly the discussion of declaratory legislation, and paragraphs 38–40.",
+      "explanation": "The substance, previous law, commencement terms and effect on existing burdens matter. A heading alone leaves the legal character unresolved.",
+      "limits": "Supply the actual earlier and later provisions and their commencement language before applying the presumption to another statute.",
+      "requires": [
+        "provisionLabelledExplanation"
+      ],
+      "conclusion": "retroactiveEffect",
+      "boundary": "modeled",
+      "scenarios": [
+        {
+          "id": "unprovided-amendment",
+          "label": "Hypothetical explanation with disputed effect and incomplete legislative text",
+          "established": [
+            "provisionLabelledExplanation"
+          ],
+          "denied": [],
+          "disputed": [
+            "createsNewBurden",
+            "retroactiveEffect"
+          ]
+        }
+      ],
+      "sourceUrl": "https://gujarathighcourt.nic.in/hccms/sites/default/files/scgujaratijudgments/eng/SC_CA_8750_Of_2014.pdf#page=30"
+    }
+  ],
+  "factLabels": {
+    "femaleRespondent": "The proposed respondent is a woman.",
+    "qualifyingRelationship": "The example assumes the domestic relationship required by the Act.",
+    "noMaleJoined": "The applicant has joined no adult male respondent.",
+    "maleJoinderRequired": "Section 2(q) requires an adult male co-respondent in this example.",
+    "adultMaleSevered": "The Supreme Court severed the words “adult male” from section 2(q).",
+    "femaleEligible": "The female respondent falls within the class of persons who may be named under section 2(q) on these assumptions.",
+    "specificConductProved": "The applicant proves conduct falling within section 3.",
+    "protectionOrderDue": "The applicant is entitled to the requested protection order.",
+    "recurringRefund": "The scheme collects recurring instalments and promises repayment.",
+    "noPrizeFeature": "The scheme offers no prize or gift to selected subscribers.",
+    "withinPrizeChitDefinition": "The scheme falls within the prize-chit definition in section 2(e).",
+    "outsidePrizeChitDefinition": "The scheme falls outside the prize-chit definition in section 2(e).",
+    "promotionOffersPrize": "Some subscribers may receive a prize or gift under a separate promotion.",
+    "judicialFindingOnOtherScheme": "A court should classify the separate promotion as a prohibited prize chit.",
+    "pre2002Block": "The block assessment concerns the reported period ending 10 February 2000.",
+    "provisoSetsJune2002": "The 2002 amendment expressly takes effect on 1 June 2002.",
+    "surchargeForPriorBlock": "The 2002 proviso authorises surcharge on this earlier block assessment.",
+    "surchargeDeleted": "The Constitution Bench's disposition removes surcharge for the pre-June 2002 block.",
+    "provisionLabelledExplanation": "The drafter calls a later provision an explanation.",
+    "createsNewBurden": "The later provision would create a fresh substantive burden for completed transactions.",
+    "retroactiveEffect": "The new provision applies to the earlier transaction."
+  }
+}

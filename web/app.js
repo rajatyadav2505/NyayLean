@@ -4,6 +4,18 @@ const state = { records: [], filtered: [], page: 0, selected: null, filter: "", 
 const pageSize = 10;
 const filterNames = { "": "All sources", Act: "Acts", Judgment: "Judgments", Order: "Orders", Repeal: "Repeals", Archive: "Archive" };
 const views = ["explorer", "arguments", "international"];
+const reviewedJudgments = [];
+
+function courtDocument(href) {
+  if (!href) return "";
+  const url = new URL(href, location.href);
+  return url.hostname.replace(/^www\./, "") + url.pathname + url.search;
+}
+function reviewedCase(type, title, url) {
+  if (type !== "Judgment" && type !== "Order") return undefined;
+  const doc = courtDocument(url);
+  return reviewedJudgments.find(review => (doc && courtDocument(review.source) === doc) || review.title === title);
+}
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -159,7 +171,14 @@ function renderRecord() {
   }
   const [type, title, metadata, url, scope, model, extra] = item.row;
   const head = element("div", undefined, "record-head");
-  head.append(element("h2", title));
+  const review = reviewedCase(type, title, url);
+  const heading = element("h2", title);
+  if (review) {
+    const reviewLink = link(title, "./review.html#" + review.route);
+    reviewLink.setAttribute("aria-label", "Judgment review for " + title);
+    heading.replaceChildren(reviewLink);
+  }
+  head.append(heading);
   if (url) head.append(link(type === "Archive" ? "Archive index ↗" : "Read source ↗", url, "link-button"));
   detail.append(head, element("p", type + (metadata ? " · " + metadata : ""), "record-lede"));
   if (scope) detail.append(element("p", scope, "scope"));
@@ -359,6 +378,17 @@ document.addEventListener("keydown", event => {
 if (!navigator.platform.toLowerCase().includes("mac")) $("shortcut").textContent = "Ctrl K";
 renderFilters();
 navigate();
+for (const [file, group] of [["./reviews.json", "reviews"], ["./judgment-reviews.json", "cases"]]) {
+  jsonFile(file).then(data => {
+    for (const item of data[group]) {
+      const route = (group === "cases" ? "audit/" : "") + encodeURIComponent(item.id);
+      const source = item.source || item.url;
+      const title = item.authorities?.find(a => courtDocument(a.url) === courtDocument(source))?.title || item.title;
+      reviewedJudgments.push({title, source, route});
+    }
+    if (state.selected !== null) renderRecord();
+  }).catch(() => {});
+}
 jsonFile("./records.json").then(catalogue => {
   const records = catalogue.records;
   for (const [year, archive, indexUrl, members] of catalogue.archives) {

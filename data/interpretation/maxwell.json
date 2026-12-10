@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "edition": {
+    "id": "maxwell-1920-6",
+    "title": "On the Interpretation of Statutes",
+    "author": "Sir Peter Benson Maxwell",
+    "editor": "W. Wyatt-Paine",
+    "edition": "Sixth edition",
+    "year": 1920,
+    "publishers": [
+      "Sweet and Maxwell, Ltd., London",
+      "The Carswell Co., Ltd., Toronto"
+    ],
+    "archive_identifier": "cu31924021652189",
+    "ark": "ark:/13960/t17m0tx6c",
+    "url": "https://archive.org/details/cu31924021652189",
+    "pdf_url": "https://archive.org/download/cu31924021652189/cu31924021652189.pdf",
+    "pdf_pages": 969,
+    "title_pdf_page": 5,
+    "contents_pdf_pages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "authority_status": "Historical English treatise. Its examples reflect the jurisdictions and enactments discussed in the 1920 edition. Indian decisions supply authority for the propositions they decide.",
+    "coverage": "The index includes every numbered chapter and selected interpretive propositions. The judicial cross-references identify analogies, applications and limits under Indian law. They do not imply that a court cited this edition.",
+    "pagination": "PDF pages are one-based positions in the 969-page supplied scan. Page 1 of the printed main text is PDF page 177. The Archive reader links use the printed page label."
+  },
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "number": 1,
+      "title": "Preliminary survey",
+      "printed_page": 1,
+      "pdf_page": 177,
+      "url": "https://archive.org/details/cu31924021652189/page/1/mode/1up"
+    },
+    {
+      "id": "chapter-2",
+      "number": 2,
+      "title": "Treatment of general words",
+      "printed_page": 95,
+      "pdf_page": 271,
+      "url": "https://archive.org/details/cu31924021652189/page/95/mode/1up"
+    },
+    {
+      "id": "chapter-3",
+      "number": 3,
+      "title": "Restriction to the specific object in view",
+      "printed_page": 148,
+      "pdf_page": 324,
+      "url": "https://archive.org/details/cu31924021652189/page/148/mode/1up"
+    },
+    {
+      "id": "chapter-4",
+      "number": 4,
+      "title": "Extension of the letter to prevent evasion or abuse",
+      "printed_page": 206,
+      "pdf_page": 382,
+      "url": "https://archive.org/details/cu31924021652189/page/206/mode/1up"
+    },
+    {
+      "id": "chapter-5",
+      "number": 5,
+      "title": "Restriction of the language to be in harmony with other presumptions",
+      "printed_page": 235,
+      "pdf_page": 411,
+      "url": "https://archive.org/details/cu31924021652189/page/235/mode/1up"
+    },
+    {
+      "id": "chapter-6",
+      "number": 6,
+      "title": "The same subject continued",
+      "printed_page": 255,
+      "pdf_page": 431,
+      "url": "https://archive.org/details/cu31924021652189/page/255/mode/1up"
+    },
+    {
+      "id": "chapter-7",
+      "number": 7,
+      "title": "Construction to avoid collision with other provisions",
+      "printed_page": 280,
+      "pdf_page": 456,
+      "url": "https://archive.org/details/cu31924021652189/page/280/mode/1up"
+    },
+    {
+      "id": "chapter-8",
+      "number": 8,
+      "title": "Construction most agreeable to justice and reason",
+      "printed_page": 339,
+      "pdf_page": 515,
+      "url": "https://archive.org/details/cu31924021652189/page/339/mode/1up"
+    },
+    {
+      "id": "chapter-9",
+      "number": 9,
+      "title": "Exceptional construction",
+      "printed_page": 406,
+      "pdf_page": 582,
+      "url": "https://archive.org/details/cu31924021652189/page/406/mode/1up"
+    },
+    {
+      "id": "chapter-10",
+      "number": 10,
+      "title": "Strict construction",
+      "printed_page": 462,
+      "pdf_page": 638,
+      "url": "https://archive.org/details/cu31924021652189/page/462/mode/1up"
+    },
+    {
+      "id": "chapter-11",
+      "number": 11,
+      "title": "Subordinate principles",
+      "printed_page": 531,
+      "pdf_page": 707,
+      "url": "https://archive.org/details/cu31924021652189/page/531/mode/1up"
+    },
+    {
+      "id": "chapter-12",
+      "number": 12,
+      "title": "Intentions attributed to the legislature when it expresses none",
+      "printed_page": 615,
+      "pdf_page": 791,
+      "url": "https://archive.org/details/cu31924021652189/page/615/mode/1up"
+    },
+    {
+      "id": "chapter-13",
+      "number": 13,
+      "title": "The same subject",
+      "printed_page": 688,
+      "pdf_page": 864,
+      "url": "https://archive.org/details/cu31924021652189/page/688/mode/1up"
+    }
+  ],
+  "canons": [
+    {
+      "id": "ordinary-meaning",
+      "title": "Ordinary and technical meanings",
+      "chapter_id": "chapter-1",
+      "printed_page": 3,
+      "printed_end": 4,
+      "pdf_page": 179,
+      "pdf_end": 180,
+      "url": "https://archive.org/details/cu31924021652189/page/3/mode/1up",
+      "rule": "Use ordinary grammar and usage as the starting point. In technical legislation, a term with an established technical meaning can carry that meaning.",
+      "qualification": "Identify statutory definitions and the sense the words can bear in context. A preference about policy cannot supply missing words.",
+      "indian_authorities": [
+        {
+          "case_id": "american-express-2025",
+          "application": "Tests the scope of ‘attributable’ in the income-tax provision."
+        }
+      ]
+    },
+    {
+      "id": "whole-act-context",
+      "title": "Read the clause with the whole Act",
+      "chapter_id": "chapter-1",
+      "printed_page": 39,
+      "printed_end": 40,
+      "pdf_page": 215,
+      "pdf_end": 216,
+      "url": "https://archive.org/details/cu31924021652189/page/39/mode/1up",
+      "rule": "Test a proposed reading against the other clauses, the setting of enactment and the statutory scheme. Seek a consistent meaning across the Act.",
+      "qualification": "Explain how the context supports a meaning that the disputed words can convey.",
+      "indian_authorities": [
+        {
+          "case_id": "american-express-2025",
+          "application": "Distinguishes context that illuminates a word from an object that would override its clear meaning."
+        }
+      ]
+    },
+    {
+      "id": "mischief-remedy",
+      "title": "Identify the prior defect and the enacted remedy",
+      "chapter_id": "chapter-1",
+      "printed_page": 39,
+      "printed_end": 39,
+      "pdf_page": 215,
+      "pdf_end": 215,
+      "url": "https://archive.org/details/cu31924021652189/page/39/mode/1up",
+      "rule": "Identify the previous law, its defect, the remedy the legislature chose and the reason for that remedy.",
+      "qualification": "Trace the proposed reading to the enactment. A court cannot cure every aspect of a social problem simply because the statute addressed part of it.",
+      "indian_authorities": [
+        {
+          "case_id": "american-express-2025",
+          "application": "Revisits Heydon’s four inquiries and the limits of resort to legislative objects."
+        }
+      ]
+    },
+    {
+      "id": "beneficial-construction",
+      "title": "Give the remedy its available scope",
+      "chapter_id": "chapter-2",
+      "printed_page": 123,
+      "printed_end": 124,
+      "pdf_page": 299,
+      "pdf_end": 300,
+      "url": "https://archive.org/details/cu31924021652189/page/123/mode/1up",
+      "rule": "A remedial provision may take a broader meaning where its wording fairly supports that sense and the statutory object calls for it.",
+      "qualification": "A desirable result alone cannot enlarge the provision. Check the elements of the remedy or offence.",
+      "indian_authorities": [
+        {
+          "case_id": "ag-satish-2021",
+          "application": "The Court retained the statutory physical-contact and sexual-intent requirements while rejecting an added skin-contact requirement."
+        }
+      ]
+    },
+    {
+      "id": "change-of-law",
+      "title": "Identify what the enactment changed",
+      "chapter_id": "chapter-3",
+      "printed_page": 148,
+      "printed_end": 149,
+      "pdf_page": 324,
+      "pdf_end": 325,
+      "url": "https://archive.org/details/cu31924021652189/page/148/mode/1up",
+      "rule": "When a passage admits competing readings, consider the consequences. Look for language or clear implication before treating a targeted reform as altering the law on another matter.",
+      "qualification": "Determine the immediate object from the enactment. An express innovation or necessary implication can reach existing rights or principles.",
+      "indian_authorities": [
+        {
+          "case_id": "rajeev-bansal-2024",
+          "application": "The judgment supplies the narrower Indian test when the alleged change is an implied repeal."
+        }
+      ]
+    },
+    {
+      "id": "prevent-evasion",
+      "title": "Distinguish evasion from conduct outside the statute",
+      "chapter_id": "chapter-4",
+      "printed_page": 206,
+      "printed_end": 207,
+      "pdf_page": 382,
+      "pdf_end": 383,
+      "url": "https://archive.org/details/cu31924021652189/page/206/mode/1up",
+      "rule": "Examine the substance of an arrangement said to defeat the Act. A disguised transaction and conduct genuinely outside the targeted mischief call for different analysis.",
+      "qualification": "Identify which statutory words cover the conduct. An accusation of evasion does not establish the elements.",
+      "indian_authorities": [
+        {
+          "case_id": "ag-satish-2021",
+          "application": "An analogous application of statutory purpose. The Court explained how the suggested skin-contact rule would defeat section 7. It did not decide the validity of a commercial avoidance scheme."
+        }
+      ]
+    },
+    {
+      "id": "jurisdiction-ouster",
+      "title": "Look for a basis to displace existing jurisdiction",
+      "chapter_id": "chapter-5",
+      "printed_page": 235,
+      "printed_end": 236,
+      "pdf_page": 411,
+      "pdf_end": 412,
+      "url": "https://archive.org/details/cu31924021652189/page/235/mode/1up",
+      "rule": "The historical starting point resists an inference that a new statutory remedy excludes an existing court merely because another body can act.",
+      "qualification": "Identify the Indian forum, its enabling provision and any exclusion by express words or necessary implication.",
+      "indian_authorities": [
+        {
+          "case_id": "vodafone-idea-2022",
+          "application": "The Court upheld the consumer forum’s jurisdiction alongside the statutory arbitration remedy."
+        }
+      ]
+    },
+    {
+      "id": "territorial-scope",
+      "title": "Test the territorial reach of legislation",
+      "chapter_id": "chapter-6",
+      "printed_page": 255,
+      "printed_end": 256,
+      "pdf_page": 431,
+      "pdf_end": 432,
+      "url": "https://archive.org/details/cu31924021652189/page/255/mode/1up",
+      "rule": "Maxwell begins with a territorial presumption and examines whom an enactment reaches and where the regulated events occur.",
+      "qualification": "For Indian legislation apply Article 245 and the binding Indian nexus analysis. The book’s historical English treatment of subjects and territory cannot determine Parliament’s competence.",
+      "indian_authorities": [
+        {
+          "case_id": "mohit-minerals-2022",
+          "application": "The foreign shipping service had a real Indian connection. Other statutory limits on the levy remained to be considered."
+        }
+      ]
+    },
+    {
+      "id": "implied-repeal",
+      "title": "Test whether both enactments can operate",
+      "chapter_id": "chapter-7",
+      "printed_page": 280,
+      "printed_end": 281,
+      "pdf_page": 456,
+      "pdf_end": 457,
+      "url": "https://archive.org/details/cu31924021652189/page/280/mode/1up",
+      "rule": "Try to give effect to both legislative texts. Where the later Act has not expressly repealed the first, identify the precise incompatibility before inferring repeal.",
+      "qualification": "Overlap, a later date or a change of phrasing alone provides insufficient evidence of incompatibility.",
+      "indian_authorities": [
+        {
+          "case_id": "rajeev-bansal-2024",
+          "application": "Requires scrutiny of both schemes and recognises that enactments with different objects may coexist."
+        }
+      ]
+    },
+    {
+      "id": "provisos",
+      "title": "Identify the function of a proviso",
+      "chapter_id": "chapter-7",
+      "printed_page": 283,
+      "printed_end": 284,
+      "pdf_page": 459,
+      "pdf_end": 460,
+      "url": "https://archive.org/details/cu31924021652189/page/283/mode/1up",
+      "rule": "A proviso inserted for reassurance need not expand liability under the main enactment for everyone outside its terms. Determine what the proviso actually qualifies.",
+      "qualification": "The example concerns a protective proviso. Indian decisions also recognise substantive conditions, integral provisions and explanatory provisos.",
+      "indian_authorities": [
+        {
+          "case_id": "new-noble-2022",
+          "application": "Applies the functions collected in S. Sundaram Pillai to the statutory exception for incidental business."
+        }
+      ]
+    },
+    {
+      "id": "general-and-special",
+      "title": "Preserve the field of a specific provision",
+      "chapter_id": "chapter-7",
+      "printed_page": 313,
+      "printed_end": 314,
+      "pdf_page": 489,
+      "pdf_end": 490,
+      "url": "https://archive.org/details/cu31924021652189/page/313/mode/1up",
+      "rule": "A general enactment may operate fully while leaving an earlier, closely targeted provision in place.",
+      "qualification": "Check both schemes, their dates, express priority language and actual repugnancy. A label alone cannot decide priority.",
+      "indian_authorities": [
+        {
+          "case_id": "vodafone-idea-2022",
+          "application": "Shows how mischaracterising consumer protection as general could produce the wrong jurisdictional result."
+        }
+      ]
+    },
+    {
+      "id": "absurdity",
+      "title": "Test an apparently absurd consequence",
+      "chapter_id": "chapter-8",
+      "printed_page": 356,
+      "printed_end": 357,
+      "pdf_page": 532,
+      "pdf_end": 533,
+      "url": "https://archive.org/details/cu31924021652189/page/356/mode/1up",
+      "rule": "Where language admits different constructions, identify the concrete injustice or absurdity produced by a proposed reading and consider a textually available alternative.",
+      "qualification": "Demonstrate the problem from the enactment and the consequences. Personal disagreement with a clear rule supplies no textual alternative.",
+      "indian_authorities": [
+        {
+          "case_id": "ag-satish-2021",
+          "application": "Explains why the proposed direct-skin-contact requirement created an untenable gap."
+        }
+      ]
+    },
+    {
+      "id": "prospectivity",
+      "title": "Separate new burdens from past events",
+      "chapter_id": "chapter-8",
+      "printed_page": 381,
+      "printed_end": 382,
+      "pdf_page": 557,
+      "pdf_end": 558,
+      "url": "https://archive.org/details/cu31924021652189/page/381/mode/1up",
+      "rule": "Begin with prospective operation where an enactment would disturb an existing right or attach a new burden to a past event. Identify express words or a necessary implication supporting retrospective effect.",
+      "qualification": "Determine the precise event, right and new legal consequence. The chapter treats changes to procedure separately. A retrospective provision extends only as far back as its language requires.",
+      "indian_authorities": [
+        {
+          "case_id": "intercontinental-2018",
+          "application": "A substantive change to valuation applied from its commencement date."
+        }
+      ]
+    },
+    {
+      "id": "exceptional-reading",
+      "title": "Justify an exceptional departure from ordinary grammar",
+      "chapter_id": "chapter-9",
+      "printed_page": 406,
+      "printed_end": 406,
+      "pdf_page": 582,
+      "pdf_end": 582,
+      "url": "https://archive.org/details/cu31924021652189/page/406/mode/1up",
+      "rule": "The treatise discusses a tightly confined departure from ordinary grammar where a literal reading would manifestly contradict the enactment’s apparent design.",
+      "qualification": "Indian courts examine the words in their statutory setting and demand a convincing basis for supplying omitted words. Formulate the smallest departure being proposed.",
+      "indian_authorities": [
+        {
+          "case_id": "american-express-2025",
+          "application": "Reviews the exceptional cases in which words may be supplied and the ordinary constraint on judicial rewriting."
+        }
+      ]
+    },
+    {
+      "id": "power-and-duty",
+      "title": "Distinguish conferral of power from a duty to use it",
+      "chapter_id": "chapter-9",
+      "printed_page": 432,
+      "printed_end": 433,
+      "pdf_page": 608,
+      "pdf_end": 609,
+      "url": "https://archive.org/details/cu31924021652189/page/432/mode/1up",
+      "rule": "An enabling verb confers power. Its object, statutory conditions and the entitlement of the intended beneficiary may create a duty to exercise it.",
+      "qualification": "Identify who can call for its exercise and under what conditions. A public benefit by itself does not establish compulsion.",
+      "indian_authorities": [
+        {
+          "case_id": "loganathan-2026",
+          "application": "The tribunal’s power to transmit remained discretionary under the particular provision."
+        }
+      ]
+    },
+    {
+      "id": "penal-construction",
+      "title": "Identify each element before imposing penal liability",
+      "chapter_id": "chapter-10",
+      "printed_page": 462,
+      "printed_end": 463,
+      "pdf_page": 638,
+      "pdf_end": 639,
+      "url": "https://archive.org/details/cu31924021652189/page/462/mode/1up",
+      "rule": "Require a clear legislative basis for each element of the offence and penalty. The legislature defines what is punishable.",
+      "qualification": "Strict construction still permits the fair meaning of the language. Genuine competing reasonable readings differ from a doubt invented to defeat the provision.",
+      "indian_authorities": [
+        {
+          "case_id": "balaji-traders-2025",
+          "application": "Applies this distinction in construing section 387 IPC."
+        },
+        {
+          "case_id": "ag-satish-2021",
+          "application": "Illustrates the limit of an artificially narrow interpretation of a protective penal statute."
+        }
+      ]
+    },
+    {
+      "id": "associated-words",
+      "title": "Read associated words together",
+      "chapter_id": "chapter-11",
+      "printed_page": 571,
+      "printed_end": 572,
+      "pdf_page": 747,
+      "pdf_end": 748,
+      "url": "https://archive.org/details/cu31924021652189/page/571/mode/1up",
+      "rule": "A term can take colour from neighbouring terms. A list can indicate that words which overlap in isolation perform distinct functions here.",
+      "qualification": "Look for a real contextual link. A deliberately broad residual expression retains the breadth the legislature gave it.",
+      "indian_authorities": [
+        {
+          "case_id": "indian-oil-2026",
+          "application": "Explains the relationship between noscitur a sociis and ejusdem generis using the Karnataka tax entry."
+        }
+      ]
+    },
+    {
+      "id": "ejusdem-generis",
+      "title": "Identify the genus before narrowing general words",
+      "chapter_id": "chapter-11",
+      "printed_page": 583,
+      "printed_end": 584,
+      "pdf_page": 759,
+      "pdf_end": 760,
+      "url": "https://archive.org/details/cu31924021652189/page/583/mode/1up",
+      "rule": "A residual expression following specific instances may cover other instances sharing their relevant class.",
+      "qualification": "State a coherent class supported by the list. Check whether the scheme indicates a wider meaning and whether the class leaves work for the residual words.",
+      "indian_authorities": [
+        {
+          "case_id": "indian-oil-2026",
+          "application": "Tests the proposed class against the listed packing materials and the characteristics of LPG cylinders."
+        }
+      ]
+    },
+    {
+      "id": "mandatory-directory",
+      "title": "Distinguish an obligation from the consequence of breach",
+      "chapter_id": "chapter-12",
+      "printed_page": 647,
+      "printed_end": 649,
+      "pdf_page": 823,
+      "pdf_end": 825,
+      "url": "https://archive.org/details/cu31924021652189/page/647/mode/1up",
+      "rule": "When a provision prescribes a form or step but leaves the consequence of breach unstated, consider its purpose and whether another mode would defeat that purpose.",
+      "qualification": "Identify whose interests are protected, any express consequence, and the consequences of nullity. The word ‘shall’ alone cannot answer every remedial question.",
+      "indian_authorities": [
+        {
+          "case_id": "patil-automation-2022",
+          "application": "The Court identified the consequence of a failure to comply with mandatory pre-institution mediation."
+        },
+        {
+          "case_id": "loganathan-2026",
+          "application": "Contrasts different verbs, consequences and purposes within one statutory scheme."
+        }
+      ]
+    },
+    {
+      "id": "repeal-savings",
+      "title": "Read the transition and saving provisions on repeal",
+      "chapter_id": "chapter-13",
+      "printed_page": 731,
+      "printed_end": 732,
+      "pdf_page": 907,
+      "pdf_end": 908,
+      "url": "https://archive.org/details/cu31924021652189/page/731/mode/1up",
+      "rule": "The book explains the English statutory default preserving specified effects of prior operation despite repeal, subject to a contrary intention.",
+      "qualification": "Apply the relevant Indian general-clauses legislation and the specific saving. Distinguish proceedings already pending, accrued rights and a power to start a new proceeding.",
+      "indian_authorities": [
+        {
+          "case_id": "haryana-hindustan-2017",
+          "application": "An express saving limited to pending proceedings prevented a fresh revision of a completed assessment."
+        }
+      ]
+    }
+  ],
+  "indian_cases": [
+    {
+      "id": "american-express-2025",
+      "title": "Director of Income Tax (IT)-I, Mumbai v. American Express Bank Ltd.",
+      "citation": "2025 INSC 1431",
+      "date": "2025-12-15",
+      "pinpoint": "¶¶33–39, 61–62",
+      "url": "https://api.sci.gov.in/supremecourt/2015/31487/31487_2015_7_1501_66935_Judgement_15-Dec-2025.pdf#page=25",
+      "holding": "The Court read section 44C of the Income-tax Act in context. Expenditure incurred exclusively for Indian business could fall within the wider word ‘attributable’. The legislative object can clarify language, but cannot displace a meaning that is clear in context."
+    },
+    {
+      "id": "new-noble-2022",
+      "title": "New Noble Educational Society v. Chief Commissioner of Income Tax",
+      "citation": "2022 INSC 1111",
+      "date": "2022-10-19",
+      "pinpoint": "¶¶55–58",
+      "url": "https://api.sci.gov.in/supremecourt/2012/25090/25090_2012_1_1502_39247_Judgement_19-Oct-2022.pdf#page=41",
+      "holding": "The Court read the proviso on incidental business with the educational-purpose requirement in section 10(23C). It identified several possible functions of a proviso and explained the conditions for the business exception, including separate accounts."
+    },
+    {
+      "id": "loganathan-2026",
+      "title": "Assistant General Manager, State Bank of India v. S. Loganathan",
+      "citation": "2026 INSC 1287",
+      "date": "2026-11-27",
+      "pinpoint": "¶¶34–35",
+      "url": "https://api.sci.gov.in/supremecourt/2025/66958/66958_2025_5_1502_76488_Judgement_27-Nov-2026.pdf#page=30",
+      "holding": "The issuing tribunal had discretion over transmitting its recovery certificate under section 19(23) of the Recovery of Debts and Bankruptcy Act. The contrasting command in the proviso, the absence of a consequence for non-transmission, and the scheme for recovery supported that construction."
+    },
+    {
+      "id": "indian-oil-2026",
+      "title": "Indian Oil Corporation Ltd. v. State of Karnataka",
+      "citation": "2026 INSC 1311",
+      "date": "2026-12-02",
+      "pinpoint": "¶¶19–23, 27–28",
+      "url": "https://api.sci.gov.in/supremecourt/2011/6623/6623_2011_6_1501_76649_Judgement_02-Dec-2026.pdf#page=14",
+      "holding": "The Karnataka entry-tax schedule enumerated packing materials. Its residual words took their scope from that class. The Court excluded purpose-built LPG cylinders and distinguished the wider category of containers in a different enactment."
+    },
+    {
+      "id": "vodafone-idea-2022",
+      "title": "Vodafone Idea Cellular Ltd. v. Ajay Kumar Agarwal",
+      "citation": "Civil Appeal 923 of 2017",
+      "date": "2022-02-16",
+      "pinpoint": "¶¶14–20",
+      "url": "https://api.sci.gov.in/supremecourt/2014/22439/22439_2014_4_4_33472_Judgement_16-Feb-2022.pdf#page=11",
+      "holding": "The statutory arbitration remedy under the Telegraph Act did not oust consumer jurisdiction. The Consumer Protection Act provided an additional remedy. The Court rejected an assumption that describing an earlier Act as special necessarily settles priority."
+    },
+    {
+      "id": "rajeev-bansal-2024",
+      "title": "Union of India v. Rajeev Bansal",
+      "citation": "2024 INSC 754",
+      "date": "2024-10-03",
+      "pinpoint": "¶¶42–43",
+      "url": "https://api.sci.gov.in/supremecourt/2023/12064/12064_2023_1_1501_56228_Judgement_03-Oct-2024.pdf#page=69",
+      "holding": "The Court set out the test for implied repeal in an income-tax reassessment dispute. A court compares the provisions and their objects and tries to give both effect before treating the older one as displaced."
+    },
+    {
+      "id": "intercontinental-2018",
+      "title": "Union of India v. Intercontinental Consultants and Technocrats Pvt. Ltd.",
+      "citation": "Civil Appeal 2013 of 2014",
+      "date": "2018-03-07",
+      "pinpoint": "¶¶27–30",
+      "url": "https://api.sci.gov.in/supremecourt/2013/15236/15236_2013_Judgement_07-Mar-2018.pdf#page=41",
+      "holding": "The 2015 amendment adding reimbursable expenses to the service-tax valuation provision made a substantive change operative from 14 May 2015. The Court applied the presumption stated in Vatika Township."
+    },
+    {
+      "id": "balaji-traders-2025",
+      "title": "Balaji Traders v. State of Uttar Pradesh",
+      "citation": "2025 INSC 806",
+      "date": "2025-06-05",
+      "pinpoint": "¶¶19–27",
+      "url": "https://api.sci.gov.in/supremecourt/2024/57155/57155_2024_3_1502_62154_Judgement_05-Jun-2025.pdf#page=14",
+      "holding": "The Court distinguished completed extortion from putting a person in fear to commit extortion under section 387 IPC. It restored the complaint. Penal construction requires the statutory elements and permits no artificial ambiguity. Paragraph 23 reproduces a citation to Maxwell’s twelfth edition."
+    },
+    {
+      "id": "ag-satish-2021",
+      "title": "Attorney General for India v. Satish",
+      "citation": "Criminal Appeal 1410 of 2021",
+      "date": "2021-11-18",
+      "pinpoint": "Justice Bela M. Trivedi, ¶¶29–34",
+      "url": "https://api.sci.gov.in/supremecourt/2021/2286/2286_2021_32_1501_31537_Judgement_18-Nov-2021.pdf#page=25",
+      "holding": "Section 7 of the POCSO Act did not make direct skin contact an ingredient of sexual assault. The narrower construction would defeat protection where clothing intervened. Sexual intent and the relevant statutory physical contact still had to be established."
+    },
+    {
+      "id": "haryana-hindustan-2017",
+      "title": "State of Haryana v. Hindustan Construction Company Ltd.",
+      "citation": "Civil Appeals 10792–10794 of 2011",
+      "date": "2017-09-15",
+      "pinpoint": "¶¶9–10",
+      "url": "https://api.sci.gov.in/supremecourt/6/6__Judgement_15-Sep-2017.pdf#page=10",
+      "holding": "Section 61 of the Haryana VAT Act saved pending proceedings. It expressed a contrary intention sufficient to prevent reopening a completed assessment through the former revisional power. The Court distinguished the ordinary saving on repeal."
+    },
+    {
+      "id": "mohit-minerals-2022",
+      "title": "Union of India v. Mohit Minerals Pvt. Ltd.",
+      "citation": "Civil Appeal 1390 of 2022",
+      "date": "2022-05-19",
+      "pinpoint": "¶¶107–109",
+      "url": "https://api.sci.gov.in/supremecourt/2020/23083/23083_2020_4_1501_35969_Judgement_19-May-2022.pdf#page=123",
+      "holding": "Applying GVK Industries, the Court found an Indian territorial nexus in the destination of imports and the benefit to the importer. This resolved the nexus question only. The lawfulness of the separate levy on ocean freight required further analysis under the GST statutes."
+    },
+    {
+      "id": "patil-automation-2022",
+      "title": "Patil Automation Pvt. Ltd. v. Rakheja Engineers Pvt. Ltd.",
+      "citation": "SLP (C) 14697 of 2021, judgment of 17 August 2022",
+      "date": "2022-08-17",
+      "pinpoint": "PDF pp. 24–25, ¶84 as numbered in the official PDF",
+      "url": "https://api.sci.gov.in/supremecourt/2021/21877/21877_2021_7_1501_37324_Judgement_17-Aug-2022.pdf#page=24",
+      "holding": "For a commercial suit within section 12A that does not contemplate urgent interim relief, the Court held pre-institution mediation mandatory and identified rejection of the plaint as the consequence of breach. It specified how its declaration would take effect. The judgment reproduces discussion of Maxwell’s tenth edition."
+    }
+  ]
+}

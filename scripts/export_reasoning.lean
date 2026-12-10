@@ -6,7 +6,7 @@ open Lean NyayLean.Reasoning
 def main : IO Unit := do
   let masks := List.range 256
   let rows := masks.map fun premises =>
-    String.ofList (masks.map fun conclusion => certificate premises conclusion)
+    String.mk (masks.map fun conclusion => certificate premises conclusion)
   let tables := ([false, true] : List Bool).flatMap fun p =>
     [false, true].map fun q => Json.mkObj [
       ("not", toJson (!p)), ("and", toJson (p && q)), ("or", toJson (p || q)),

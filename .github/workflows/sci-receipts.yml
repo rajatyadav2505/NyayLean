@@ -3,46 +3,53 @@ on:
   workflow_run:
     workflows: ['National source snapshot']
     types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_id:
-        description: 'National source snapshot run ID'
+        description: 'Completed, successful National source snapshot run ID on main'
         required: true
         type: string
-  push:
-    branches: [main]
-    paths: ['.github/workflows/sci-receipts.yml']
 permissions:
   actions: read
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id || '48510044379' }}
+      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
     steps:
       - uses: actions/checkout@v4
       - name: Obtain the pinned manifests and original GitHub Actions ZIP
         run: |
-          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$SOURCE_RUN" =~ ^[1-9][0-9]*$ ]]
           run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN")
-          jq -e --arg repo "$GITHUB_REPOSITORY" '.head_repository.full_name == $repo and .head_branch == "main" and .name == "National source snapshot"' <<< "$run"
+          if ! jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_repository.full_name == $repo and .head_branch == "main" and
+            .path == ".github/workflows/national-snapshot.yml" and
+            .status == "completed" and .conclusion == "success"
+          ' <<< "$run" > /dev/null; then
+            echo "::error::Select a completed, successful National source snapshot run on main."
+            exit 1
+          fi
           revision=$(jq -r .head_sha <<< "$run")
           mkdir source
           for name in landmarks latest_judgments latest_orders; do
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/data/sci/$name.jsonl?ref=$revision" > "source/$name.jsonl"
           done
-          for attempt in $(seq 1 85); do
-            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "sci-official-original-documents" and (.expired | not)) | [.id,.digest] | @tsv')
-            if [ -n "$artifact" ]; then break; fi
-            if [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .status)" = completed ]; then break; fi
-            sleep 20
-          done
-          test -n "$artifact"
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?name=sci-official-original-documents")
+          if ! artifact=$(jq -er '
+            [.artifacts[] | select(.name == "sci-official-original-documents" and .expired == false)]
+            | select(length == 1) | .[0] | [.id, .digest] | @tsv
+          ' <<< "$artifacts"); then
+            echo "::error::Expected one unexpired original-document artifact for run $SOURCE_RUN."
+            exit 1
+          fi
           read -r id digest <<< "$artifact"
+          [[ "$id" =~ ^[1-9][0-9]*$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > originals.zip
           python3 scripts/verify_sci_artifact.py originals.zip source "public/sci/runs/$SOURCE_RUN" --run "$SOURCE_RUN" --commit "$revision" --artifact "$id" --archive-sha256 "${digest#sha256:}" --repository "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4

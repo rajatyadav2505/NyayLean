@@ -1,0 +1,62 @@
+name: Publish State and UT acquisition receipts
+on:
+  workflow_run:
+    workflows: [Retrieve State and Union Territory Act texts]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Prior State/UT acquisition run on main
+        type: string
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/state-act-receipts.yml']
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: state-act-receipts-${{ github.event.workflow_run.id || inputs.run_id || '48511682377' }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id || '48511682377' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the source artifacts and reconstruct the per-item receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[1-9][0-9]*$ ]]
+          python3 scripts/state_act_receipts.py --run "$SOURCE_RUN" --output "$RUNNER_TEMP/status" --wait-minutes 150
+      - name: Publish immutable dated receipts to the source-snapshots branch
+        run: |
+          attempt=$(jq -er '.attempt' "$RUNNER_TEMP/status/coverage.json")
+          dest="state-act-texts/runs/$SOURCE_RUN-$attempt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for retry in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin refs/heads/source-snapshots
+            git switch --detach -f FETCH_HEAD
+            if [[ -d "$dest" ]]; then
+              diff -r "$RUNNER_TEMP/status" "$dest"
+              break
+            fi
+            mkdir -p "$dest"
+            cp "$RUNNER_TEMP/status/"* "$dest/"
+            git add -- "$dest"
+            git commit -m "Record audited State and UT document receipts for run $SOURCE_RUN-$attempt"
+            if git push origin HEAD:refs/heads/source-snapshots; then break; fi
+            if [[ "$retry" == 5 ]]; then exit 1; fi
+            sleep $((3 * retry))
+          done
+          echo "Published [coverage and per-item outcomes](https://github.com/$GITHUB_REPOSITORY/tree/source-snapshots/$dest)." >> "$GITHUB_STEP_SUMMARY"
+          jq -e '(.outcomes.capture_unavailable // 0) == 0' "$RUNNER_TEMP/status/coverage.json" > /dev/null

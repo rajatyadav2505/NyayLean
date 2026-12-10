@@ -1,0 +1,17 @@
+{
+  "verified_records": 176,
+  "by_kind": {
+    "landmark": 126,
+    "judgment": 25,
+    "order": 25
+  },
+  "distinct_pdf_hashes": 176,
+  "distinct_pdf_bytes": 113605391,
+  "with_header_preamble": 41,
+  "public_manifest_sha256": "a9948e8d9442b58528681b5b716d44049725c92ec98ce5e6a7705944105f0625",
+  "source_run": "48512656057",
+  "source_commit": "745c15b0b7dbe47a86d8de6390ad4eccc07d6808",
+  "artifact_id": "16386591892",
+  "artifact_sha256": "ff705d5e596a66dd962964ca8024831619fb5b33c4237a2f5ae3ab5011a8a0e3",
+  "artifact_url": "https://github.com/rajatyadav2505/NyayLean/actions/runs/48512656057/artifacts/16386591892"
+}

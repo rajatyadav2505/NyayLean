@@ -20,12 +20,16 @@ jobs:
         run: python3 scripts/check.py
       - name: Replay the agent intake against Lean
         run: |
-          python3 scripts/agent_protocol.py examples/agents/maintenance.request.json > "$RUNNER_TEMP/agent-result.json"
+          python3 scripts/agent_protocol.py --engine live examples/agent-intake.json > "$RUNNER_TEMP/agent-result.json"
           python3 - "$RUNNER_TEMP/agent-result.json" <<'PYTHON'
           import json, sys
           value = json.load(open(sys.argv[1]))
           assert value["ok"] and value["rules"] and value["jointArguments"]
-          assert value["engine"]["mode"] != "verified-enumeration", value["engine"]
+          assert value["engine"]["mode"] == "live-lean", value["engine"]
+          status = {r["id"]: r["status"] for r in value["rules"]}
+          assert {key: status[key] for key in ("disclose", "adjust", "variation")} == {
+              "disclose": "supported", "adjust": "conditional", "variation": "contradicted"
+          }
           print(f"Live agent evaluation: {len(value['rules'])} individual grounds and {len(value['jointArguments'])} joint arguments")
           PYTHON
       - uses: actions/cache@v4

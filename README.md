@@ -22,14 +22,21 @@ For a shell-enabled agent, use this prompt.
 
 > Open https://github.com/rajatyadav2505/NyayLean/blob/main/docs/agent-interface.md and follow the guide. Discover the modeled topic and ask me for the court, stage, relief, relevant events, the other side’s account and the evidence for each disputed fact. Leave unresolved facts unknown. Run the evaluation and name the engine used. Explain each supported argument with its authority and counterargument, list missing facts, and identify assumptions behind each proposed combination. If you lack a shell or MCP connection, give me the JSON and command to run locally.
 
-From the repository root, try the fictional case with Python alone. To rerun it through Lean, build the pinned toolchain with `lake build` and substitute `--engine live`.
+From the repository root, discover the modeled topics and try the fictional case with Python alone.
 
 ```sh
 echo '{"schemaVersion":"1.0","operation":"discover"}' | python3 scripts/agent_protocol.py -
-python3 scripts/agent_protocol.py examples/agents/maintenance.request.json
+python3 scripts/agent_protocol.py --engine snapshot examples/agent-intake.json
 ```
 
-An intake supplies registered fact IDs with `true`, `false` or `null` and optional evidence references. The worked case records each side’s account of an earlier maintenance award. The model supports requesting disclosure. Adjustment depends on the missing order and what it covers. Keep case files and identity keys in a private directory outside this repository. [Agent guide](docs/agent-interface.md) · [Fictional intake](examples/agents/maintenance.request.json) · [Request schema](schemas/agent-request.schema.json) · [Response schema](schemas/agent-response.schema.json)
+To recompute the same case in Lean, install Elan and run both commands below.
+
+```sh
+lake build
+python3 scripts/agent_protocol.py --engine live examples/agent-intake.json
+```
+
+An intake supplies registered fact IDs with `true`, `false` or `null` and optional evidence references. The worked case records each side’s account of an earlier maintenance award. The model supports requesting disclosure. Adjustment depends on the missing order and what it covers. Keep case files and identity keys in a private directory outside this repository. [Agent guide](docs/agent-interface.md) · [Fictional intake](examples/agent-intake.json) · [Request schema](schemas/agent-request.schema.json) · [Response schema](schemas/agent-response.schema.json)
 
 ## Coverage
 
@@ -50,7 +57,7 @@ The project contains selected substantive formalizations. Most national records 
 Install a Lean toolchain manager such as Elan, Python 3.10+ and Node.js. Lake selects the pinned Lean release.
 
 ```sh
-git clone git@github.com:rajatyadav2505/NyayLean.git
+git clone https://github.com/rajatyadav2505/NyayLean.git
 cd NyayLean
 lake build
 python3 scripts/check.py
